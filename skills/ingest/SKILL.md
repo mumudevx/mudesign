@@ -1,0 +1,77 @@
+---
+name: ingest
+description: Add a source to the mudesign knowledge library — a PDF, a Markdown note, a web article URL, a UI example (code plus metadata and optional screenshot), or a live-site reference (measured type, colour and spacing plus screenshots, with observations written by Claude) — into the global library or this project's library. Use when the user wants mudesign to learn from a document, article, site or snippet they like.
+argument-hint: "<file | url | folder> [global | project]"
+---
+
+# /mudesign:ingest — add to the knowledge library
+
+The library is what mudesign consults while designing. Good entries are specific and say when they apply. Five well-described examples beat fifty unlabelled ones. Your job is to bring the source in cleanly and describe it well.
+
+**Language:** talk to the user in their language. Library text you write yourself (titles, `when_to_use`, observations) is in English, so it stays consistent with the rest of the library; semantic search still finds it from any language.
+
+**Plugin root:** `${CLAUDE_PLUGIN_ROOT}`. The engine is `node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" <command> --json`. Run `doctor --json` first:
+- PDF, URL and site ingest need the engine packages, and site ingest also needs the browser. If they are missing, point to `/mudesign:setup`.
+- Without the model, entries are still searchable by keyword.
+
+Source: $ARGUMENTS
+
+## Scope
+
+- **global** (`~/.mudesign/library`) is the default. It is shared by all projects and survives plugin updates.
+- **project** (`<project>/.mudesign/library`) is for references that only matter here, such as a client's brand guide or a competitor's site.
+
+Ask only if it is unclear from context. A brand PDF for this client goes in the project; a general typography article goes global.
+
+## By source type
+
+**Markdown or PDF**
+```
+ingest md <file> --scope global --title "…" --topics a,b --json
+ingest pdf <file> --scope global --title "…" --topics a,b --json
+```
+Read enough of the source to give it an accurate title and 3–6 topics. PDFs are converted to text page by page. Say if a PDF yielded little text (it may be a scan); OCR is not supported.
+
+**Web article (URL)**
+```
+ingest url <url> --scope global --topics a,b --json
+```
+The readable content is extracted and converted to Markdown with its source URL. Use this for articles and documentation, not for sites whose look the user likes (that is a site reference).
+
+**UI example**: code the user wrote or has the rights to.
+1. Ask, or work out, the details needed for `meta.json`. The schema is at `${CLAUDE_PLUGIN_ROOT}/engine/schema/meta.schema.json`.
+   - `type`: one of `typography-pairs`, `palettes`, `components`, `sections`, `pages`, `motion`.
+   - `name`.
+   - `tags` with the facets `style`, `industry`, `tone`, `density`.
+   - `when_to_use`, `when_not_to_use`, and optionally `summary`, `notes`, `stack`, `source`, `license`.
+
+   The two "when" fields are what make an example useful later. Write them as concrete situations, not adjectives.
+2. Put the code in a single `example.html` if possible: self-contained, so it renders on its own.
+3. Write the files and ingest:
+   ```
+   ingest example --code example.html --meta meta.json [--screenshot shot.png] --scope global --json
+   ```
+   You can also pass a folder holding those files.
+4. If there is no screenshot, make one first:
+   ```
+   shot example.html --viewports 1280x800 --full false --out <dir> --name screenshot
+   ```
+
+**Live-site reference**: a site whose look the user admires.
+1. Explain first: this opens the site in a headless browser, takes desktop and mobile screenshots, and measures fonts, sizes, colours, spacing, radii and shadows. It stores no site text or code.
+2. Run:
+   ```
+   ingest site <url> --scope project --title "…" --json
+   ```
+3. Then look at the saved `desktop.png` and `mobile.png`, and read `facts.json`.
+4. Write the **Observations** section of the generated `reference.md` in your own words: what makes it work (hierarchy, rhythm, type pairing, colour use, signature details), what to borrow as a principle, and what not to copy. Never paste the site's copy or code into the library. Replace the placeholder line under "Observations" with this text.
+5. Rebuild the index for that scope afterwards: `index build --scope <scope> --json`.
+
+## After ingesting
+
+- Run a search that should find the new entry, in the user's language, and confirm it shows up near the top:
+  ```
+  search "<what it is about>" --scope <scope> --json
+  ```
+- Tell the user what was added, where, and how it will be used.
+- Only ingest material the user has the right to use. For third-party sites, the reference stores measurements and your own observations, not their content.

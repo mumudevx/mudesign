@@ -71,18 +71,18 @@ Rules:
 - [x] Commit
 
 ## Phase 7 — Skills
-- [ ] `setup`
-- [ ] `system`
-- [ ] `website`
-- [ ] `webapp`
-- [ ] `page`
-- [ ] `section`
-- [ ] `component`
-- [ ] `ingest`
-- [ ] `library`
-- [ ] `audit`
-- [ ] `update-system`
-- [ ] Commit
+- [x] `setup`
+- [x] `system`
+- [x] `website`
+- [x] `webapp`
+- [x] `page`
+- [x] `section`
+- [x] `component`
+- [x] `ingest`
+- [x] `library`
+- [x] `audit`
+- [x] `update-system`
+- [x] Commit
 
 ## Phase 8 — Docs
 - [ ] `README.md` (what it is, install, setup with download sizes, commands, library scopes, model choice)
@@ -108,6 +108,7 @@ Rules:
   - it hides sticky or fixed bars outside the target during `--selector` captures.
 - **Test temp dirs moved into the repo** (`engine/test/.tmp`, gitignored). Earlier runs had used the system temp dir, which is outside the allowed write locations. Those leftovers were deleted.
 - **Toasts in the Vue template use the classic Reka UI parts**, not the new `createToastManager()` API that 2.12 added. The classic parts are the documented, stable path. The manager could replace `useToast` later.
+- **Plugin icon** (`.claude-plugin/icon.png`, 1024px, original geometric mark) was added to clear the validator's ICON_MISSING warning. The owner may want to replace it.
 - **Added `semantic.color.scrim` and `semantic.color.highlight.fg` to the sample tokens.** Both came from contrast and dark-mode failures found in the screenshots.
 
 ## Final report

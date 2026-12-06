@@ -31,7 +31,13 @@ mudesign work spans many sessions. Everything a later session needs (what was de
   site/ or app/       the Astro website or Vue web app, when made (see below)
 ```
 
-The website goes in `site/` and the web app in `app/`, as their own npm projects. Their `tokens/` folder holds a copy of the root tokens, updated by `tokens build` (or a symlink when the user prefers). The root `tokens/tokens.json` stays the one file people edit. If a project only ever has one output, the user may prefer it at the root. Ask during the first command and record the choice in `state.json`.
+The website goes in `site/` and the web app in `app/`, as their own npm projects. The root `tokens/tokens.json` is the only token file people edit. The generated files go into each output's own `tokens/` folder:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" tokens build tokens/tokens.json --out site/tokens --json
+```
+
+When a template is copied in, delete the sample `tokens.json` inside `site/tokens/` or `app/tokens/` so there is no second source of truth. Nothing else changes: the templates import `tokens/tokens.css`, `tokens.theme.css` and `tokens.data.json` relative to their own root.
 
 ## state.json
 
