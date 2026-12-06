@@ -13,9 +13,8 @@ import Switch from '../components/ui/Switch.vue';
 import EmptyState from '../components/states/EmptyState.vue';
 import LoadingState from '../components/states/LoadingState.vue';
 import ErrorState from '../components/states/ErrorState.vue';
-import { useToast } from '../composables/useToast';
+import { toast } from '../composables/toast';
 
-const { toast } = useToast();
 const name = ref('');
 const email = ref('ayla@studio');
 const reminders = ref(true);
@@ -34,8 +33,14 @@ function save() {
   setTimeout(() => {
     saving.value = false;
     dialogOpen.value = false;
-    toast({ title: 'Class created', description: 'Morning flow is now open for bookings.', tone: 'success', action: { label: 'View', onClick: () => {} } });
+    toast({ title: 'Class created', description: 'Morning flow is now open for bookings.', tone: 'success', action: { label: 'View', altText: 'Open Morning flow from the Classes list' } });
   }, 900);
+}
+function raiseSeveral() {
+  toast({ title: 'Morning flow: 2 spots left', tone: 'neutral' });
+  toast({ title: 'Ayla booked Thursday 18:30', tone: 'success' });
+  toast({ title: 'Invoice #1042 sent', tone: 'success' });
+  toast({ title: 'Studio B is now free at 19:00', tone: 'neutral' });
 }
 </script>
 
@@ -105,6 +110,7 @@ function save() {
         </Menu>
         <Button variant="secondary" @click="toast({ title: 'Changes saved', tone: 'success' })">Success toast</Button>
         <Button variant="ghost" @click="toast({ title: 'Could not reach the server', description: 'Your edits are kept; we will retry in a moment.', tone: 'danger' })">Error toast</Button>
+        <Button variant="ghost" @click="raiseSeveral">Several at once</Button>
       </div>
     </Card>
 

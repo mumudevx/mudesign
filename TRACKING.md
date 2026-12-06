@@ -107,7 +107,7 @@ Rules:
   - it waits for finite animations to finish;
   - it hides sticky or fixed bars outside the target during `--selector` captures.
 - **Test temp dirs moved into the repo** (`engine/test/.tmp`, gitignored). Earlier runs had used the system temp dir, which is outside the allowed write locations. Those leftovers were deleted.
-- **Toasts in the Vue template use the classic Reka UI parts**, not the new `createToastManager()` API that 2.12 added. The classic parts are the documented, stable path. The manager could replace `useToast` later.
+- **Toasts in the Vue template use Reka UI's toast manager** (`createToastManager` + `useToastManager`, 2.12). They first shipped with the classic parts. The owner decided to switch after Phase 9, and the switch was verified in the browser. Toasts are rendered oldest first because Reka orders the stack by mount order (newest-first rendering hid the newest toast of a batch).
 - **Plugin icon** (`.claude-plugin/icon.png`, 1024px, original geometric mark) was added to clear the validator's ICON_MISSING warning. The owner may want to replace it.
 - **Added `semantic.color.scrim` and `semantic.color.highlight.fg` to the sample tokens.** Both came from contrast and dark-mode failures found in the screenshots.
 - **`claude --plugin-dir` lists 10 skills to the model, not 11.** `setup` has `disable-model-invocation: true`, so it is hidden from the model's list. It still resolves as a user command (`/mudesign:setup check` was run). This is intended.
@@ -155,5 +155,4 @@ Rules:
 - the plugin icon,
 - the default model (EmbeddingGemma) versus Qwen3,
 - the ~510 MB engine dependency size,
-- whether to adopt Reka's `createToastManager`,
 - the library has no pricing-section example yet (the dry-run search found none).

@@ -14,15 +14,15 @@ Pinned: `vue@3.5.47`, `vite@8.4.1`, `@vitejs/plugin-vue@6.1.1`, `vue-router@5.6.
 ```
 src/
   main.ts                    createApp + router + global.css
-  App.vue                    <ToastProvider> + <RouterView>
+  App.vue                    <Toaster> (ToastProvider + toast manager) around the shell and <RouterView>
   router.ts                  routes; every page lazy-loaded
   layouts/AppShell.vue       sidebar / top bar / content area, responsive
   pages/DesignSystemPage.vue tokens, type, colour, spacing, motion
   pages/UiLibraryPage.vue    every component with its states
-  components/ui/             Button, Input, Dialog, Menu, Tabs, Switch, Toast, Badge, ...
+  components/ui/             Button, TextField, Dialog, Menu, Tabs, Switch, Toaster + ToastList, Badge, ...
   components/states/         EmptyState, LoadingState (skeletons), ErrorState
   components/app/            product-specific components
-  composables/               useToast, useTheme, ...
+  composables/               toast.ts (createToastManager + toast()), useTheme, ...
 tokens/tokens.json           source of truth; tokens.css / tokens.theme.css generated
 ```
 
@@ -34,7 +34,7 @@ mudesign builds the design system, the UI library and the shell. It does **not**
 - Router: `createRouter({ history: createWebHistory(), routes })` with `component: () => import('./pages/X.vue')` for every page (code splitting). Use `RouterLink` with `active-class`/`aria-current` for navigation. Vue Router 5 keeps the familiar `createRouter`, `createWebHistory`, `RouterView`, `RouterLink`, `useRoute`, `useRouter` API.
 - Components in `components/ui/` are presentation only: no fetching, no global state. Variants are props mapped to **complete** class strings (Tailwind cannot see concatenated names).
 - Every async view has four states designed up front: loading (skeleton with the real layout's shape, not a spinner in the void), empty (what goes here, why it is empty, one action), error (what happened in plain words, a retry), and success.
-- Toasts for transient confirmations only; errors that block the user belong inline, next to what failed.
+- Toasts for transient confirmations only; errors that block the user belong inline, next to what failed. Raise one with `import { toast } from '@/composables/toast'` (relative path in the template), for example `toast({ title, description?, tone?: 'neutral' | 'success' | 'danger', action?: { label, altText, onClick? } })`. It works outside components too, because it uses Reka's module-level toast manager.
 - Keep reactive state small and local; reach for a store only when two distant routes share state.
 
 ## Vite 8 notes

@@ -47,7 +47,7 @@ Conclusions used by the engine:
 | @vitejs/plugin-vue | 6.1.1 | |
 | vue-router | 5.6.1 | Still `createRouter`, `createWebHistory`, `RouterView`, `RouterLink`, `useRoute`, `useRouter` (checked exports). Peer vite ^7.3 or ^8 |
 | tailwindcss / @tailwindcss/vite | 4.3.5 | CSS-first config, `@import "tailwindcss"`, `@theme`, `@custom-variant` |
-| reka-ui | 2.12.0 | Exports checked: Dialog*, DropdownMenu*, Tabs*, Switch*, Tooltip*, Toast* (Provider/Viewport/Root), VisuallyHidden, and 50+ other `*Root` parts |
+| reka-ui | 2.12.0 | Exports checked: Dialog*, DropdownMenu*, Tabs*, Switch*, Tooltip*, Toast* (Provider/Viewport/Root/Title/Description/Action/Close), `createToastManager` + `useToastManager` (toast manager; `ToastProvider` props `toastManager` and `limit`; `ToastRoot :toast`), VisuallyHidden, and 50+ other `*Root` parts |
 | motion (vanilla JS) | 15.0.1 | `import { animate, inView, scroll, stagger, hover, press, spring } from "motion"` (exports checked) |
 | motion-v (Motion for Vue) | 2.13.0 | `import { motion, AnimatePresence, MotionConfig, useInView, useScroll, useReducedMotion } from "motion-v"`; `<motion.div :initial :animate :whileInView :exit :transition>`; `MotionConfig reducedMotion="user"\|"never"\|"always"`. Peer: `@vueuse/core` (15.1.0) |
 | playwright | 1.65.2 | `playwright install --only-shell chromium` installs only the headless shell (≈206 MB on disk) |

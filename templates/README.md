@@ -42,7 +42,11 @@ These were observed while building with the pinned versions and add to `docs/ver
 - **Reka UI 2.12.0**:
   - `SwitchRoot` uses `v-model` (`modelValue`).
   - `ToastRoot` uses `v-model:open`, and `ToastProvider` takes `duration` and `swipe-direction`.
-  - It also exports a new `createToastManager()` / `useToastManager()` API. The template uses the stable `ToastProvider` + `ToastRoot` + `ToastViewport` parts with a small `useToast` composable instead.
+  - Toasts use the 2.12 toast manager:
+    - `src/composables/toast.ts` creates the manager with `createToastManager()` and exports `toast()`.
+    - `Toaster.vue` passes the manager to `ToastProvider` (`limit` 3, 6 s).
+    - `ToastList.vue` renders `useToastManager().toasts` through `<ToastRoot :toast>`. It renders them oldest first because Reka orders the stack by mount order (see `library/stack-rules/reka-ui.md`).
+    - Checked in the browser: the announcement, close button, timeout, Escape via F8, the action with `altText`, and four toasts at once (newest at the bottom, oldest hidden).
   - `DialogContent` moves focus to the first field on open and closes on Escape (checked in the browser).
 - **Tabler in Astro:** `@tabler/icons@3.55.0` exports `./*` → `./icons/*`. In Astro 7.4, `import ToolIcon from '@tabler/icons/outline/tool.svg'` renders as an inline SVG component that accepts `class`. Confirmed in the end-to-end dry run.
 - **Static Fontsource packages** (`@fontsource/barlow@5.3.0`) are imported per weight (`@fontsource/barlow/600.css`) and declare the plain family name ("Barlow"). Variable packages declare "<Name> Variable".
