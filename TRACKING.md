@@ -65,10 +65,10 @@ Rules:
 - [x] Commit
 
 ## Phase 6 — References and agents
-- [ ] `references/discovery.md`, `directions.md`, `design-system-spec.md`, `build-loop.md`, `state.md`, `quality-bar.md`
-- [ ] `agents/library-researcher.md`
-- [ ] `agents/design-critic.md`
-- [ ] Commit
+- [x] `references/discovery.md`, `directions.md`, `design-system-spec.md`, `build-loop.md`, `state.md`, `quality-bar.md`
+- [x] `agents/library-researcher.md`
+- [x] `agents/design-critic.md`
+- [x] Commit
 
 ## Phase 7 — Skills
 - [ ] `setup`
