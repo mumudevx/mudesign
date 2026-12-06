@@ -30,7 +30,7 @@ Ask only if it is unclear from context. A brand PDF for this client goes in the 
 ingest md <file> --scope global --title "…" --topics a,b --json
 ingest pdf <file> --scope global --title "…" --topics a,b --json
 ```
-Read enough of the source to give it an accurate title and 3–6 topics. PDFs are converted to text page by page. Say if a PDF yielded little text (it may be a scan); OCR is not supported.
+Read enough of the source to give it an accurate title and 3–6 topics. Passages that are not prose (type specimen pages, indexes, contents pages with leader dots, lone page numbers) are left out of the search index automatically; the result's `index.skipped` says how many. The stored source file keeps the full text. PDFs are converted to text page by page. Say if a PDF yielded little text (it may be a scan); OCR is not supported.
 
 **EPUB book**
 ```

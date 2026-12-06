@@ -64,7 +64,7 @@ function writeSource(scope, opts, { title, kind, source, topics, body, extra = {
 
 async function refresh(scope, opts) {
   const r = await buildIndex(scope, opts);
-  return { docs: r.docs, chunks: r.chunks, embedded: r.embedded, mode: r.mode, errors: r.errors };
+  return { docs: r.docs, chunks: r.chunks, embedded: r.embedded, skipped: r.skipped || 0, mode: r.mode, errors: r.errors };
 }
 
 // ---------------------------------------------------------------- markdown

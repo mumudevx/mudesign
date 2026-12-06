@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { scopeRoot, cacheDir, exists } from './paths.mjs';
 import { scanScope } from './library.mjs';
-import { chunkMarkdown } from './chunk.mjs';
+import { chunkMarkdown, noiseReason, stripPageNumbers } from './chunk.mjs';
 import { readIndex, writeIndex } from './store.mjs';
 import { Embedder, modelSpec } from './embed.mjs';
 import { hasDep } from './deps.mjs';
@@ -39,9 +39,22 @@ function stripTitle(heading, title) {
   return heading.startsWith(title + ' > ') ? heading.slice(title.length + 3) : heading;
 }
 
-function docChunks(doc, root) {
+// Text extracted from books and web pages carries non-prose passages (specimen pages,
+// indexes, contents pages with leader dots). Hand-written notes and examples do not,
+// and may legitimately be short or code-heavy, so only extracted kinds are filtered.
+const EXTRACTED_KINDS = new Set(['pdf', 'epub', 'web']);
+// Bump when the noise rules change, so extracted documents are re-chunked once.
+const NOISE_FILTER_VERSION = 1;
+
+function docChunks(doc, root, stats) {
   const rel = path.relative(root, doc.path).split(path.sep).join('/');
-  const pieces = doc.type === 'example' ? [{ heading: '', text: doc.text }] : chunkMarkdown(doc.text);
+  let pieces;
+  if (doc.type === 'example') pieces = [{ heading: '', text: doc.text }];
+  else if (EXTRACTED_KINDS.has(doc.kind)) {
+    const all = chunkMarkdown(doc.kind === 'pdf' ? stripPageNumbers(doc.text) : doc.text);
+    pieces = all.filter((p) => !noiseReason(p.text));
+    if (stats) stats.skipped += all.length - pieces.length;
+  } else pieces = chunkMarkdown(doc.text);
   return pieces.map((p, n) => ({
     doc: doc.id,
     n,
@@ -74,9 +87,12 @@ export async function buildIndex(scope, opts = {}) {
   const toEmbed = [];
   const docsManifest = {};
   let reused = 0;
+  const stats = { skipped: 0 };
+  const filterCurrent = prev?.manifest.noiseFilter === NOISE_FILTER_VERSION;
   for (const doc of docs) {
     const old = prev?.manifest.docs?.[doc.id];
-    const canReuse = old && old.hash === doc.hash && (!useVectors || prevModelOk);
+    const canReuse =
+      old && old.hash === doc.hash && (!useVectors || prevModelOk) && (filterCurrent || !EXTRACTED_KINDS.has(doc.kind));
     const start = chunks.length;
     if (canReuse) {
       for (let i = old.start; i < old.start + old.count; i++) {
@@ -85,7 +101,7 @@ export async function buildIndex(scope, opts = {}) {
       }
       reused++;
     } else {
-      for (const c of docChunks(doc, root)) {
+      for (const c of docChunks(doc, root, stats)) {
         toEmbed.push(chunks.length);
         chunks.push(c);
         vectors.push(null);
@@ -120,6 +136,7 @@ export async function buildIndex(scope, opts = {}) {
     model: useVectors ? { key: spec.key, id: spec.id, dims: spec.dims } : null,
     docs: docsManifest,
     chunkCount: chunks.length,
+    noiseFilter: NOISE_FILTER_VERSION,
   };
   if (!opts.readOnly) writeIndex(dir, { manifest, chunks, vectors: useVectors ? vectors : null });
   return {
@@ -128,6 +145,7 @@ export async function buildIndex(scope, opts = {}) {
     docs: docs.length,
     chunks: chunks.length,
     embedded: useVectors ? toEmbed.length : 0,
+    skipped: stats.skipped,
     reused,
     mode: useVectors ? 'hybrid' : 'keyword',
     errors,
@@ -145,6 +163,8 @@ export function indexIsStale(scope, opts = {}, modelKey = null) {
   if (!idx) return docs.length > 0;
   const known = idx.manifest.docs || {};
   if (Object.keys(known).length !== docs.length) return true;
+  // An index built before the current noise rules still holds the passages they drop.
+  if (idx.manifest.noiseFilter !== NOISE_FILTER_VERSION && docs.some((d) => EXTRACTED_KINDS.has(d.kind))) return true;
   return docs.some((d) => known[d.id]?.hash !== d.hash);
 }
 

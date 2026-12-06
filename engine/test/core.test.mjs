@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chunkMarkdown, splitSections } from '../src/chunk.mjs';
+import { chunkMarkdown, splitSections, noiseReason, stripPageNumbers } from '../src/chunk.mjs';
 import { BM25, rrf, tokenize } from '../src/bm25.mjs';
 import { readIndex, writeIndex } from '../src/store.mjs';
 import { parseFrontmatter, stringifyFrontmatter } from '../src/frontmatter.mjs';
@@ -73,4 +73,27 @@ test('store round trip keeps chunks and vectors aligned', () => {
   writeIndex(dir, { manifest: { model: null, docs: {} }, chunks, vectors: null });
   assert.equal(readIndex(dir).vectors, null);
   assert.equal(fs.existsSync(path.join(dir, 'vectors.bin')), false);
+});
+
+test('noise check flags non-prose passages and leaves prose alone, in any language', () => {
+  const prose = [
+    'A baseline grid aligns every line of text to a shared vertical rhythm, which keeps columns level across a spread.',
+    'Satır uzunluğu kırk beş ile yetmiş beş karakter arasında tutulduğunda göz bir sonraki satırın başını kolayca bulur.',
+    'Use 4.5:1 for body text and 3:1 for large text or UI parts; check each pair in both the light and the dark theme.',
+    'Set `font-size: clamp(1rem, 2vw, 1.25rem)` on body copy so that it grows with the viewport but never past the cap.',
+  ];
+  for (const t of prose) assert.equal(noiseReason(t), null, t);
+  const noise = [
+    'aa bb cc AAHHabcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz 1234567890 1234567890 ABCDEFGHIJKLMN',
+    'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz Inter Work Sans',
+    '344, 346, 348 Caslon, William 255, 355 Caslon Foundry 348, 355 Caspari 226, 256, 264, 265, 335 Cassandre 348',
+    'About the Author ������������������������������������������� xvii About the Reviewer ������������������������ xix',
+    'Josef Albers Interaction of Color',
+    'BLUE BLUE BLUE GREEN GREEN BLUE BLUE GREEN BLUE GREEN GREEN BLUE BLUE BLUE GREEN GREEN BLUE BLUE GREEN BLUE GREEN',
+  ];
+  for (const t of noise) assert.notEqual(noiseReason(t), null, t);
+});
+
+test('page-number lines are stripped without touching numbers inside sentences', () => {
+  assert.equal(stripPageNumbers('First paragraph ends.\n\n75\nSecond has 12 columns.\n  9  \nThird.'), 'First paragraph ends.\n\nSecond has 12 columns.\nThird.');
 });

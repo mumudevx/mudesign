@@ -93,3 +93,35 @@ export function chunkMarkdown(markdown, opts = {}) {
   }
   return chunks;
 }
+
+/**
+ * Text pulled out of PDFs and books includes passages that are not prose: type
+ * specimen pages ("abcdefghijklmnopqrstuvwxyz 1234567890"), tables of figures, running
+ * headers, lone page numbers. Indexed, they match queries by accident and push real
+ * passages down. This reports why a chunk is noise, or null when it reads as prose.
+ *
+ * The checks are about shape, not vocabulary, so they work in any language.
+ */
+export function noiseReason(text) {
+  const tokens = String(text).split(/\s+/).filter(Boolean);
+  if (!tokens.length) return 'empty';
+  // A word: letters (with inner apostrophes or hyphens), optional surrounding punctuation.
+  const words = tokens
+    .map((t) => t.replace(/^[("'“‘[]+|[)"'”’\].,;:!?…]+$/g, ''))
+    .filter((t) => /^\p{L}[\p{L}\p{M}'’-]*$/u.test(t) && t.length <= 24);
+  const real = words.filter((w) => w.length >= 3);
+  if (real.length < 8) return 'too little text';
+  if (words.length / tokens.length < 0.5) return 'mostly numbers or symbols';
+  const distinct = new Set(real.map((w) => w.toLowerCase())).size;
+  if (real.length >= 20 && distinct / real.length < 0.3) return 'repeated words';
+  // Specimen lines are long unbroken letter runs or strings of one- and two-letter pairs.
+  const runs = tokens.filter((t) => t.length > 24 && !/^https?:|[/@]/.test(t)).length;
+  if (runs / tokens.length > 0.08) return 'letter runs';
+  if ((words.length - real.length) / words.length > 0.6) return 'letter pairs';
+  return null;
+}
+
+/** Drop lines that are only a page number, which PDFs leave between paragraphs. */
+export function stripPageNumbers(text) {
+  return String(text).replace(/^[ \t]*\d{1,4}[ \t]*$\n?/gm, '');
+}

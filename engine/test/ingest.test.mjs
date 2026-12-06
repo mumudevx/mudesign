@@ -157,6 +157,40 @@ test('ingest epub refuses DRM-protected and non-EPUB files with a clear message'
   }
 });
 
+test('noise in extracted sources is kept out of the index; hand-written notes are not filtered', async () => {
+  const env = isolate();
+  try {
+    const dir = path.join(env.home, 'library', 'sources');
+    fs.mkdirSync(dir, { recursive: true });
+    const specimen = 'aa bb cc AAHHabcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz 1234567890 1234567890 ABCDEFGHIJKLMN';
+    const prose = 'Old-style figures sit comfortably inside running text because they share the rhythm of the lowercase letters around them.';
+    fs.writeFileSync(path.join(dir, 'book.md'), `---\ntitle: Figures Book\nkind: pdf\n---\n\n# Figures Book\n\n## Page 1\n\n${prose}\n\n41\n\n## Page 2\n\n${specimen}\n`);
+    fs.writeFileSync(path.join(dir, 'note.md'), `---\ntitle: Specimen Note\nkind: markdown\n---\n\n# Specimen Note\n\n${specimen}\n`);
+    const { buildIndex, indexIsStale } = await import('../src/indexer.mjs');
+    const { readIndex } = await import('../src/store.mjs');
+    const r = await buildIndex('global', { keywordOnly: true });
+    assert.equal(r.skipped, 1);
+    const texts = r.index.chunks.map((c) => `${c.doc}: ${c.text}`);
+    assert.ok(texts.some((t) => t.startsWith('sources/book: Old-style figures')));
+    assert.ok(!texts.some((t) => t.startsWith('sources/book:') && t.includes('AAHH')));
+    assert.ok(!texts.some((t) => /\n41(\n|$)/.test(t)));
+    assert.ok(texts.some((t) => t.startsWith('sources/note:') && t.includes('AAHH')));
+    // An index written before the filter existed is treated as stale and rebuilt.
+    const manifestFile = path.join(r.dir, 'manifest.json');
+    const m = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+    assert.equal(indexIsStale('global', {}, null), false);
+    delete m.noiseFilter;
+    fs.writeFileSync(manifestFile, JSON.stringify(m));
+    assert.equal(indexIsStale('global', {}, null), true);
+    assert.equal(readIndex(r.dir).manifest.noiseFilter, undefined);
+    const again = await buildIndex('global', { keywordOnly: true });
+    assert.equal(again.changed, true);
+    assert.equal(again.skipped, 1);
+  } finally {
+    env.restore();
+  }
+});
+
 test('ingest url extracts the readable article as markdown', { skip: !hasDep('@mozilla/readability') && 'readability not installed' }, async () => {
   const env = isolate();
   try {
