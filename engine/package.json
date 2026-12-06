@@ -1,0 +1,25 @@
+{
+  "name": "mudesign-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local engine for the mudesign Claude Code plugin: knowledge library search, ingest, design tokens, contrast checks and screenshots.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mudesign": "bin/mudesign.mjs"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@mozilla/readability": "0.6.0",
+    "linkedom": "0.18.15",
+    "playwright": "1.65.2",
+    "turndown": "7.2.5",
+    "unpdf": "2.2.3"
+  }
+}

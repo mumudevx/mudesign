@@ -1,0 +1,9 @@
+{
+  "type": "sections",
+  "name": "Split hero with proof strip",
+  "summary": "Two-column hero: headline and call to action on the left, product visual on the right.",
+  "tags": { "style": ["editorial"], "industry": ["saas"], "tone": ["confident"], "density": ["airy"] },
+  "when_to_use": "Landing pages that need one clear call to action and a product picture above the fold.",
+  "when_not_to_use": "Content-heavy pages where the first screen should show many entry points.",
+  "source": "original"
+}

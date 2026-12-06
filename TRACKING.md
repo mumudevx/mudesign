@@ -18,17 +18,17 @@ Rules:
 - [x] Commit
 
 ## Phase 1 — Engine core
-- [ ] `engine/package.json`, CLI entry `engine/bin/mudesign.mjs` with subcommand routing and `--json` output
-- [ ] Dependency install location in a persistent data dir (survives plugin updates); engine resolves deps from there
-- [ ] Paths and scopes: bundled (`library/`), global (`~/.mudesign/library/`), project (`<project>/.mudesign/library/`); models in `~/.mudesign/models/`
-- [ ] Chunker for markdown/plain text (heading aware, size + overlap)
-- [ ] Embedder wrapper (default EmbeddingGemma, configurable model, query/document prompts as the model requires)
-- [ ] Store: `chunks.jsonl` + `vectors.bin` (Float32) + `manifest.json` (model id, dims, file hashes for incremental rebuild)
-- [ ] `index build [--scope]`
-- [ ] `search` — vector cosine + BM25, RRF fusion, `--type`, `--tags`, `--scope`, `--k`; keyword-only fallback when the model is not installed
-- [ ] `doctor`
-- [ ] Tests (`node --test`): chunker, store round trip, fusion, filters, fallback path, Turkish query matching English content
-- [ ] Commit
+- [x] `engine/package.json`, CLI entry `engine/bin/mudesign.mjs` with subcommand routing and `--json` output
+- [x] Dependency install location in a persistent data dir (survives plugin updates); engine resolves deps from there
+- [x] Paths and scopes: bundled (`library/`), global (`~/.mudesign/library/`), project (`<project>/.mudesign/library/`); models in `~/.mudesign/models/`
+- [x] Chunker for markdown/plain text (heading aware, size + overlap)
+- [x] Embedder wrapper (default EmbeddingGemma, configurable model, query/document prompts as the model requires)
+- [x] Store: `chunks.jsonl` + `vectors.bin` (Float32) + `manifest.json` (model id, dims, file hashes for incremental rebuild)
+- [x] `index build [--scope]`
+- [x] `search` — vector cosine + BM25, RRF fusion, `--type`, `--tags`, `--scope`, `--k`; keyword-only fallback when the model is not installed
+- [x] `doctor`
+- [x] Tests (`node --test`): chunker, store round trip, fusion, filters, fallback path, Turkish query matching English content
+- [x] Commit
 
 ## Phase 2 — Ingest and library management
 - [ ] `ingest md` and `ingest pdf`
