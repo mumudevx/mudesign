@@ -66,3 +66,50 @@ export function isolate({ withModels = false } = {}) {
     },
   };
 }
+
+/**
+ * Build a zip archive in memory (used for EPUB fixtures). Each file is
+ * { name, data, store? }; store keeps it uncompressed, as EPUB requires for `mimetype`.
+ */
+export function makeZip(files) {
+  const zlib = process.getBuiltinModule('node:zlib');
+  const locals = [];
+  const central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = Buffer.from(f.name, 'utf8');
+    const raw = Buffer.from(f.data, 'utf8');
+    const method = f.store ? 0 : 8;
+    const comp = f.store ? raw : zlib.deflateRawSync(raw);
+    const crc = typeof zlib.crc32 === 'function' ? zlib.crc32(raw) : 0;
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(method, 8);
+    local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(comp.length, 18);
+    local.writeUInt32LE(raw.length, 22);
+    local.writeUInt16LE(name.length, 26);
+    const cen = Buffer.alloc(46);
+    cen.writeUInt32LE(0x02014b50, 0);
+    cen.writeUInt16LE(20, 4);
+    cen.writeUInt16LE(20, 6);
+    cen.writeUInt16LE(method, 10);
+    cen.writeUInt32LE(crc, 16);
+    cen.writeUInt32LE(comp.length, 20);
+    cen.writeUInt32LE(raw.length, 24);
+    cen.writeUInt16LE(name.length, 28);
+    cen.writeUInt32LE(offset, 42);
+    locals.push(local, name, comp);
+    central.push(cen, name);
+    offset += 30 + name.length + comp.length;
+  }
+  const cenBuf = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(files.length, 8);
+  end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(cenBuf.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, cenBuf, end]);
+}

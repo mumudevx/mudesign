@@ -19,7 +19,7 @@ Arguments: $ARGUMENTS
 
 | Part | Size | Where | What it enables | Without it |
 |---|---|---|---|---|
-| Engine packages | ~510 MB | `${CLAUDE_PLUGIN_DATA}/engine` (kept across plugin updates) | Everything below, plus PDF and web page import | Only tokens, contrast and keyword search work |
+| Engine packages | ~510 MB | `${CLAUDE_PLUGIN_DATA}/engine` (kept across plugin updates) | Everything below, plus PDF, EPUB and web page import | Only tokens, contrast and keyword search work |
 | Embedding model | ~310 MB (EmbeddingGemma, default) or ~615 MB (Qwen3-Embedding-0.6B) | `~/.mudesign/models` | Search by meaning, across languages (a Turkish question finds English notes) | Search falls back to keywords and tags |
 | Headless Chromium | ~210 MB | `~/.mudesign/browsers` | Screenshots of the work at 3 screen sizes; live-site references | mudesign cannot look at what it builds. This seriously weakens the build loop |
 

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { isolate, FIXTURES } from './helpers.mjs';
+import { isolate, FIXTURES, makeZip, tempDir } from './helpers.mjs';
 import { hasDep } from '../src/deps.mjs';
 
 const ING = path.join(FIXTURES, 'ingest');
-const { ingestMarkdown, ingestPdf, ingestUrl, ingestExample, ingestSite } = await import('../src/ingest.mjs');
+const { ingestMarkdown, ingestPdf, ingestEpub, ingestUrl, ingestExample, ingestSite } = await import('../src/ingest.mjs');
 const { search } = await import('../src/search.mjs');
 const { libraryList, libraryRemove } = await import('../src/library-cmd.mjs');
 const { validateMeta } = await import('../src/meta-schema.mjs');
@@ -80,6 +80,78 @@ test('ingest pdf extracts text per page into the global scope', { skip: !hasDep(
     assert.match(text, /45 and 75 characters/);
     const s = await search('modular type scale ratio', { k: 3 });
     assert.equal(s.results[0].id, 'sources/type-scale-field-notes');
+  } finally {
+    env.restore();
+  }
+});
+
+function epubFiles({ drm = false } = {}) {
+  const xhtml = (body) =>
+    `<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body>${body}</body></html>`;
+  const files = [
+    { name: 'mimetype', data: 'application/epub+zip', store: true },
+    {
+      name: 'META-INF/container.xml',
+      data: '<?xml version="1.0"?><container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles><rootfile full-path="OEBPS/book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>',
+    },
+    {
+      name: 'OEBPS/book.opf',
+      data: `<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Grids &amp; Rhythm</dc:title><dc:creator>Deniz Arı</dc:creator><dc:language>en</dc:language></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="c2" href="text/ch%202.xhtml" media-type="application/xhtml+xml"/><item id="c1" href="text/ch1.xhtml" media-type="application/xhtml+xml"/><item id="img" href="img/a.png" media-type="image/png"/></manifest><spine><itemref idref="nav"/><itemref idref="c1"/><itemref idref="c2"/></spine></package>`,
+    },
+    { name: 'OEBPS/nav.xhtml', data: xhtml('<nav><ol><li><a href="text/ch1.xhtml">Table of contents entry</a></li></ol></nav>') },
+    {
+      name: 'OEBPS/text/ch1.xhtml',
+      data: xhtml('<h1>Baseline grids</h1><p>A baseline grid aligns every line of text to a shared vertical rhythm of four or eight pixels.</p><img src="../img/a.png" alt="diagram"/><h2>Choosing the unit</h2><p>Pick the unit from the body line height, see <a href="ch%202.xhtml">the next chapter</a>.</p>'),
+    },
+    {
+      name: 'OEBPS/text/ch 2.xhtml',
+      data: xhtml('<h1>Column gutters</h1><p>Gutters wider than the line height separate columns; İstanbul&#8217;s signage uses narrow ones.</p>'),
+    },
+  ];
+  if (drm) {
+    files.push({
+      name: 'META-INF/encryption.xml',
+      data: '<encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><EncryptedData xmlns="http://www.w3.org/2001/04/xmlenc#"><EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"/></EncryptedData></encryption>',
+    });
+  }
+  return files;
+}
+
+test('ingest epub keeps chapter structure and reading order', { skip: !hasDep('turndown') && 'turndown not installed' }, async () => {
+  const env = isolate();
+  try {
+    const file = path.join(tempDir(), 'grids.epub');
+    fs.writeFileSync(file, makeZip(epubFiles()));
+    const r = await ingestEpub(file, { topics: 'grid,layout' });
+    assert.equal(r.title, 'Grids & Rhythm');
+    assert.equal(r.author, 'Deniz Arı');
+    assert.equal(r.chapters, 2);
+    const text = fs.readFileSync(r.path, 'utf8');
+    assert.match(text, /^# Grids & Rhythm$/m);
+    // Chapter headings are pushed one level down, in spine order (not manifest order).
+    assert.ok(text.indexOf('## Baseline grids') < text.indexOf('## Column gutters'));
+    assert.match(text, /### Choosing the unit/);
+    assert.match(text, /İstanbul’s signage/);
+    assert.match(text, /see the next chapter\./);
+    assert.doesNotMatch(text, /Table of contents entry/);
+    assert.doesNotMatch(text, /a\.png|diagram/);
+    const s = await search('baseline grid vertical rhythm', { k: 3 });
+    assert.equal(s.results[0].id, 'sources/grids-rhythm');
+  } finally {
+    env.restore();
+  }
+});
+
+test('ingest epub refuses DRM-protected and non-EPUB files with a clear message', async () => {
+  const env = isolate();
+  try {
+    const dir = tempDir();
+    const drm = path.join(dir, 'locked.epub');
+    fs.writeFileSync(drm, makeZip(epubFiles({ drm: true })));
+    await assert.rejects(() => ingestEpub(drm, {}), /DRM-protected/);
+    const notZip = path.join(dir, 'fake.epub');
+    fs.writeFileSync(notZip, 'plain text, not an archive at all');
+    await assert.rejects(() => ingestEpub(notZip, {}), /Not a zip archive/);
   } finally {
     env.restore();
   }

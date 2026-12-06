@@ -47,7 +47,7 @@ Run `/mudesign:setup` once. It shows what is missing and how big it is, and inst
 
 | Part | Size | Stored in | Enables |
 |---|---|---|---|
-| Engine packages | ~510 MB | the plugin's data folder (`~/.claude/plugins/data/…`), kept across updates | semantic search, PDF/URL import, screenshots |
+| Engine packages | ~510 MB | the plugin's data folder (`~/.claude/plugins/data/…`), kept across updates | semantic search, PDF/EPUB/URL import, screenshots |
 | Embedding model: EmbeddingGemma 300M (default) | ~310 MB | `~/.mudesign/models` | search by meaning, across languages |
 | …or Qwen3-Embedding-0.6B (optional) | ~615 MB | `~/.mudesign/models` | same, larger model |
 | Headless Chromium | ~210 MB | `~/.mudesign/browsers` | screenshots of the work, live-site references |
@@ -67,7 +67,7 @@ Switch models with `/mudesign:setup model qwen3` (or `model embeddinggemma`). In
 | `/mudesign:page` | Add a page to the site or app |
 | `/mudesign:section` | Add or redo one section of a website page |
 | `/mudesign:component` | Add a component to the app's UI library |
-| `/mudesign:ingest` | Add a PDF, Markdown note, article URL, UI example or live-site reference to the library |
+| `/mudesign:ingest` | Add a PDF, EPUB book, Markdown note, article URL, UI example or live-site reference to the library |
 | `/mudesign:library` | List, search, remove, validate, rebuild |
 | `/mudesign:audit` | Token compliance, accessibility, responsive and consistency report, with optional fixes |
 | `/mudesign:update-system` | Change tokens and apply the change everywhere, with before/after screenshots |

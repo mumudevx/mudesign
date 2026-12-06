@@ -1,6 +1,6 @@
 ---
 name: ingest
-description: Add a source to the mudesign knowledge library — a PDF, a Markdown note, a web article URL, a UI example (code plus metadata and optional screenshot), or a live-site reference (measured type, colour and spacing plus screenshots, with observations written by Claude) — into the global library or this project's library. Use when the user wants mudesign to learn from a document, article, site or snippet they like.
+description: Add a source to the mudesign knowledge library — a PDF, an EPUB book, a Markdown note, a web article URL, a UI example (code plus metadata and optional screenshot), or a live-site reference (measured type, colour and spacing plus screenshots, with observations written by Claude) — into the global library or this project's library. Use when the user wants mudesign to learn from a document, article, site or snippet they like.
 argument-hint: "<file | url | folder> [global | project]"
 ---
 
@@ -11,7 +11,7 @@ The library is what mudesign consults while designing. Good entries are specific
 **Language:** talk to the user in their language. Library text you write yourself (titles, `when_to_use`, observations) is in English, so it stays consistent with the rest of the library; semantic search still finds it from any language.
 
 **Plugin root:** `${CLAUDE_PLUGIN_ROOT}`. The engine is `node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" <command> --json`. Run `doctor --json` first:
-- PDF, URL and site ingest need the engine packages, and site ingest also needs the browser. If they are missing, point to `/mudesign:setup`.
+- PDF, EPUB, URL and site ingest need the engine packages, and site ingest also needs the browser. If they are missing, point to `/mudesign:setup`.
 - Without the model, entries are still searchable by keyword.
 
 Source: $ARGUMENTS
@@ -31,6 +31,14 @@ ingest md <file> --scope global --title "…" --topics a,b --json
 ingest pdf <file> --scope global --title "…" --topics a,b --json
 ```
 Read enough of the source to give it an accurate title and 3–6 topics. PDFs are converted to text page by page. Say if a PDF yielded little text (it may be a scan); OCR is not supported.
+
+**EPUB book**
+```
+ingest epub <file> --scope global --title "…" --topics a,b --json
+```
+Prefer the EPUB when the user has both formats of a book. An EPUB keeps the chapter and section headings, so the text is split along the book's own structure; a PDF only gives text page by page, with headings lost and multi-column pages sometimes out of order. Title, author and language are read from the book. The result reports chapters and word count. DRM-protected books cannot be read; say so and ask for a DRM-free copy.
+
+**A folder of files**: ingest each PDF, EPUB and Markdown file in it one at a time, choosing the command by extension. Report at the end which were added and which failed, with the reason (scanned PDF, DRM).
 
 **Web article (URL)**
 ```

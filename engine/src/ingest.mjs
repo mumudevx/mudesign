@@ -2,6 +2,7 @@
 //
 //   ingest md <file>        markdown note        -> sources/<slug>.md
 //   ingest pdf <file>       PDF text, per page   -> sources/<slug>.md
+//   ingest epub <file>      book, by chapter     -> sources/<slug>.md
 //   ingest url <url>        readable article     -> sources/<slug>.md
 //   ingest example <dir>    UI example           -> examples/<type>/<id>/
 //   ingest site <url>       live-site reference  -> references/<slug>/ (screenshots + measured facts)
@@ -21,6 +22,7 @@ import { validateMeta } from './meta-schema.mjs';
 import { importDep } from './deps.mjs';
 import { buildIndex } from './indexer.mjs';
 import { launchChromium } from './browser.mjs';
+import { readEpub } from './epub.mjs';
 
 const USER_AGENT = 'Mozilla/5.0 (compatible; mudesign-library/0.1; local design notes)';
 
@@ -118,6 +120,35 @@ export async function ingestPdf(file, opts = {}) {
     extra: { pages: totalPages },
   });
   return { type: 'source', kind: 'pdf', title, scope, path: out, pages: totalPages, index: await refresh(scope, opts) };
+}
+
+// ---------------------------------------------------------------- epub
+
+export async function ingestEpub(file, opts = {}) {
+  const scope = targetScope(opts);
+  const abs = path.resolve(file);
+  const book = await readEpub(abs);
+  const title = String(opts.title || book.title || path.basename(abs, path.extname(abs)));
+  const body = `# ${title}\n\n${book.author ? `_${book.author}_\n\n` : ''}${book.markdown}`;
+  const out = writeSource(scope, opts, {
+    title,
+    kind: 'epub',
+    source: opts.source || path.basename(abs),
+    topics: list(opts.topics),
+    body,
+    extra: { author: book.author || undefined, language: book.language || undefined, chapters: book.chapters },
+  });
+  return {
+    type: 'source',
+    kind: 'epub',
+    title,
+    author: book.author,
+    scope,
+    path: out,
+    chapters: book.chapters,
+    words: book.words,
+    index: await refresh(scope, opts),
+  };
 }
 
 // ---------------------------------------------------------------- url
@@ -391,6 +422,9 @@ export async function ingest(kind, rest, opts) {
     case 'pdf':
       if (!target) throw new Error('Usage: ingest pdf <file>');
       return ingestPdf(target, opts);
+    case 'epub':
+      if (!target) throw new Error('Usage: ingest epub <file>');
+      return ingestEpub(target, opts);
     case 'url':
       if (!target) throw new Error('Usage: ingest url <url>');
       return ingestUrl(target, opts);
@@ -400,6 +434,6 @@ export async function ingest(kind, rest, opts) {
       if (!target) throw new Error('Usage: ingest site <url>');
       return ingestSite(target, opts);
     default:
-      throw new Error('ingest needs one of: md, pdf, url, example, site');
+      throw new Error('ingest needs one of: md, pdf, epub, url, example, site');
   }
 }

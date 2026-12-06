@@ -17,7 +17,7 @@ Environment and setup
 Knowledge library
   search "<query>" [--type t] [--tags a,b] [--scope bundled,global,project] [--k 8] [--keyword-only]
   index build [--scope s] [--force] [--write-bundled]
-  ingest md|pdf <file> [--title] [--topics a,b]          --scope global|project (default global)
+  ingest md|pdf|epub <file> [--title] [--topics a,b]     --scope global|project (default global)
   ingest url <url> [--title] [--topics a,b]
   ingest example <dir> | --code <file> --meta <meta.json> [--screenshot <png>] [--id <id>]
   ingest site <url> [--title]                              screenshots + computed style facts
