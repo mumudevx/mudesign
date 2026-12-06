@@ -1,6 +1,6 @@
 # mudesign — development tracking
 
-Full plan (Turkish, decisions + architecture): `/Users/muhsin/.claude/plans/sleepy-fluttering-tide-of-c54b2546-531a-4f2d-9a89-693a666aa95b.md`
+Development record for the first release. The decisions and architecture it refers to are summarised in the README and `docs/`.
 
 Rules:
 - Work the phases in order. Tick a box (`- [x]`) as soon as that item is done and verified.
@@ -150,9 +150,7 @@ Rules:
 - Installing from a marketplace (no remote exists).
 - Phosphor icons in Astro.
 
-**Open issues and owner decisions:**
-- author and repository URL in `plugin.json`, `marketplace.json` and the README install line (`<owner>` placeholder),
-- the plugin icon,
-- the default model (EmbeddingGemma) versus Qwen3,
-- the ~510 MB engine dependency size,
+**Owner decisions (settled):** author and repository are `mumudevx/mudesign`; the icon was replaced; EmbeddingGemma stays the default model; the engine dependency and Chromium download sizes are accepted.
+
+**Open issues:**
 - the library has no pricing-section example yet (the dry-run search found none).
