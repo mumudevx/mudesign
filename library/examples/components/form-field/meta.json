@@ -1,0 +1,18 @@
+{
+  "type": "components",
+  "name": "Form fields with hint, error and success",
+  "summary": "Label, control and message anatomy for text inputs, select, textarea and checkboxes, with an error summary, inline errors linked by aria-describedby and a success state.",
+  "tags": {
+    "style": ["clean", "friendly"],
+    "industry": ["community", "public-sector", "saas", "healthcare"],
+    "tone": ["helpful", "plain"],
+    "density": ["balanced"]
+  },
+  "when_to_use": "Sign-up, booking, checkout and settings forms; the form section of any design system page.",
+  "when_not_to_use": "Inline-edit tables or command palettes, which need compact fields without persistent labels.",
+  "notes": "Labels are always visible (placeholders are examples, not labels). Errors say how to fix the problem, use colour plus an icon, and are linked with aria-describedby and aria-invalid. The control border uses a strong line colour (3:1 against the surface) because a decorative line would fail WCAG 1.4.11. An error summary with role=alert sits at the top after a failed submit.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

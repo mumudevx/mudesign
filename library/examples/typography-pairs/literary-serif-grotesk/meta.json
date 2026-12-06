@@ -1,0 +1,18 @@
+{
+  "type": "typography-pairs",
+  "name": "Literary serif with quiet grotesk",
+  "summary": "Newsreader (optical-size serif) for headlines and reading, Hanken Grotesk for interface text, on a 1.25 scale from a 17px body.",
+  "tags": {
+    "style": ["editorial", "classic", "warm"],
+    "industry": ["publishing", "culture", "nonprofit", "professional-services"],
+    "tone": ["thoughtful", "trustworthy", "calm"],
+    "density": ["airy"]
+  },
+  "when_to_use": "Brands that sell expertise, writing or craft and want long-form content to feel considered: magazines, studios, foundations, consultancies, premium newsletters.",
+  "when_not_to_use": "Dense product dashboards or playful consumer apps; there a single sans family or a geometric pairing reads faster and friendlier.",
+  "notes": "Both families are on Google Fonts (OFL). Use Newsreader's opsz axis: 72 for display, 24 for decks, auto for body. Keep the serif to weights 400-500; heavier weights lose the literary feel. Body text in the grotesk at 17px/1.65 with a 62ch measure. Tabular figures from the grotesk for any numbers in UI.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

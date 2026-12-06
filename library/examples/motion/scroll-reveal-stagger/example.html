@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion: scroll reveal with stagger (Motion, vanilla JS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --canvas: #f3f1ff; --surface: #ffffff; --fg: #1a1633; --fg-muted: #555070; --line: #dcd8f0; --accent: #4b3bd1; --ease: cubic-bezier(.2,.7,.2,1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--fg); font: 400 1rem/1.6 "Inter", system-ui, sans-serif; }
+  .intro { min-height: 70vh; display: grid; place-content: center; text-align: center; padding: 3rem 1.25rem; }
+  h1 { font: 700 clamp(2.2rem, 6vw, 4rem)/1.02 "Space Grotesk", sans-serif; letter-spacing: -0.03em; margin: 0 auto 1rem; max-width: 16ch; }
+  .intro p { color: var(--fg-muted); max-width: 46ch; margin: 0 auto; }
+  .hint { margin-top: 2rem !important; font-size: .9rem; }
+  .group { max-width: 64rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+  h2 { font: 700 clamp(1.6rem, 3.5vw, 2.4rem)/1.1 "Space Grotesk", sans-serif; letter-spacing: -0.02em; margin: 0 0 2rem; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+  .card b { display: block; font: 700 2.4rem/1 "Space Grotesk", sans-serif; color: var(--accent); margin-bottom: .75rem; }
+  .card p { margin: 0; color: var(--fg-muted); }
+  /* Items start hidden ONLY when the script has confirmed motion is allowed. */
+  .motion-ready [data-reveal-item] { opacity: 0; transform: translateY(18px); }
+  footer { text-align: center; padding: 3rem 1rem 5rem; color: var(--fg-muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>Let the page arrive in order</h1>
+  <p>Cards rise into place as their group scrolls into view, staggered by 60ms so the eye follows the reading order.</p>
+  <p class="hint">Scroll down. With “reduce motion” turned on in your system settings, everything is simply visible.</p>
+</section>
+<section class="group" data-reveal aria-labelledby="g1">
+  <h2 id="g1">What the stagger encodes</h2>
+  <div class="cards">
+    <article class="card" data-reveal-item><b>01</b><p>Order: items appear in the same order people read them, left to right, top to bottom.</p></article>
+    <article class="card" data-reveal-item><b>02</b><p>Grouping: one group animates together, so the eye sees one unit, not six effects.</p></article>
+    <article class="card" data-reveal-item><b>03</b><p>Restraint: a short distance (18px) and a gentle ease out; nothing bounces.</p></article>
+  </div>
+</section>
+<section class="group" data-reveal aria-labelledby="g2">
+  <h2 id="g2">What it never does</h2>
+  <div class="cards">
+    <article class="card" data-reveal-item><b>04</b><p>Hide content from people without JavaScript, search engines or screenshots.</p></article>
+    <article class="card" data-reveal-item><b>05</b><p>Replay every time a group scrolls past; it runs once per group.</p></article>
+    <article class="card" data-reveal-item><b>06</b><p>Ignore the reduced-motion preference.</p></article>
+  </div>
+</section>
+<footer>Built with Motion 15 (vanilla JS): inView, animate and stagger.</footer>
+<script type="module">
+  import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@15.0.1/+esm";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    document.documentElement.classList.add("motion-ready");
+    inView("[data-reveal]", (group) => {
+      animate(group.querySelectorAll("[data-reveal-item]"),
+        { opacity: [0, 1], transform: ["translateY(18px)", "translateY(0px)"] },
+        { duration: 0.55, delay: stagger(0.06), ease: [0.2, 0.7, 0.2, 1] });
+    }, { margin: "0px 0px -15% 0px" });
+  }
+</script>
+</body>
+</html>

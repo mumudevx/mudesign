@@ -1,0 +1,18 @@
+{
+  "type": "sections",
+  "name": "Asymmetric hero with proof strip",
+  "summary": "Left-weighted hero with an oversized display headline, highlighter mark, one primary and one text call to action, a composed product placeholder, and a four-number proof strip.",
+  "tags": {
+    "style": ["bold", "editorial", "contemporary"],
+    "industry": ["saas", "fintech", "productivity"],
+    "tone": ["confident", "direct", "optimistic"],
+    "density": ["airy"]
+  },
+  "when_to_use": "Product landing pages with one clear promise and concrete numbers to back it up; works when the headline can be short (under about eight words).",
+  "when_not_to_use": "Brands without real proof numbers (do not invent them), or pages whose first screen must route many audiences; use a navigational hero instead.",
+  "notes": "The visual is a designed placeholder built from product-shaped cards, so the composition can be judged before real screenshots exist. Headline uses Bricolage Grotesque at opsz 96 with tight tracking; the highlighter is a gradient so it wraps across lines. On mobile the visual stacks below the copy and the proof strip becomes two columns. Accent and highlight colours both pass AA with the text placed on them.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

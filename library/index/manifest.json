@@ -1,0 +1,88 @@
+{
+  "scope": "bundled",
+  "builtAt": "2026-12-06T01:05:26.799Z",
+  "model": {
+    "key": "embeddinggemma",
+    "id": "onnx-community/embeddinggemma-300m-ONNX",
+    "dims": 768
+  },
+  "docs": {
+    "principles/color-roles": {
+      "hash": "21ff6cce03de0e2e",
+      "start": 0,
+      "count": 7
+    },
+    "principles/layout-rhythm": {
+      "hash": "fe54530d2ed3eb1f",
+      "start": 7,
+      "count": 6
+    },
+    "stack-rules/astro": {
+      "hash": "df79c86dc3ad704e",
+      "start": 13,
+      "count": 7
+    },
+    "stack-rules/motion": {
+      "hash": "67bbb6caacdd9cb7",
+      "start": 20,
+      "count": 5
+    },
+    "stack-rules/reka-ui": {
+      "hash": "eeab3ec90249bf07",
+      "start": 25,
+      "count": 6
+    },
+    "stack-rules/tailwind-v4": {
+      "hash": "f567b5613f91302b",
+      "start": 31,
+      "count": 6
+    },
+    "stack-rules/vue": {
+      "hash": "e60a08954eb3cde7",
+      "start": 37,
+      "count": 5
+    },
+    "examples/components/button-set": {
+      "hash": "04fa9e97f65206a9",
+      "start": 42,
+      "count": 1
+    },
+    "examples/components/form-field": {
+      "hash": "5988e4060e775f42",
+      "start": 43,
+      "count": 1
+    },
+    "examples/motion/scroll-reveal-stagger": {
+      "hash": "de80af632c7f0b56",
+      "start": 44,
+      "count": 1
+    },
+    "examples/pages/clinic-scheduling-landing": {
+      "hash": "5d09a3741438cdf9",
+      "start": 45,
+      "count": 1
+    },
+    "examples/palettes/warm-clay-paper": {
+      "hash": "de8c42d1abd5e803",
+      "start": 46,
+      "count": 1
+    },
+    "examples/sections/feature-bento": {
+      "hash": "6796f4d20de15bcb",
+      "start": 47,
+      "count": 1
+    },
+    "examples/sections/hero-asymmetric-proof": {
+      "hash": "fd57b5d78b0d2a27",
+      "start": 48,
+      "count": 1
+    },
+    "examples/typography-pairs/literary-serif-grotesk": {
+      "hash": "7221843126da8c14",
+      "start": 49,
+      "count": 1
+    }
+  },
+  "chunkCount": 50,
+  "format": 1
+}

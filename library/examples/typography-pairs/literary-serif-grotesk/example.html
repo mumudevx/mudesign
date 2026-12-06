@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type pair: Newsreader + Hanken Grotesk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f3ec; --ink: #1c1915; --ink-muted: #5f574c; --rule: #d9d0c2; --accent: #8a3b1f;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Hanken Grotesk", system-ui, sans-serif;
+    /* 1.25 scale from 17px body */
+    --step--1: 0.85rem; --step-0: 1.0625rem; --step-1: 1.33rem; --step-2: 1.66rem;
+    --step-3: 2.07rem; --step-4: clamp(2.4rem, 5vw, 3.2rem); --step-5: clamp(3rem, 8vw, 5.2rem);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--step-0)/1.65 var(--sans); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem); }
+  .eyebrow { font: 600 var(--step--1)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.25rem; }
+  h1 { font: 400 var(--step-5)/1.02 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: -0.025em; margin: 0 0 1.5rem; max-width: 14ch; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .deck { font: 400 var(--step-2)/1.35 var(--serif); font-variation-settings: "opsz" 24; color: var(--ink-muted); max-width: 34ch; margin: 0 0 3rem; }
+  .grid { display: grid; gap: 2.5rem; border-top: 1px solid var(--rule); padding-top: 2.5rem; }
+  @media (min-width: 52rem) { .grid { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
+  h2 { font: 500 var(--step-3)/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 1rem; }
+  p { margin: 0 0 1.1em; max-width: 62ch; }
+  .drop::first-letter { font: 500 3.4em/0.8 var(--serif); float: left; padding: .08em .12em 0 0; color: var(--accent); }
+  .specimen { display: grid; gap: 1.25rem; align-content: start; }
+  .row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 1rem; }
+  .label { font: 500 var(--step--1)/1.3 var(--sans); color: var(--ink-muted); }
+  .ui { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .chip { font: 500 .9rem/1 var(--sans); padding: .6rem .9rem; border: 1px solid var(--ink); border-radius: 999px; }
+  .chip.solid { background: var(--ink); color: var(--paper); }
+  .nums { font: 400 var(--step-3)/1 var(--sans); font-feature-settings: "tnum" 1; letter-spacing: -0.01em; }
+  blockquote { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--accent); font: italic 400 var(--step-1)/1.45 var(--serif); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Type pairing · literary serif with a quiet grotesk</p>
+  <h1>Stories told with <em>patience</em> and precision</h1>
+  <p class="deck">A high-contrast reading serif for headlines and long-form text, carried by a neutral grotesk for every interface label.</p>
+  <div class="grid">
+    <article>
+      <h2>Why the pair works</h2>
+      <p class="drop">The serif brings warmth and a sense of editorial care: its optical sizes keep headlines sharp and small text sturdy. The grotesk stays out of the way, with open apertures that hold up at 14px in buttons, tables and captions.</p>
+      <p>Contrast comes from structure, not novelty. Both faces share a similar x-height, so a serif heading above a sans paragraph feels like one voice speaking in two registers rather than two brands arguing.</p>
+      <blockquote>Use the serif where people read; use the grotesk where people act.</blockquote>
+    </article>
+    <aside class="specimen" aria-label="Type scale specimen">
+      <div class="row"><span class="label">Display<br>serif 400</span><span style="font: 400 var(--step-4)/1 var(--serif)">Aa Gg Rr</span></div>
+      <div class="row"><span class="label">Heading<br>serif 500</span><span style="font: 500 var(--step-2)/1.2 var(--serif)">Chapter two</span></div>
+      <div class="row"><span class="label">Body<br>sans 400</span><span>Readable at 17px with 1.65 line height.</span></div>
+      <div class="row"><span class="label">Figures<br>tabular</span><span class="nums">2,480 · 31.6%</span></div>
+      <div class="row"><span class="label">Interface<br>sans 500</span><span class="ui"><span class="chip solid">Subscribe</span><span class="chip">Read sample</span></span></div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

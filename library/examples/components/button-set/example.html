@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component: button set with every state</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f6f7f9; --surface: #ffffff; --line: #d5dae1; --line-strong: #8a94a3;
+    --fg: #121722; --fg-muted: #535c6b; --accent: #2346d8; --accent-hover: #1b38b3; --accent-fg: #ffffff;
+    --danger: #b4233a; --danger-hover: #951c30; --focus-inner: #ffffff; --focus-outer: #121722;
+    --radius: 10px; --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  .dark {
+    --canvas: #0e1117; --surface: #171b23; --line: #2b3240; --line-strong: #6b7587;
+    --fg: #eef1f6; --fg-muted: #a3acbb; --accent: #8ea5ff; --accent-hover: #b0c0ff; --accent-fg: #0b1020;
+    --danger: #ff8d9e; --danger-hover: #ffb3be; --focus-inner: #0e1117; --focus-outer: #eef1f6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--fg); font: 500 1rem/1.5 "Manrope", system-ui, sans-serif; }
+  main { max-width: 64rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem); display: grid; gap: 2rem; }
+  header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; }
+  h1 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -0.02em; font-weight: 700; }
+  header p { margin: .25rem 0 0; color: var(--fg-muted); max-width: 52ch; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1rem, 3vw, 1.75rem); display: grid; gap: 1rem; }
+  h2 { margin: 0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+  /* The component */
+  .btn {
+    --h: 2.75rem; --px: 1.1rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: var(--h); padding: 0 var(--px); border-radius: var(--radius);
+    font-family: inherit; font-weight: 600; font-size: .95rem; line-height: 1; letter-spacing: -0.005em;
+    border: 1px solid transparent; cursor: pointer; text-decoration: none; position: relative;
+    transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease), box-shadow .15s var(--ease);
+  }
+  .btn:active:not([disabled]):not([aria-busy="true"]) { transform: translateY(1px) scale(.985); }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer); }
+  .btn svg { width: 1.1em; height: 1.1em; flex: none; }
+  .btn.sm { --h: 2.25rem; --px: .85rem; font-size: .875rem; }
+  .btn.lg { --h: 3.25rem; --px: 1.4rem; font-size: 1.05rem; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.secondary { background: var(--surface); color: var(--fg); border-color: var(--line-strong); }
+  .btn.secondary:hover { background: var(--canvas); }
+  .btn.ghost { background: transparent; color: var(--fg); }
+  .btn.ghost:hover { background: color-mix(in oklab, var(--fg) 7%, transparent); }
+  .btn.danger { background: var(--danger); color: var(--accent-fg); }
+  .btn.danger:hover { background: var(--danger-hover); }
+  .btn.icon { --px: 0; width: var(--h); }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .btn[aria-busy="true"] { cursor: progress; }
+  .btn[aria-busy="true"] .label { opacity: .0; }
+  .btn[aria-busy="true"]::after { content: ""; position: absolute; width: 1.1em; height: 1.1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn[aria-busy="true"]::after { animation-duration: 2s; } }
+  .note { color: var(--fg-muted); font-size: .9rem; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Buttons</h1>
+      <p>Four variants, three sizes, and the states people actually hit: hover, press, keyboard focus, loading and disabled.</p>
+    </div>
+    <button class="btn secondary sm" type="button" id="theme" aria-pressed="false">Dark theme</button>
+  </header>
+
+  <section aria-labelledby="v">
+    <h2 id="v">Variants</h2>
+    <div class="row">
+      <button class="btn primary" type="button">Create invoice</button>
+      <button class="btn secondary" type="button">Preview</button>
+      <button class="btn ghost" type="button">Cancel</button>
+      <button class="btn danger" type="button">Delete draft</button>
+    </div>
+    <p class="note">One primary per view. Ghost buttons are for low-stakes actions beside a stronger one, never alone.</p>
+  </section>
+
+  <section aria-labelledby="s">
+    <h2 id="s">Sizes and icons</h2>
+    <div class="row">
+      <button class="btn primary sm" type="button">Small</button>
+      <button class="btn primary" type="button">Medium</button>
+      <button class="btn primary lg" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="label">Large with icon</span>
+      </button>
+      <button class="btn secondary icon" type="button" aria-label="More options">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </div>
+    <p class="note">Medium is 44px tall, the minimum comfortable touch target. Icon-only buttons carry an aria-label.</p>
+  </section>
+
+  <section aria-labelledby="st">
+    <h2 id="st">States</h2>
+    <div class="row">
+      <button class="btn primary" type="button" id="save"><span class="label">Save changes</span></button>
+      <button class="btn primary" type="button" aria-busy="true" aria-live="polite"><span class="label">Saving</span></button>
+      <button class="btn secondary" type="button" disabled>Unavailable</button>
+    </div>
+    <p class="note">Press Tab to see the two-tone focus ring: it stays visible on light, dark and accent backgrounds. Click “Save changes” to see the loading state keep the button's width.</p>
+  </section>
+</main>
+<script>
+  const t = document.getElementById('theme');
+  t.addEventListener('click', () => { const on = document.documentElement.classList.toggle('dark'); t.setAttribute('aria-pressed', on); t.textContent = on ? 'Light theme' : 'Dark theme'; });
+  const save = document.getElementById('save');
+  save.addEventListener('click', () => { save.setAttribute('aria-busy', 'true'); setTimeout(() => save.removeAttribute('aria-busy'), 1600); });
+</script>
+</body>
+</html>

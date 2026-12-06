@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette: warm clay on paper (light and dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Primitive ramp (OKLCH-picked, written as hex for portability) */
+  :root {
+    --paper-50: #fbf8f3; --paper-100: #f3ede3; --paper-200: #e6dccd; --paper-300: #cfc2ae;
+    --ink-500: #6b6155; --ink-700: #403931; --ink-800: #2a251f; --ink-900: #1d1a16; --ink-950: #13110e;
+    --clay-200: #f0c2a8; --clay-300: #e3a07c; --clay-600: #a8462a; --clay-700: #8a3a22;
+    --moss-600: #3f6b3a; --moss-300: #9cc493; --amber-600: #8a5a00; --amber-300: #e7b962; --rose-600: #b0283c; --rose-300: #f19aa6;
+  }
+  /* Semantic roles: the only names components use */
+  .theme-light {
+    --canvas: var(--paper-50); --surface: var(--paper-100); --line: var(--paper-300);
+    --fg: var(--ink-900); --fg-muted: var(--ink-500); --accent: var(--clay-600); --accent-fg: #ffffff; --accent-subtle: #f6e1d5;
+    --success: var(--moss-600); --warning: var(--amber-600); --danger: var(--rose-600); --focus: var(--clay-700);
+  }
+  .theme-dark {
+    --canvas: var(--ink-950); --surface: var(--ink-800); --line: var(--ink-700);
+    --fg: var(--paper-50); --fg-muted: var(--paper-300); --accent: var(--clay-300); --accent-fg: var(--ink-950); --accent-subtle: #3a2419;
+    --success: var(--moss-300); --warning: var(--amber-300); --danger: var(--rose-300); --focus: var(--clay-200);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 1rem/1.55 "Instrument Sans", system-ui, sans-serif; background: #e9e2d6; color: var(--ink-900); }
+  header { max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 1rem; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 .5rem; font-weight: 600; }
+  header p { margin: 0; color: var(--ink-700); max-width: 60ch; }
+  .panels { max-width: 72rem; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2rem) 3rem; display: grid; gap: 1.25rem; }
+  @media (min-width: 60rem) { .panels { grid-template-columns: 1fr 1fr; } }
+  .panel { background: var(--canvas); color: var(--fg); border-radius: 18px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.25rem; }
+  .panel h2 { margin: 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); font-weight: 600; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .6rem; }
+  .sw { border-radius: 10px; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+  .sw i { display: block; height: 3.2rem; }
+  .sw span { display: block; padding: .45rem .6rem .55rem; font-size: .78rem; line-height: 1.3; }
+  .sw b { display: block; font-weight: 600; }
+  .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; display: grid; gap: .8rem; }
+  .demo h3 { margin: 0; font-size: 1.15rem; }
+  .demo p { margin: 0; color: var(--fg-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn { font: inherit; font-weight: 600; border-radius: 999px; padding: .6rem 1.05rem; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .btn.secondary { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .status { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .85rem; font-weight: 600; }
+  .status span { display: inline-flex; align-items: center; gap: .35rem; }
+  .status span::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  th, td { text-align: left; padding: .4rem .25rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--fg-muted); font-weight: 500; }
+  td.ok { color: var(--success); font-weight: 600; } td.bad { color: var(--danger); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Warm clay on paper</h1>
+  <p>A warm neutral ramp with one earthy accent, designed as two palettes rather than one inverted. Contrast ratios below are computed live from the actual colours.</p>
+</header>
+<div class="panels">
+  <section class="panel theme-light" aria-labelledby="l-title" data-theme-panel>
+    <h2 id="l-title">Light</h2>
+    <div class="swatches" data-swatches></div>
+    <div class="demo">
+      <h3>Book a pottery session</h3>
+      <p>Small groups, all materials included. Muted text still clears 4.5:1 on this surface.</p>
+      <div class="actions"><button class="btn primary">Reserve a seat</button><button class="btn secondary">See schedule</button></div>
+      <div class="status"><span style="color:var(--success)">Confirmed</span><span style="color:var(--warning)">Waitlist</span><span style="color:var(--danger)">Cancelled</span></div>
+    </div>
+    <table data-contrast><thead><tr><th>Pair</th><th>Ratio</th><th>AA</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="panel theme-dark" aria-labelledby="d-title" data-theme-panel>
+    <h2 id="d-title">Dark</h2>
+    <div class="swatches" data-swatches></div>
+    <div class="demo">
+      <h3>Book a pottery session</h3>
+      <p>The accent gets lighter and softer in the dark theme, so its label switches to dark text.</p>
+      <div class="actions"><button class="btn primary">Reserve a seat</button><button class="btn secondary">See schedule</button></div>
+      <div class="status"><span style="color:var(--success)">Confirmed</span><span style="color:var(--warning)">Waitlist</span><span style="color:var(--danger)">Cancelled</span></div>
+    </div>
+    <table data-contrast><thead><tr><th>Pair</th><th>Ratio</th><th>AA</th></tr></thead><tbody></tbody></table>
+  </section>
+</div>
+<script>
+  // Tiny WCAG contrast helper: reads the computed role colours of each panel.
+  const roles = ['canvas', 'surface', 'line', 'fg', 'fg-muted', 'accent', 'accent-fg', 'success', 'warning', 'danger'];
+  const pairs = [['fg', 'canvas', 4.5], ['fg-muted', 'surface', 4.5], ['accent-fg', 'accent', 4.5], ['accent', 'canvas', 3], ['danger', 'surface', 4.5], ['line', 'canvas', 1]];
+  const probe = document.createElement('i');
+  document.body.append(probe);
+  const rgb = (el, name) => { probe.style.color = `var(--${name})`; el.append(probe); return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number); };
+  const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+  for (const panel of document.querySelectorAll('[data-theme-panel]')) {
+    panel.querySelector('[data-swatches]').innerHTML = roles.map((r) => { const c = rgb(panel, r); return `<div class="sw"><i style="background:${hex(c)}"></i><span><b>${r}</b>${hex(c)}</span></div>`; }).join('');
+    panel.querySelector('[data-contrast] tbody').innerHTML = pairs.map(([f, b, need]) => {
+      const r = ratio(rgb(panel, f), rgb(panel, b));
+      const verdict = need <= 1 ? '<td>decorative</td>' : r >= need ? `<td class="ok">pass (${need}:1)</td>` : `<td class="bad">fail (${need}:1)</td>`;
+      return `<tr><td>${f} on ${b}</td><td>${r.toFixed(2)}:1</td>${verdict}</tr>`;
+    }).join('');
+  }
+  probe.remove();
+</script>
+</body>
+</html>

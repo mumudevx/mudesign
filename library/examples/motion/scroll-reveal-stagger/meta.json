@@ -1,0 +1,18 @@
+{
+  "type": "motion",
+  "name": "Scroll reveal with stagger",
+  "summary": "Groups of cards rise into view once, staggered by 60ms, using Motion's inView, animate and stagger; content stays visible without JavaScript or with reduced motion.",
+  "tags": {
+    "style": ["contemporary", "playful", "product"],
+    "industry": ["saas", "agency", "startup"],
+    "tone": ["lively", "polished"],
+    "density": ["balanced"]
+  },
+  "when_to_use": "Marketing pages with card grids or feature lists below the fold, where a gentle entrance helps pacing; the default reveal pattern for Astro sites.",
+  "when_not_to_use": "Product UIs people use daily (entrance animations become friction), long reading pages, or anything above the fold that must be visible immediately.",
+  "notes": "The hidden start state is applied only after the script adds .motion-ready, so failures and reduced-motion users see everything. Animate transform and opacity only. One group triggers when its top is 15% into the viewport. In Astro, put the script in a <script> tag (bundled once) and import from the motion package instead of the CDN; in Vue use motion-v's whileInView instead.",
+  "stack": ["html", "css", "motion"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

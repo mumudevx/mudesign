@@ -1,0 +1,18 @@
+{
+  "type": "sections",
+  "name": "Feature bento grid",
+  "summary": "Dark six-column bento grid with one large hero cell holding a product preview, a metric cell, two explanation cells and a closing call-to-action cell; collapses to two and then one column.",
+  "tags": {
+    "style": ["dark", "contemporary", "product"],
+    "industry": ["saas", "developer-tools", "customer-support"],
+    "tone": ["capable", "calm", "modern"],
+    "density": ["balanced"]
+  },
+  "when_to_use": "Feature sections with one headline capability and three to five supporting ones of different weight, where a uniform three-column grid would flatten the story.",
+  "when_not_to_use": "Lists of many equal features (use a simple list or table), or brands with a quiet editorial look where a bento grid feels like a tech cliche.",
+  "notes": "Cell sizes encode importance: the large cell is the main promise, the metric cell is proof, the last cell ends with an action. Keep copy short; bento cells fail when every cell has a paragraph. On mobile, order matters more than size: the source order is the reading order. Previews are decorative (aria-hidden) and drawn with CSS, not screenshots.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

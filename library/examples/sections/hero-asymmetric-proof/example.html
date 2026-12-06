@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: asymmetric hero with proof strip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f2f0ea; --surface: #fffdf8; --fg: #16150f; --fg-muted: #57544a; --line: #d8d3c6;
+    --accent: #1d4d3a; --accent-fg: #f6f3ea; --highlight: #d7f25b;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--fg); font: 400 1rem/1.6 var(--body); }
+  .hero { max-width: 76rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2rem, 5vw, 4rem); display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
+  @media (min-width: 62rem) { .hero { grid-template-columns: 1.15fr .85fr; align-items: center; } .visual { aspect-ratio: 4 / 4.4; } }
+  .kicker { display: inline-flex; gap: .6rem; align-items: center; font-size: .875rem; font-weight: 600; color: var(--fg); background: var(--surface); border: 1px solid var(--line); padding: .35rem .75rem .35rem .4rem; border-radius: 999px; margin: 0 0 1.5rem; }
+  .kicker b { background: var(--highlight); color: var(--fg); border-radius: 999px; padding: .1rem .55rem; font-weight: 700; }
+  h1 { font: 700 clamp(2.6rem, 7.2vw, 5.4rem)/0.98 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -0.026em; margin: 0 0 1.5rem; max-width: 12ch; }
+  h1 .mark { background: linear-gradient(transparent 62%, var(--highlight) 62% 92%, transparent 92%); padding: 0 .05em; }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--fg-muted); max-width: 44ch; margin: 0 0 2rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 3rem; padding: 0 1.3rem; border-radius: 12px; font-weight: 600; text-decoration: none; transition: transform .15s cubic-bezier(.2,.7,.2,1), background-color .15s; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .btn.primary:hover { background: #163c2d; transform: translateY(-1px); }
+  .btn.link { color: var(--fg); padding: 0 .4rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .btn svg { width: 1.05rem; height: 1.05rem; }
+
+  /* Designed placeholder: a composed product hint, not a stock photo */
+  .visual { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; background: var(--accent); overflow: hidden; isolation: isolate; }
+  .visual::before { content: ""; position: absolute; inset: -20% -30% auto auto; width: 75%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #2f7a5c, transparent 70%); z-index: -1; }
+  .card { position: absolute; background: var(--surface); border-radius: 18px; box-shadow: 0 18px 40px -18px rgba(10, 20, 15, .55); padding: 1rem 1.1rem; }
+  .card.a { left: 8%; top: 10%; width: 64%; }
+  .card.b { right: 7%; top: 47%; width: 50%; }
+  .card.c { left: 12%; bottom: 8%; width: 46%; background: var(--highlight); }
+  .card small { display: block; font-size: .75rem; color: var(--fg-muted); font-weight: 500; }
+  .card strong { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: -0.02em; margin-top: .2rem; }
+  .bars { display: flex; align-items: end; gap: 6px; height: 3.6rem; margin-top: .7rem; }
+  .bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: #cfe0d6; }
+  .bars i:nth-child(5) { background: var(--accent); }
+  .line { height: .55rem; border-radius: 99px; background: #e8e3d6; margin-top: .55rem; }
+  .line.short { width: 60%; }
+
+  .proof { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 6vw, 5rem); }
+  .proof ul { list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (min-width: 48rem) { .proof ul { grid-template-columns: repeat(4, 1fr); } }
+  .proof strong { display: block; font: 700 clamp(1.6rem, 3vw, 2.2rem)/1 var(--display); letter-spacing: -0.02em; }
+  .proof span { display: block; margin-top: .35rem; color: var(--fg-muted); font-size: .9rem; line-height: 1.4; }
+</style>
+</head>
+<body>
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="kicker"><b>New</b> Shared ledgers for small teams</p>
+    <h1 id="hero-title">Close the month <span class="mark">before Friday</span></h1>
+    <p class="lede">Fernhill matches receipts, flags the odd ones and drafts the report your accountant actually wants, so bookkeeping takes an afternoon instead of a week.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#start">Start a free month
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="btn link" href="#tour">Take the two-minute tour</a>
+    </div>
+  </div>
+  <div class="visual" role="img" aria-label="Illustration: a monthly spending chart and matched receipts">
+    <div class="card a"><small>Matched this month</small><strong>412 receipts</strong><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:95%"></i><i style="height:60%"></i></div></div>
+    <div class="card b"><small>Needs a look</small><strong>3</strong><div class="line"></div><div class="line short"></div></div>
+    <div class="card c"><small>Report ready</small><strong>Thu 14:20</strong></div>
+  </div>
+</section>
+<section class="proof" aria-label="Results">
+  <ul>
+    <li><strong>6.5 h</strong><span>median month-end, down from 31</span></li>
+    <li><strong>98.2%</strong><span>receipts matched without a click</span></li>
+    <li><strong>2,300+</strong><span>teams under twenty people</span></li>
+    <li><strong>4.8 / 5</strong><span>from accountants who review the reports</span></li>
+  </ul>
+</section>
+</body>
+</html>

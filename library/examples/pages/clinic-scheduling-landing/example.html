@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page: landing page for a clinic scheduling product</title>
+<meta name="description" content="Example landing page: booking and reminders for physiotherapy clinics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f6f5f1; --surface: #ffffff; --surface-tint: #e7efeb; --line: #d9ddd6; --line-strong: #7f8a84;
+    --fg: #142420; --fg-muted: #4d5c57; --accent: #0f5c55; --accent-hover: #0b4843; --accent-fg: #ffffff;
+    --warm: #f1c49b; --deep: #0e2a26; --deep-fg: #e9f1ee; --deep-muted: #a9c0b9;
+    --serif: "Fraunces", Georgia, serif; --sans: "Figtree", system-ui, sans-serif;
+    --gutter: clamp(1.25rem, 4vw, 2.5rem); --section: clamp(4rem, 9vw, 7.5rem); --max: 72rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--canvas); color: var(--fg); font: 400 1.0625rem/1.6 var(--sans); }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; border-radius: 8px; z-index: 10; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; margin: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.3rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: background-color .15s; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); } .btn.primary:hover { background: var(--accent-hover); }
+  .btn.quiet { border-color: var(--line-strong); color: var(--fg); background: transparent; } .btn.quiet:hover { background: var(--surface); }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 5; background: color-mix(in oklab, var(--canvas) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+  .logo { display: inline-flex; align-items: center; gap: .55rem; font: 600 1.25rem/1 var(--serif); text-decoration: none; }
+  .logo i { width: 1.6rem; height: 1.6rem; border-radius: 50% 50% 50% 12%; background: var(--accent); display: inline-block; }
+  .links { display: none; gap: 1.75rem; font-weight: 500; }
+  .links a { text-decoration: none; color: var(--fg-muted); } .links a:hover { color: var(--fg); }
+  @media (min-width: 52rem) { .links { display: flex; } }
+  .nav .btn { min-height: 2.6rem; padding: 0 1rem; font-size: .95rem; }
+
+  /* Hero */
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 4rem); }
+  .hero .wrap { display: grid; gap: 3rem; }
+  @media (min-width: 60rem) { .hero .wrap { grid-template-columns: 1.1fr .9fr; align-items: center; } }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); line-height: 1.02; font-variation-settings: "opsz" 144; max-width: 13ch; }
+  .hero h1 em { font-style: italic; color: var(--accent); padding-right: .1em; }
+  .hero p { color: var(--fg-muted); font-size: clamp(1.1rem, 1.7vw, 1.25rem); max-width: 42ch; margin: 1.5rem 0 2rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .assure { margin-top: 1.25rem; font-size: .9rem; color: var(--fg-muted); }
+  .schedule { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 1.25rem; box-shadow: 0 30px 60px -40px rgba(14, 42, 38, .45); }
+  .schedule header { position: static; background: none; backdrop-filter: none; border: 0; display: flex; justify-content: space-between; align-items: baseline; padding: .25rem .25rem 1rem; }
+  .schedule header strong { font: 600 1.1rem/1 var(--serif); } .schedule header span { font-size: .85rem; color: var(--fg-muted); }
+  .slot { display: grid; grid-template-columns: 3.1rem 1fr auto; gap: .9rem; align-items: center; padding: .8rem .5rem; border-top: 1px solid var(--line); font-size: .95rem; }
+  .slot time { font-weight: 600; font-feature-settings: "tnum" 1; }
+  .slot small { display: block; color: var(--fg-muted); }
+  .tag { font-size: .75rem; font-weight: 600; padding: .25rem .6rem; border-radius: 999px; background: var(--surface-tint); color: var(--accent); white-space: nowrap; }
+  .tag.warm { background: #fbeadb; color: #7a3f10; }
+
+  /* Sections */
+  section { padding: var(--section) 0; }
+  .eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 0 0 1rem; }
+  .sec-title { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.08; max-width: 18ch; }
+  .steps { display: grid; gap: 1.5rem; margin-top: 3rem; counter-reset: step; }
+  @media (min-width: 52rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .step { border-top: 2px solid var(--fg); padding-top: 1.25rem; }
+  .step::before { counter-increment: step; content: "0" counter(step); font: 600 .9rem/1 var(--sans); color: var(--accent); }
+  .step h3 { font-size: 1.5rem; margin: .75rem 0 .5rem; }
+  .step p { margin: 0; color: var(--fg-muted); }
+
+  .split { background: var(--surface-tint); }
+  .split .wrap { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .split .wrap { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .checks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .9rem; }
+  .checks li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .6rem; }
+  .checks svg { width: 1.3rem; height: 1.3rem; color: var(--accent); margin-top: .15rem; }
+  .ph { aspect-ratio: 5 / 4; border-radius: 24px; background: linear-gradient(160deg, #cfe0d9, #b6cec5); position: relative; overflow: hidden; }
+  .ph::after { content: ""; position: absolute; width: 55%; aspect-ratio: 1; right: -10%; bottom: -15%; border-radius: 50%; background: var(--warm); opacity: .8; }
+  .ph span { position: absolute; left: 1.25rem; bottom: 1.25rem; z-index: 1; font-size: .8rem; font-weight: 600; background: var(--surface); padding: .35rem .7rem; border-radius: 999px; color: var(--fg-muted); }
+
+  .quote { text-align: left; }
+  .quote blockquote { margin: 0; font: 400 clamp(1.6rem, 3.6vw, 2.5rem)/1.25 var(--serif); letter-spacing: -0.015em; max-width: 30ch; }
+  .quote figcaption { margin-top: 1.5rem; color: var(--fg-muted); }
+  .quote figcaption strong { color: var(--fg); font-weight: 600; }
+
+  .pricing .plans { display: grid; gap: 1.25rem; margin-top: 3rem; }
+  @media (min-width: 52rem) { .pricing .plans { grid-template-columns: 1fr 1fr; max-width: 52rem; } }
+  .plan { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.75rem; display: grid; gap: 1rem; align-content: start; }
+  .plan.featured { border: 2px solid var(--accent); }
+  .plan h3 { font-size: 1.4rem; }
+  .price { font: 600 2.6rem/1 var(--serif); } .price small { font: 400 1rem var(--sans); color: var(--fg-muted); }
+  .plan ul { margin: 0; padding-left: 1.1rem; color: var(--fg-muted); display: grid; gap: .35rem; }
+  .plan .btn { justify-self: start; }
+
+  .faq { display: grid; gap: 2rem; }
+  @media (min-width: 56rem) { .faq { grid-template-columns: .8fr 1.2fr; } }
+  details { border-top: 1px solid var(--line); padding: 1.1rem 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::after { content: "+"; font: 400 1.5rem/1 var(--sans); color: var(--accent); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--fg-muted); margin: .75rem 0 0; max-width: 60ch; }
+
+  .closing { background: var(--deep); color: var(--deep-fg); border-radius: 32px; margin: 0 var(--gutter) var(--section); padding: clamp(3rem, 7vw, 5rem) var(--gutter); }
+  .closing .inner { max-width: var(--max); margin: 0 auto; display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .closing .inner { grid-template-columns: 1.3fr auto; align-items: end; } }
+  .closing h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; max-width: 16ch; }
+  .closing p { color: var(--deep-muted); margin: 1rem 0 0; max-width: 46ch; }
+  .closing .btn.primary { background: var(--warm); color: var(--deep); } .closing .btn.primary:hover { background: #f5d3b3; }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--fg-muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><i aria-hidden="true"></i>Stillwater</a>
+    <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+    <a class="btn primary" href="#pricing">Try it free</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">Fewer empty slots, <em>calmer</em> front desks</h1>
+        <p>Stillwater books physiotherapy appointments, sends reminders patients actually read, and fills cancellations from your waitlist while you treat.</p>
+        <div class="ctas"><a class="btn primary" href="#pricing">Start a 30-day trial</a><a class="btn quiet" href="#how">See how it works</a></div>
+        <p class="assure">No card needed. Imports your calendar in about ten minutes.</p>
+      </div>
+      <div class="schedule" aria-label="Example day schedule">
+        <header><strong>Tuesday</strong><span>Room 2 · Dr. Yılmaz</span></header>
+        <div class="slot"><time>08:30</time><span>Knee rehab, week 4<small>Confirmed by text</small></span><span class="tag">Confirmed</span></div>
+        <div class="slot"><time>09:15</time><span>New patient assessment<small>Filled from waitlist 07:52</small></span><span class="tag warm">Waitlist fill</span></div>
+        <div class="slot"><time>10:00</time><span>Shoulder mobility<small>Reminder opened</small></span><span class="tag">Confirmed</span></div>
+        <div class="slot"><time>10:45</time><span>Post-op check<small>Asked to reschedule</small></span><span class="tag warm">Moved</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-t">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="sec-title" id="how-t">Three quiet jobs, done every day</h2>
+      <div class="steps">
+        <div class="step"><h3>Patients book themselves</h3><p>A booking page in your clinic's colours shows only the treatments and therapists each patient can see.</p></div>
+        <div class="step"><h3>Reminders that get answers</h3><p>Two short messages, two days and two hours before, with one-tap confirm or move.</p></div>
+        <div class="step"><h3>Gaps refill on their own</h3><p>When someone cancels, the next suitable person on the waitlist gets the slot first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="desk-t">
+    <div class="wrap">
+      <div class="ph" role="img" aria-label="Placeholder for a photo of a clinic front desk"><span>Photo: front desk, morning light</span></div>
+      <div>
+        <p class="eyebrow">For the front desk</p>
+        <h2 class="sec-title" id="desk-t">The phone rings less. The day still fills.</h2>
+        <ul class="checks">
+          <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1.2 11.3L5.6 10l1.2-1.2 2 2 4.4-4.4 1.2 1.2-5.6 5.7Z"/></svg><span>One screen for every room and therapist, colour-coded by treatment.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1.2 11.3L5.6 10l1.2-1.2 2 2 4.4-4.4 1.2 1.2-5.6 5.7Z"/></svg><span>Insurance details collected before the first visit, not at the counter.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1.2 11.3L5.6 10l1.2-1.2 2 2 4.4-4.4 1.2 1.2-5.6 5.7Z"/></svg><span>Works in English and Turkish, chosen by each patient.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Customer story">
+    <figure class="wrap">
+      <blockquote>“We used to lose a morning a week to no-shows. Now the waitlist fills them before I've finished my coffee.”</blockquote>
+      <figcaption><strong>Selin Aydın</strong> · Practice manager, a four-room clinic</figcaption>
+    </figure>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="price-t">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="sec-title" id="price-t">Priced per room, not per patient</h2>
+      <div class="plans">
+        <div class="plan"><h3>Single room</h3><p class="price">€39 <small>/ month</small></p><ul><li>Online booking and reminders</li><li>Waitlist refills</li><li>Email support</li></ul><a class="btn quiet" href="#start">Start trial</a></div>
+        <div class="plan featured"><h3>Clinic</h3><p class="price">€29 <small>/ room / month, from 2 rooms</small></p><ul><li>Everything in Single room</li><li>Shared front-desk view</li><li>Insurance intake forms</li><li>Phone support in two languages</li></ul><a class="btn primary" href="#start">Start trial</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-t">
+    <div class="wrap faq">
+      <div><p class="eyebrow">Questions</p><h2 class="sec-title" id="faq-t">Before you switch</h2></div>
+      <div>
+        <details open><summary>Can we keep our current calendar?</summary><p>Yes. Stillwater syncs both ways with the common clinic calendars, so you can run both while the team gets used to it.</p></details>
+        <details><summary>Where is patient data stored?</summary><p>In EU data centres, encrypted at rest and in transit. You can export or delete everything at any time.</p></details>
+        <details><summary>What happens after the trial?</summary><p>You choose a plan or your account pauses. Nothing is deleted for 90 days.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="closing">
+  <div class="inner">
+    <div><h2>Give your front desk its mornings back</h2><p>Set up takes an afternoon. Most clinics see fewer empty slots in the first two weeks.</p></div>
+    <a class="btn primary" href="#start">Start a 30-day trial</a>
+  </div>
+</div>
+<footer>
+  <div class="wrap"><span>Stillwater · An example brand for the mudesign library</span><nav aria-label="Footer"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></nav></div>
+</footer>
+</body>
+</html>

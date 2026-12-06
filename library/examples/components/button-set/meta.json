@@ -1,0 +1,18 @@
+{
+  "type": "components",
+  "name": "Button set with every state",
+  "summary": "Primary, secondary, ghost and danger buttons in three sizes, with icon-only, loading, disabled and a two-tone focus ring, in light and dark themes.",
+  "tags": {
+    "style": ["clean", "product", "neutral"],
+    "industry": ["saas", "fintech", "productivity"],
+    "tone": ["confident", "precise"],
+    "density": ["balanced"]
+  },
+  "when_to_use": "Any product UI that needs a reliable, accessible button family; a starting point for the button section of a design system page.",
+  "when_not_to_use": "Expressive marketing pages where buttons are part of a bold art direction (oversized, outlined display type); adapt the states but restyle the shapes.",
+  "notes": "Heights 36/44/52px; 44px is the default so touch targets pass. The focus ring is two box-shadows (inner canvas colour, outer foreground colour) so it reads on any fill. Loading keeps the label in the DOM (transparent) to preserve width and sets aria-busy. In dark mode the accent becomes light, so its label switches to dark text. Hover darkens rather than lightens in light mode; the reverse in dark.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

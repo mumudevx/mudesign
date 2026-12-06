@@ -1,0 +1,18 @@
+{
+  "type": "palettes",
+  "name": "Warm clay on paper",
+  "summary": "Warm neutral ramp with a single clay accent and soft status colours, built as separate light and dark palettes with live contrast checks.",
+  "tags": {
+    "style": ["organic", "warm", "editorial"],
+    "industry": ["craft", "hospitality", "wellness", "food", "education"],
+    "tone": ["friendly", "grounded", "calm"],
+    "density": ["airy", "balanced"]
+  },
+  "when_to_use": "Brands that want to feel handmade, human and calm: studios, workshops, cafes, small education businesses, wellness services.",
+  "when_not_to_use": "Technical or financial products where warmth can read as unserious, or brands whose identity is built on a saturated cool colour.",
+  "notes": "Roles: canvas, surface, line, fg, fg-muted, accent, accent-fg, accent-subtle, success, warning, danger, focus. In dark mode the accent becomes clay-300 and its label flips to dark ink — check this pair whenever the accent changes. The line colour is decorative (below 3:1) and must not be the only boundary of an input; inputs need a stronger border.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

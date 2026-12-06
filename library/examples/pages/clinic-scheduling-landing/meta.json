@@ -1,0 +1,18 @@
+{
+  "type": "pages",
+  "name": "Calm landing page for a clinic scheduling product",
+  "summary": "Complete single-page site: sticky header, hero with a live-looking schedule card, three-step how-it-works, split feature band with a designed photo placeholder, quote, two-plan pricing, FAQ, dark closing call to action and footer.",
+  "tags": {
+    "style": ["calm", "soft", "editorial"],
+    "industry": ["healthcare", "wellness", "saas", "local-services"],
+    "tone": ["reassuring", "warm", "competent"],
+    "density": ["airy"]
+  },
+  "when_to_use": "B2B products for small service businesses (clinics, studios, salons) where trust and calm matter more than excitement; a reference for section pacing on a full page.",
+  "when_not_to_use": "Developer tools, high-energy consumer launches, or products whose story needs heavy visuals and video.",
+  "notes": "Pacing: airy hero, compact numbered steps, tinted split band (the only background change until the closing block), large serif quote with lots of space, pricing, FAQ, then one dark rounded closing card. Fraunces carries the voice; Figtree keeps UI text plain. The hero visual is a schedule card built from real UI elements rather than an illustration, which tells the product story without screenshots. Every section has a heading for screen-reader navigation; there is a skip link; the FAQ uses native details/summary.",
+  "stack": ["html", "css"],
+  "source": "original",
+  "license": "MIT",
+  "screenshot": "screenshot.png"
+}

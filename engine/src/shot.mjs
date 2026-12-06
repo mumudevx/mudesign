@@ -81,6 +81,11 @@ function parseViewports(v) {
 
 async function scrollThrough(page) {
   await page.evaluate(async () => {
+    // Smooth scrolling would leave the page mid-scroll at capture time (sticky headers then
+    // appear halfway down the shot), so force instant scrolling while we move around.
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
     const step = Math.max(200, Math.floor(innerHeight * 0.7));
     const delay = (ms) => new Promise((r) => setTimeout(r, ms));
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
@@ -91,6 +96,7 @@ async function scrollThrough(page) {
     await delay(250);
     scrollTo(0, 0);
     await delay(150);
+    root.style.scrollBehavior = previous;
   });
 }
 

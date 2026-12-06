@@ -51,11 +51,11 @@ Rules:
 - [x] Commit
 
 ## Phase 4 — Bundled content
-- [ ] `library/stack-rules/`: astro, vue, tailwind-v4, reka-ui, motion (pinned versions, common mistakes, preferred patterns)
-- [ ] `library/principles/`: 2 original format samples
-- [ ] `library/examples/`: 1–2 original samples each for typography-pairs, palettes, components, sections, pages, motion (code + meta.json, screenshot where useful)
-- [ ] Prebuilt index for bundled content committed under `library/index/`
-- [ ] Commit
+- [x] `library/stack-rules/`: astro, vue, tailwind-v4, reka-ui, motion (pinned versions, common mistakes, preferred patterns)
+- [x] `library/principles/`: 2 original format samples
+- [x] `library/examples/`: 1–2 original samples each for typography-pairs, palettes, components, sections, pages, motion (code + meta.json, screenshot where useful)
+- [x] Prebuilt index for bundled content committed under `library/index/`
+- [x] Commit
 
 ## Phase 5 — Templates
 - [ ] `templates/design-system-html` (single file, no build; color, type, spacing, radius, shadow, motion, base components, icons)

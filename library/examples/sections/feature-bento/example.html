@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: feature bento grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #0d0f14; --surface: #161a22; --surface-2: #1d2230; --line: #2a3142;
+    --fg: #eef0f5; --fg-muted: #a1a9ba; --accent: #9b8cff; --accent-2: #5ee0c4; --accent-fg: #0d0f14;
+    --display: "Sora", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--fg); font: 400 1rem/1.6 var(--body); }
+  .features { max-width: 74rem; margin: 0 auto; padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 4vw, 2.5rem); }
+  .intro { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  @media (min-width: 56rem) { .intro { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .eyebrow { color: var(--accent-2); font: 600 .8rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 1.25rem; }
+  h2 { font: 600 clamp(2rem, 4.5vw, 3.2rem)/1.05 var(--display); letter-spacing: -0.03em; margin: 0; max-width: 16ch; }
+  .intro p { color: var(--fg-muted); margin: 0; max-width: 46ch; font-size: 1.075rem; }
+
+  .grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(14rem, auto); }
+    .c1 { grid-column: span 4; grid-row: span 2; } .c2 { grid-column: span 2; } .c3 { grid-column: span 2; }
+    .c4 { grid-column: span 3; } .c5 { grid-column: span 3; } }
+  .cell { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 2.5vw, 1.75rem); display: flex; flex-direction: column; gap: .6rem; overflow: hidden; }
+  .cell h3 { font: 600 1.2rem/1.25 var(--display); letter-spacing: -0.01em; margin: 0; }
+  .cell p { color: var(--fg-muted); margin: 0; max-width: 40ch; }
+  .icon { width: 2.6rem; height: 2.6rem; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--accent); margin-bottom: .4rem; }
+  .icon svg { width: 1.35rem; height: 1.35rem; }
+  .c1 { background: radial-gradient(120% 90% at 100% 100%, #2b2462 0%, transparent 55%), var(--surface); }
+  .c1 h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); max-width: 18ch; }
+  .preview { margin-top: auto; padding-top: 1.5rem; display: grid; gap: .6rem; }
+  .msg { display: flex; gap: .7rem; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; max-width: 30rem; }
+  .msg:nth-child(2) { margin-left: clamp(0rem, 6vw, 4rem); }
+  .msg:nth-child(3) { margin-left: clamp(0rem, 3vw, 2rem); border-color: var(--accent); }
+  .avatar { width: 2rem; height: 2rem; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .msg span { font-size: .9rem; } .msg b { font-weight: 500; color: var(--fg); }
+  .cell .metric { font: 700 clamp(2.4rem, 5vw, 3.4rem)/1 var(--display); letter-spacing: -0.04em; color: var(--accent-2); margin-top: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: 1rem; }
+  .chips span { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .7rem; color: var(--fg); }
+  .c5 .cta { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 12px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-family: var(--display); }
+  .c5 .cta:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<section class="features" aria-labelledby="f-title">
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Why teams switch</p>
+      <h2 id="f-title">Support that answers before anyone asks twice</h2>
+    </div>
+    <p>Loomline gathers every conversation into one calm inbox, drafts replies from your own help articles and hands the hard ones to the right person.</p>
+  </div>
+  <div class="grid">
+    <article class="cell c1">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6Z"/></svg></div>
+      <h3>One inbox for email, chat and the contact form</h3>
+      <p>Threads from every channel land in the same timeline, grouped by customer instead of by tool.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="msg"><i class="avatar"></i><span><b>Mara</b> · Can I move my order to Tuesday?</span></div>
+        <div class="msg"><i class="avatar"></i><span><b>Draft</b> · Yes. Tuesday delivery is free for your area…</span></div>
+        <div class="msg"><i class="avatar"></i><span><b>Sent</b> · Reviewed by Ozan in 40 seconds</span></div>
+      </div>
+    </article>
+    <article class="cell c2">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+      <h3>First reply time</h3>
+      <p>Median across 1,100 teams last quarter.</p>
+      <p class="metric">4 min</p>
+    </article>
+    <article class="cell c3">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></div>
+      <h3>Drafts from your own docs</h3>
+      <p>Every suggested reply links the article it came from, so agents can check it in one glance.</p>
+    </article>
+    <article class="cell c4">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg></div>
+      <h3>Routing that understands the question</h3>
+      <p>Billing questions reach billing, bug reports reach the on-call engineer, and nobody triages by hand.</p>
+      <div class="chips" aria-label="Example routing labels"><span>Billing</span><span>Shipping</span><span>Bug report</span><span>Partnership</span></div>
+    </article>
+    <article class="cell c5">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></div>
+      <h3>Set up in an afternoon</h3>
+      <p>Connect your inbox and help centre; Loomline learns your tone from the last 500 replies.</p>
+      <a class="cta" href="#start">See the setup guide</a>
+    </article>
+  </div>
+</section>
+</body>
+</html>
