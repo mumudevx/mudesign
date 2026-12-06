@@ -1,7 +1,10 @@
 {
   "name": "mudesign",
   "description": "Marketplace for the mudesign plugin: collaborative design systems, websites and web apps for Claude Code.",
-  "owner": { "name": "mudesign contributors" },
+  "owner": {
+    "name": "mumudevx",
+    "url": "https://github.com/mumudevx"
+  },
   "plugins": [
     {
       "name": "mudesign",

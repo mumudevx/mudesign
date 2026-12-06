@@ -29,7 +29,7 @@ Everything it produces meets **WCAG 2.2 AA**, is **mobile-first**, and is a plai
 The repository is its own marketplace:
 
 ```
-/plugin marketplace add <owner>/mudesign
+/plugin marketplace add mumudevx/mudesign
 /plugin install mudesign@mudesign
 ```
 
