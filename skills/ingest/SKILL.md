@@ -95,13 +95,16 @@ A folder of images:
 Tell the user if an image is too small or too cropped to say anything useful about, rather than writing a thin note.
 
 **Live-site reference**: a site whose look the user admires.
-1. Explain first: this opens the site in a headless browser, takes desktop and mobile screenshots, and measures fonts, sizes, colours, spacing, radii and shadows. It stores no site text or code.
+1. Explain first: this opens the site in a headless browser, scrolls through it taking screenshots at desktop and mobile size, and measures fonts, sizes, colours, spacing, radii and shadows. It stores no site text or code.
 2. Run:
    ```
-   ingest site <url> --scope project --title "…" --json
+   ingest site <url> --scope global --title "…" --json
    ```
-3. Then look at the saved `desktop.png` and `mobile.png`, and read `facts.json`.
-4. Write the **Observations** section of the generated `reference.md` in your own words: what makes it work (hierarchy, rhythm, type pairing, colour use, signature details), what to borrow as a principle, and what not to copy. Never paste the site's copy or code into the library. Replace the placeholder line under "Observations" with this text.
+   Give a real title (the brand or what the site is); page titles are often "Home". Use `--scope project` when the site only matters for this project, such as a competitor.
+3. Look at the frames in order: `desktop-01.png` to `desktop-NN.png` and `mobile-01.png` to `mobile-NN.png` are what a visitor sees at each stop while scrolling. They are the main record. `desktop.png` is the whole page in one image and can miss content that only appears on scroll. Then read `facts.json`.
+   - The capture waits for loaders to finish and tries to open an entry cover ("click to enter"). The result's `cover` field says what happened. If it is `locked`, the frames only show the cover: look at `desktop-01.png`, work out what a visitor must press, and run again with `--click "<css selector or text=Label>" --force`.
+   - If the frames are blank, identical, or show a cookie wall or bot check, say so and do not write observations from them.
+4. Write the **Observations** section of the generated `reference.md` in your own words: what makes it work (hierarchy, rhythm, type pairing, colour use, signature details, what changes between sections and between desktop and mobile), what to borrow as a principle, when the approach fits and when it does not, and what not to copy. Never paste the site's copy or code into the library. Replace the placeholder line under "Observations" with this text.
 5. Rebuild the index for that scope afterwards: `index build --scope <scope> --json`.
 
 ## After ingesting

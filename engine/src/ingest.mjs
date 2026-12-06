@@ -357,31 +357,171 @@ function factsMarkdown(f) {
   ].join('\n');
 }
 
+/**
+ * Wait until the page stops changing: its text and height hold still for a moment.
+ * Many sites open with a preloader or an intro animation; capturing before it ends
+ * records the loader, not the site.
+ */
+async function waitForSettle(page, { timeout = 20000, quietMs = 1200 } = {}) {
+  const sample = () =>
+    page.evaluate(() => `${document.documentElement.scrollHeight}:${(document.body?.innerText || '').length}:${document.querySelectorAll('*').length}`).catch(() => '');
+  const start = Date.now();
+  let last = await sample();
+  let quietSince = Date.now();
+  while (Date.now() - start < timeout) {
+    await page.waitForTimeout(300);
+    const now = await sample();
+    if (now !== last) {
+      last = now;
+      quietSince = Date.now();
+    } else if (Date.now() - quietSince >= quietMs) return true;
+  }
+  return false;
+}
+
+/**
+ * Scroll through the page the way a visitor would and save what is on screen at each
+ * stop. A single full-page image misses content that only appears on scroll (reveals,
+ * pinned scenes, lazy images); the frames show the site as it is actually seen.
+ * Uses wheel events so smooth-scroll libraries respond.
+ */
+async function captureFrames(page, dir, prefix, maxFrames) {
+  const { height, viewport } = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, viewport: window.innerHeight }));
+  const stops = Math.max(1, Math.min(maxFrames, Math.ceil(height / viewport)));
+  const step = stops > 1 ? (height - viewport) / (stops - 1) : 0;
+  const files = [];
+  let lastY = -1;
+  for (let i = 0; i < stops; i++) {
+    const target = Math.round(i * step);
+    if (i > 0) {
+      const current = await page.evaluate(() => window.scrollY);
+      await page.mouse.wheel(0, target - current);
+      await page.waitForTimeout(900);
+      // Some pages ignore wheel input in a headless browser; fall back to a direct jump.
+      const reached = await page.evaluate(() => window.scrollY);
+      if (Math.abs(reached - target) > viewport / 2) {
+        await page.evaluate((y) => window.scrollTo(0, y), target);
+        await page.waitForTimeout(700);
+      }
+    }
+    const y = await page.evaluate(() => Math.round(window.scrollY));
+    if (y === lastY) break; // the page did not move: nothing new to see
+    lastY = y;
+    const name = `${prefix}-${String(files.length + 1).padStart(2, '0')}.png`;
+    await page.screenshot({ path: path.join(dir, name) });
+    files.push(name);
+  }
+  return files;
+}
+
+/** True when the page is taller than the screen but does not move when scrolled. */
+async function scrollIsLocked(page) {
+  const tall = await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 80);
+  if (!tall) return false;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.mouse.move(200, 200);
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(900);
+  let moved = await page.evaluate(() => window.scrollY > 0);
+  if (!moved) {
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.waitForTimeout(300);
+    // A page that scrolls programmatically but keeps `overflow: hidden` is still showing a cover.
+    moved = await page.evaluate(() => window.scrollY > 0 && ![document.documentElement, document.body].some((el) => getComputedStyle(el).overflowY === 'hidden'));
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  return !moved;
+}
+
+/**
+ * Some sites open on a cover that waits for the visitor ("click to enter", an intro
+ * to dismiss) and lock scrolling until then. Try what a visitor would try. Returns
+ * null when there was no cover, a short description when one was opened, or 'locked'
+ * when nothing worked.
+ */
+async function openEntryCover(page, clickSelector) {
+  if (clickSelector) {
+    await page.locator(String(clickSelector)).first().click({ timeout: 8000 });
+    await page.waitForTimeout(1500);
+    await waitForSettle(page, { timeout: 12000 });
+    return (await scrollIsLocked(page)) ? 'locked' : `opened by clicking ${clickSelector}`;
+  }
+  if (!(await scrollIsLocked(page))) return null;
+  const size = page.viewportSize();
+  const attempts = [
+    ['a click in the middle of the screen', () => page.mouse.click(size.width / 2, size.height / 2)],
+    ['the Enter key', () => page.keyboard.press('Enter')],
+    ['the Space key', () => page.keyboard.press('Space')],
+  ];
+  for (const [what, act] of attempts) {
+    await act().catch(() => {});
+    await page.waitForTimeout(1500);
+    await waitForSettle(page, { timeout: 12000 });
+    if (!(await scrollIsLocked(page))) return `opened by ${what}`;
+  }
+  return 'locked';
+}
+
+async function openPage(page, url) {
+  // `load` can hang on sites that keep streaming media; the DOM being ready is enough to go on.
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+  await page.evaluate(() => document.fonts?.ready).catch(() => {});
+  return waitForSettle(page);
+}
+
+// Page titles that say nothing about the site; the hostname is a better name.
+const GENERIC_TITLE = /^(main|home|homepage|index|welcome|untitled|loading\b.*|document)?$/i;
+
 export async function ingestSite(url, opts = {}) {
   const scope = targetScope(opts);
   if (!/^https?:\/\//.test(url)) throw new Error('ingest site needs an http(s) URL');
   const browser = await launchChromium();
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
-    await page.goto(url, { waitUntil: 'load', timeout: 45000 });
-    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-    await page.evaluate(() => document.fonts?.ready);
-    const facts = await page.evaluate(collectFacts);
-    const title = String(opts.title || facts.title || new URL(url).hostname);
+    const settled = await openPage(page, url);
+    const cover = await openEntryCover(page, opts.click);
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    const pageTitle = await page.title().catch(() => '');
+    const title = String(opts.title || (GENERIC_TITLE.test(pageTitle.trim()) ? host : pageTitle.trim()));
     const dir = path.join(scopeRoot(scope, opts), 'references', slugify(opts.slug || title));
     if (fs.existsSync(dir) && !opts.force) throw new Error(`A reference named "${path.basename(dir)}" exists. Use --slug or --force.`);
     ensureDir(dir);
-    await page.screenshot({ path: path.join(dir, 'desktop.png'), fullPage: true, clip: undefined, timeout: 30000 }).catch(async () => {
+
+    // Walk the page first: this also triggers lazy content, so the measurements and the
+    // full-page image that follow see the finished page.
+    const desktopFrames = await captureFrames(page, dir, 'desktop', 12);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(500);
+    const facts = await page.evaluate(collectFacts);
+    await page.screenshot({ path: path.join(dir, 'desktop.png'), fullPage: true, timeout: 30000 }).catch(async () => {
       await page.screenshot({ path: path.join(dir, 'desktop.png') });
     });
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(dir, 'mobile.png'), fullPage: false });
-    fs.writeFileSync(path.join(dir, 'facts.json'), JSON.stringify({ url, capturedAt: new Date().toISOString(), ...facts }, null, 2) + '\n');
+
+    // A fresh page at phone size, so the site lays itself out for mobile from the start.
+    const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    let mobileFrames = [];
+    try {
+      await openPage(phone, url);
+      await openEntryCover(phone, opts.click).catch(() => null);
+      await phone.screenshot({ path: path.join(dir, 'mobile.png') });
+      mobileFrames = await captureFrames(phone, dir, 'mobile', 6);
+    } finally {
+      await phone.close();
+    }
+
+    fs.writeFileSync(path.join(dir, 'facts.json'), JSON.stringify({ url, capturedAt: new Date().toISOString(), settled, cover, ...facts }, null, 2) + '\n');
     const body = [
       `# ${title}`,
       '',
-      `Reference captured from ${url}. Screenshots: \`desktop.png\` (full page, 1440 wide) and \`mobile.png\` (390 wide, first screen).`,
+      `Reference captured from ${url}.`,
+      '',
+      `- \`desktop-01.png\` … \`desktop-${String(desktopFrames.length).padStart(2, '0')}.png\`: what is on screen at ${desktopFrames.length} stops while scrolling, 1440 wide. Start here; they show the site as a visitor sees it.`,
+      `- \`mobile-01.png\` … \`mobile-${String(mobileFrames.length).padStart(2, '0')}.png\`: the same at 390 wide. \`mobile.png\` is the first screen.`,
+      '- `desktop.png`: the whole page in one image. Content that only appears while scrolling can be missing from it.',
+      '',
       'No code or copy from the site is stored here — only measurements and our own observations.',
       '',
       '## Measured facts',
@@ -405,8 +545,18 @@ export async function ingestSite(url, opts = {}) {
       title,
       scope,
       path: dir,
-      files: ['reference.md', 'facts.json', 'desktop.png', 'mobile.png'].map((f) => path.join(dir, f)),
-      note: 'Next: look at desktop.png and mobile.png and write the "Observations" section of reference.md in your own words, then run `index build`.',
+      settled,
+      cover,
+      files: ['reference.md', 'facts.json', 'desktop.png', 'mobile.png', ...desktopFrames, ...mobileFrames].map((f) => path.join(dir, f)),
+      frames: { desktop: desktopFrames, mobile: mobileFrames },
+      note:
+        'Next: look at the desktop-NN.png and mobile-NN.png frames in order and write the "Observations" section of reference.md in your own words, then run `index build`.' +
+        (cover === 'locked'
+          ? ' The site opens on a cover that did not respond to a click or a key press, so the frames may only show that cover. Look at desktop-01.png, find what a visitor has to press, and run again with --click "<selector or text=Label>" --force.'
+          : cover
+            ? ` The site opens on a cover (${cover}); the frames show what comes after it.`
+            : '') +
+        (settled ? '' : ' The page was still changing when it was captured (an endless animation or a slow loader); check that the frames show real content.'),
       index: await refresh(scope, opts),
     };
   } finally {

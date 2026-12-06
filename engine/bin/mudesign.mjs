@@ -20,7 +20,7 @@ Knowledge library
   ingest md|pdf|epub <file> [--title] [--topics a,b]     --scope global|project (default global)
   ingest url <url> [--title] [--topics a,b]
   ingest example <dir> | --code <file> --meta <meta.json> [--screenshot <png>] [--id <id>]
-  ingest site <url> [--title]                              screenshots + computed style facts
+  ingest site <url> [--title] [--click <selector>]         scroll frames + computed style facts
   ingest image <file | folder> [--title] [--element hero] [--topics a,b] [--notes <file.md>]
                                                            a picture of a UI you like, described in a note
   library list [--scope s] [--type t]

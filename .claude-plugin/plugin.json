@@ -1,7 +1,7 @@
 {
   "name": "mudesign",
   "displayName": "mudesign",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Design design systems, websites and web apps together with you: staged interviews, design directions, tokens, and section-by-section builds that are screenshotted, self-reviewed and approved one piece at a time. Backed by a local design knowledge library with hybrid search.",
   "author": {
     "name": "mumudevx",

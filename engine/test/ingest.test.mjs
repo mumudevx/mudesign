@@ -25,6 +25,26 @@ before(async () => {
     if (req.url === '/article') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       res.end(fs.readFileSync(path.join(ING, 'article.html')));
+    } else if (req.url.startsWith('/gated')) {
+      // A page with a counting loader, then a cover that locks scrolling until it is clicked
+      // (anywhere, or only on a small button when ?stubborn=1).
+      const stubborn = req.url.includes('stubborn');
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(`<!doctype html><html lang="en"><head><title>Main</title><style>
+        html,body{margin:0;font-family:Georgia,serif} html.locked,html.locked body{overflow:hidden}
+        #cover{position:fixed;inset:0;background:#f4ced3;display:grid;place-items:center;cursor:pointer;z-index:9}
+        section{height:100vh;display:grid;place-items:center;font-size:80px}
+        #enter{position:fixed;right:20px;bottom:20px;z-index:10}
+      </style></head><body>
+        <div id="cover"><p id="pct">Loading 0%</p></div>${stubborn ? '<button id="enter">Enter</button>' : ''}
+        <section style="background:#fff">One</section><section style="background:#afd8fb">Two</section>
+        <section style="background:#f6f6ed">Three</section><section style="background:#2b6786;color:#fff">Four</section>
+        <script>
+          document.documentElement.classList.add('locked');
+          let n = 0; const t = setInterval(() => { n += 20; pct.textContent = n < 100 ? 'Loading ' + n + '%' : 'Click to enter'; if (n >= 100) clearInterval(t); }, 250);
+          const open = () => { cover.remove(); document.documentElement.classList.remove('locked'); };
+          ${stubborn ? "enter.addEventListener('click', open);" : "cover.addEventListener('click', () => { if (n >= 100) open(); });"}
+        </script></body></html>`);
     } else {
       res.writeHead(404);
       res.end('not found');
@@ -341,6 +361,32 @@ test('ingest site records screenshots and measured style facts, no copied text',
     assert.doesNotMatch(note, /Keyboard users rely/); // body copy is not stored
     const listed = libraryList({ scope: 'global', type: 'site-reference' });
     assert.equal(listed.items[0].id, 'references/focus-ring-article');
+    assert.equal(r.cover, null);
+    assert.ok(r.frames.desktop.length >= 1 && r.frames.mobile.length >= 1);
+    assert.match(note, /desktop-01\.png/);
+  } finally {
+    env.restore();
+  }
+});
+
+test('ingest site waits out a loader, opens an entry cover and captures frames while scrolling', { skip: !browserOk && 'Chromium not installed' }, async () => {
+  const env = isolate();
+  try {
+    const r = await ingestSite(`${base}/gated`, {});
+    // The page title is "Main", which says nothing, so the host names the reference.
+    assert.equal(r.title, '127.0.0.1');
+    assert.match(r.cover, /opened by a click/);
+    assert.equal(r.settled, true);
+    assert.ok(r.frames.desktop.length >= 3, `frames: ${r.frames.desktop.length}`);
+    const sizes = new Set(r.frames.desktop.map((f) => fs.readFileSync(path.join(r.path, f)).length));
+    assert.ok(sizes.size >= 3, 'frames should show different parts of the page');
+    const facts = JSON.parse(fs.readFileSync(path.join(r.path, 'facts.json'), 'utf8'));
+    assert.match(facts.cover, /opened/);
+    const locked = await ingestSite(`${base}/gated?stubborn=1`, { title: 'Stubborn cover' });
+    assert.equal(locked.cover, 'locked');
+    assert.match(locked.note, /--click/);
+    const forced = await ingestSite(`${base}/gated?stubborn=1`, { title: 'Stubborn cover', click: '#enter', force: true });
+    assert.match(forced.cover, /opened by clicking #enter/);
   } finally {
     env.restore();
   }
