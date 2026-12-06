@@ -85,9 +85,9 @@ Rules:
 - [x] Commit
 
 ## Phase 8 — Docs
-- [ ] `README.md` (what it is, install, setup with download sizes, commands, library scopes, model choice)
-- [ ] `docs/contributing-examples.md` (example folder format, `meta.json` fields, how to rebuild the index)
-- [ ] Commit
+- [x] `README.md` (what it is, install, setup with download sizes, commands, library scopes, model choice)
+- [x] `docs/contributing-examples.md` (example folder format, `meta.json` fields, how to rebuild the index)
+- [x] Commit
 
 ## Phase 9 — End-to-end verification
 - [ ] Full engine test suite passes
