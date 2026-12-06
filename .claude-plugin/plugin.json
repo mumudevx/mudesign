@@ -1,0 +1,9 @@
+{
+  "name": "mudesign",
+  "displayName": "mudesign",
+  "version": "0.1.0",
+  "description": "Design design systems, websites and web apps together with you: staged interviews, design directions, tokens, and section-by-section builds that are screenshotted, self-reviewed and approved one piece at a time. Backed by a local design knowledge library with hybrid search.",
+  "author": { "name": "mudesign contributors" },
+  "license": "MIT",
+  "keywords": ["design", "design-system", "tokens", "astro", "vue", "tailwind", "accessibility"]
+}

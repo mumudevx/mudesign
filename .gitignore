@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.log
+# local caches and model files never belong in git
+.cache/
+models/
+/engine/.deps/
+# template build outputs
+templates/*/dist/
+templates/*/.astro/
+# test scratch output
+engine/test/.tmp/
+.mudesign-test/
