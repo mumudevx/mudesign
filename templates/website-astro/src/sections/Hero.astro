@@ -1,0 +1,74 @@
+---
+// Hero: headline with one highlighted phrase, supporting line, two actions and a product glimpse.
+import Button from '../components/Button.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  highlight?: string;
+  lead?: string;
+}
+const {
+  eyebrow = 'For yoga, dance and music studios',
+  title = 'Fill every class',
+  highlight = 'without the group chat',
+  lead = 'Halden handles bookings, waitlists and reminders, so the schedule fills itself and you get your evenings back.',
+} = Astro.props;
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const sessions = [
+  { day: 0, top: 8, h: 26, name: 'Morning flow', seats: '12/12', tone: 'bg-accent text-accent-fg' },
+  { day: 1, top: 38, h: 22, name: 'Beginner salsa', seats: '9/14', tone: 'bg-accent-subtle text-accent' },
+  { day: 2, top: 14, h: 30, name: 'Piano duets', seats: '4/6', tone: 'bg-highlight text-highlight-fg' },
+  { day: 3, top: 52, h: 24, name: 'Slow stretch', seats: '11/12', tone: 'bg-accent-subtle text-accent' },
+  { day: 4, top: 22, h: 28, name: 'Open studio', seats: '6/20', tone: 'border border-line-strong bg-surface text-fg' },
+];
+---
+<section class="overflow-hidden" aria-labelledby="hero-title">
+  <div class="container-page grid items-center gap-12 pt-14 pb-section md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div data-reveal>
+      <p class="inline-flex items-center gap-2 rounded-pill border border-line bg-surface py-1.5 pr-3.5 pl-1.5 text-small font-medium">
+        <span class="grid size-6 place-items-center rounded-pill bg-highlight text-highlight-fg"><CalendarCheck class="size-3.5" aria-hidden="true" /></span>
+        {eyebrow}
+      </p>
+      <h1 id="hero-title" class="mt-6 max-w-[13ch] text-display">
+        {title}{' '}<span class="bg-[linear-gradient(transparent_62%,var(--color-highlight)_62%_90%,transparent_90%)] dark:bg-none dark:text-highlight">{highlight}</span>
+      </h1>
+      <p class="mt-6 max-w-[46ch] text-lead text-fg-muted">{lead}</p>
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <Button href="#start" size="lg">Start a free month <ArrowRight aria-hidden="true" /></Button>
+        <Button href="#how" variant="ghost" size="lg">See how it works</Button>
+      </div>
+      <p class="mt-6 text-small text-fg-subtle">No card needed. Import your timetable in ten minutes.</p>
+    </div>
+
+    <div data-reveal class="relative" role="img" aria-label="Preview: a weekly class timetable with seat counts">
+      <div class="rounded-card border border-line bg-surface p-4 shadow-overlay sm:p-5">
+        <div class="flex items-center justify-between">
+          <p class="font-display font-semibold">This week</p>
+          <p class="rounded-pill bg-success-subtle px-2.5 py-1 text-caption font-semibold text-success">87% booked</p>
+        </div>
+        <div class="mt-4 grid grid-cols-5 gap-2">
+          {days.map((d) => <p class="text-center text-caption font-semibold text-fg-subtle">{d}</p>)}
+        </div>
+        <div class="mt-2 grid h-72 grid-cols-5 gap-2 sm:h-80">
+          {days.map((_, i) => (
+            <div class="relative rounded-[10px] bg-surface-sunken/70">
+              {sessions.filter((s) => s.day === i).map((s) => (
+                <div class={`absolute inset-x-1 rounded-[8px] p-1.5 text-[0.68rem] leading-tight sm:p-2 sm:text-xs ${s.tone}`} style={`top:${s.top}%; height:${s.h}%`}>
+                  <p class="font-semibold">{s.name}</p>
+                  <p class="mt-0.5 opacity-80">{s.seats}</p>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="absolute -bottom-6 -left-2 hidden w-60 rounded-card border border-line bg-surface-raised p-4 shadow-overlay sm:block lg:-left-10">
+        <p class="text-caption font-semibold tracking-[0.06em] text-fg-subtle uppercase">Waitlist</p>
+        <p class="mt-1 text-small"><span class="font-semibold">Aylin</span> took the seat Mert released, 2 minutes ago.</p>
+      </div>
+    </div>
+  </div>
+</section>

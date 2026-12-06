@@ -50,7 +50,8 @@ Exit animations: wrap conditional content in `<AnimatePresence>` and give the ch
 
 ## Common mistakes
 
-- Content hidden with `opacity: 0` in CSS and revealed only by JS: invisible for no-JS users, crawlers and screenshots.
+- Content hidden with `opacity: 0` in CSS and revealed only by JS: invisible for no-JS users, crawlers and screenshots. Gate the hidden state on a class that an inline head script adds only when motion is allowed (the Astro template uses `.motion-ok [data-reveal]`).
+- Animating `transform` to `'none'` with Motion 15 (`animate(el, { transform: 'none' })` from `translateY(18px)`): the interpolation produces `matrix(0, 0, 0, 0, 0, 0)` and the element collapses to 0x0, so the page looks empty. Animate between the same function types: `transform: ['translateY(18px)', 'translateY(0px)']`, or use Motion's `y` shorthand. Found while building the website template.
 - Scroll listeners on `window` doing work every frame — use `inView` / `scroll` from Motion, which use IntersectionObserver and ScrollTimeline.
 - Importing `framer-motion` or `motion/react` in Vue/Astro projects — wrong packages.
 - Animations that move content the user is about to click.

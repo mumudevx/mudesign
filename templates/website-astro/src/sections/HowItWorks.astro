@@ -1,0 +1,29 @@
+---
+// How it works: three numbered steps on a connecting line (vertical on mobile, horizontal from md).
+interface Step { title: string; body: string }
+const steps: Step[] = [
+  { title: 'Import your timetable', body: 'Paste it, upload a spreadsheet, or start from a template. Recurring classes are set in one go.' },
+  { title: 'Share one booking link', body: 'Put it in your bio and on your site. Students see live seat counts and book in two taps.' },
+  { title: 'Let the week run itself', body: 'Reminders, waitlists and payments happen on their own. You get a short summary each morning.' },
+];
+---
+<section id="how" class="py-section" aria-labelledby="how-title">
+  <div class="container-page">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-caption font-semibold tracking-[0.06em] text-accent uppercase">How it works</p>
+      <h2 id="how-title" class="mt-3 text-h2">Set up on Sunday, open for bookings on Monday</h2>
+    </div>
+    <ol class="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8" data-reveal="stagger">
+      <span class="absolute top-6 bottom-6 left-6 w-px bg-line md:top-6 md:right-12 md:bottom-auto md:left-12 md:h-px md:w-auto" aria-hidden="true"></span>
+      {steps.map((s, i) => (
+        <li data-reveal-item class="relative grid grid-cols-[3rem_1fr] gap-x-5 md:grid-cols-1 md:gap-y-6">
+          <span class="relative grid size-12 place-items-center rounded-pill border border-line-strong bg-canvas font-display text-lg font-bold">{i + 1}</span>
+          <div>
+            <h3 class="text-h3">{s.title}</h3>
+            <p class="mt-2 max-w-[34ch] text-fg-muted">{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

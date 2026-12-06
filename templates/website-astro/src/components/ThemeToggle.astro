@@ -1,0 +1,21 @@
+---
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+---
+<button type="button" data-theme-toggle aria-label="Switch colour theme" aria-pressed="false"
+  class="grid size-11 place-items-center rounded-pill text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg">
+  <Sun class="size-5 dark:hidden" aria-hidden="true" />
+  <Moon class="hidden size-5 dark:block" aria-hidden="true" />
+</button>
+<script>
+  // One script for every toggle on the page (Astro bundles it once).
+  const root = document.documentElement;
+  const sync = () => document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(root.classList.contains('dark'))));
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+    const dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    sync();
+  }));
+  sync();
+</script>

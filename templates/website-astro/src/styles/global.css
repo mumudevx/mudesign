@@ -1,0 +1,33 @@
+/* Tailwind first, then the generated tokens (CSS variables + Tailwind theme mapping), then fonts.
+   Regenerate tokens with the mudesign engine: tokens build tokens/tokens.json */
+@import "tailwindcss";
+@import "../../tokens/tokens.css";
+@import "../../tokens/tokens.theme.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/jetbrains-mono";
+
+@layer base {
+  html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-canvas text-fg font-body text-body antialiased;
+  }
+  h1, h2, h3 { @apply font-display text-balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  ::selection { background: var(--color-highlight); color: var(--color-highlight-fg); }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Reveal-on-scroll: hidden only when JS has confirmed motion is allowed (see Base.astro). */
+.motion-ok [data-reveal] { opacity: 0; transform: translateY(18px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; scroll-behavior: auto !important; }
+}

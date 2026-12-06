@@ -1,0 +1,149 @@
+---
+// Living design system, generated from tokens/tokens.data.json (written by `tokens build`).
+// Every swatch and sample reads the CSS variable, so it always matches the built site.
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import data from '../../tokens/tokens.data.json';
+
+type Token = { path: string; layer: string; group: string | null; name: string; type: string; cssVar: string; value: any; alias: string | null; description: string | null };
+const tokens = data.tokens as Token[];
+const pick = (layer: string, group: string, type?: string) => tokens.filter((t) => t.layer === layer && t.group === group && (!type || t.type === type));
+const label = (t: Token) => t.path.split('.').slice(2).filter((p) => p !== 'default').join('.') || (t.group ?? '');
+
+const colors = pick('semantic', 'color');
+const fonts = pick('semantic', 'font');
+const type = pick('semantic', 'text', 'typography');
+const space = pick('primitive', 'space');
+const radii = pick('semantic', 'radius');
+const shadows = pick('semantic', 'shadow');
+const durations = tokens.filter((t) => t.layer === 'semantic' && t.type === 'duration');
+const eases = tokens.filter((t) => t.layer === 'semantic' && t.type === 'cubicBezier');
+const samples: Record<string, string> = {
+  display: 'Fill every class', h1: 'A clear page title', h2: 'Section heading that leads', h3: 'Card or group title',
+  lead: 'An introduction that sets up the page in a sentence or two.', body: 'Body copy for reading, at a comfortable size and line height.',
+  small: 'Helper text, captions and table cells.', caption: 'Caption · label',
+};
+const sections = [['colour', 'Colour'], ['type', 'Typography'], ['space', 'Spacing'], ['shape', 'Radius & shadow'], ['motion', 'Motion'], ['components', 'Components']];
+---
+<Base title="Design system — Halden" description="Colour, type, spacing, shape, motion and components, generated from tokens.json.">
+  <div class="container-page pt-14 pb-section md:pt-20">
+    <p class="text-caption font-semibold tracking-[0.06em] text-accent uppercase">Design system</p>
+    <h1 class="mt-3 max-w-[16ch] text-h1">Built from tokens, used everywhere</h1>
+    <p class="mt-5 max-w-[56ch] text-lead text-fg-muted">This page reads <code class="font-mono text-[0.9em]">tokens/tokens.json</code>. Change a token, rebuild, and the site follows. Toggle the theme in the header to check dark mode.</p>
+    <nav aria-label="On this page" class="mt-8 flex flex-wrap gap-2">
+      {sections.map(([id, name]) => <a href={`#${id}`} class="rounded-pill border border-line px-3.5 py-1.5 text-small font-medium text-fg-muted hover:bg-surface-sunken hover:text-fg">{name}</a>)}
+    </nav>
+
+    <section id="colour" class="mt-16 border-t border-line pt-12" aria-labelledby="ds-colour">
+      <h2 id="ds-colour" class="text-h2">Colour roles</h2>
+      <p class="mt-2 max-w-[60ch] text-fg-muted">Components use roles, never raw palette values. Utility names follow the role: <code class="font-mono text-[0.9em]">bg-surface</code>, <code class="font-mono text-[0.9em]">text-fg-muted</code>, <code class="font-mono text-[0.9em]">border-line</code>.</p>
+      <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {colors.map((t) => (
+          <li class="overflow-hidden rounded-[14px] border border-line bg-surface">
+            <div class="h-16 border-b border-line" style={`background:var(${t.cssVar})`}></div>
+            <div class="grid gap-0.5 p-3 text-small">
+              <span class="font-semibold">{label(t)}</span>
+              <span class="font-mono text-[0.7rem] break-all text-fg-muted">{t.cssVar}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="type" class="mt-16 border-t border-line pt-12" aria-labelledby="ds-type">
+      <h2 id="ds-type" class="text-h2">Typography</h2>
+      <div class="mt-8 grid gap-3 md:grid-cols-3">
+        {fonts.map((t) => (
+          <div class="rounded-card border border-line bg-surface p-5">
+            <p class="text-small text-fg-muted">{label(t)}</p>
+            <p class="mt-1 text-[3rem] leading-none" style={`font-family:var(${t.cssVar})`}>Aa Gg</p>
+            <p class="mt-3 font-semibold" style={`font-family:var(${t.cssVar})`}>{String(t.value).split(',')[0].replaceAll('"', '')}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6">
+        {type.map((t) => (
+          <div class="grid gap-2 border-b border-line py-5 md:grid-cols-[11rem_1fr] md:items-baseline md:gap-8">
+            <p class="font-mono text-[0.75rem] leading-relaxed text-fg-muted"><span class="block font-body text-small font-semibold text-fg">text-{label(t)}</span>{t.value['font-size']} · {t.value['font-weight']}</p>
+            <p class={`text-${label(t)} ${['display', 'h1', 'h2', 'h3'].includes(label(t)) ? 'font-display' : ''} ${label(t) === 'caption' ? 'uppercase' : ''} break-words`}>{samples[label(t)]}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="space" class="mt-16 border-t border-line pt-12" aria-labelledby="ds-space">
+      <h2 id="ds-space" class="text-h2">Spacing</h2>
+      <p class="mt-2 max-w-[60ch] text-fg-muted">The numeric utilities (<code class="font-mono text-[0.9em]">p-4</code>, <code class="font-mono text-[0.9em]">gap-6</code>) are multiples of <code class="font-mono text-[0.9em]">space.unit</code>. Named ones carry page decisions: <code class="font-mono text-[0.9em]">px-gutter</code>, <code class="font-mono text-[0.9em]">py-section</code>, <code class="font-mono text-[0.9em]">gap-stack</code>.</p>
+      <div class="mt-8 grid gap-2">
+        {space.map((t) => (
+          <div class="grid grid-cols-[5rem_minmax(0,1fr)_4rem] items-center gap-4 text-small">
+            <code class="font-mono text-fg-muted">{label(t)}</code>
+            <div class="h-3 max-w-full rounded-sm bg-accent" style={`width:${t.value}`}></div>
+            <span class="text-right font-mono text-[0.75rem] text-fg-muted">{t.value}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="shape" class="mt-16 border-t border-line pt-12" aria-labelledby="ds-shape">
+      <h2 id="ds-shape" class="text-h2">Radius and shadow</h2>
+      <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-5">
+        {radii.map((t) => (
+          <div class="grid h-28 content-end border border-line-strong bg-surface p-3 text-small" style={`border-radius:var(${t.cssVar})`}>
+            <span class="font-semibold">rounded-{label(t)}</span>
+          </div>
+        ))}
+        {shadows.map((t) => (
+          <div class="grid h-28 content-end rounded-card bg-surface-raised p-3 text-small" style={`box-shadow:var(${t.cssVar})`}>
+            <span class="font-semibold">shadow-{label(t)}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="motion" class="mt-16 border-t border-line pt-12" aria-labelledby="ds-motion">
+      <h2 id="ds-motion" class="text-h2">Motion</h2>
+      <p class="mt-2 max-w-[60ch] text-fg-muted">Hover the tracks. Entrances use <code class="font-mono text-[0.9em]">data-reveal</code> with Motion and are skipped when the system asks for reduced motion.</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[...durations.map((t) => ({ name: `duration.${label(t).split('.').pop()}`, value: t.value, tr: `transform var(${t.cssVar}) var(${eases[0]?.cssVar})` })),
+          ...eases.map((t) => ({ name: `ease.${label(t).split('.').pop()}`, value: t.value, tr: `transform var(${durations[2]?.cssVar ?? durations[0]?.cssVar}) var(${t.cssVar})` }))].map((m) => (
+          <div class="group rounded-card border border-line bg-surface p-4">
+            <p class="text-small font-semibold">{m.name}</p>
+            <div class="relative mt-3 h-10 rounded-pill bg-surface-sunken [container-type:inline-size]">
+              <span class="absolute top-1.5 left-1.5 size-7 rounded-full bg-accent group-hover:translate-x-[calc(100cqw-2.5rem)]" style={`transition:${m.tr}`}></span>
+            </div>
+            <p class="mt-2 font-mono text-[0.75rem] text-fg-muted">{m.value}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="components" class="mt-16 border-t border-line pt-12" aria-labelledby="ds-components">
+      <h2 id="ds-components" class="text-h2">Components</h2>
+      <div class="mt-8 grid gap-6 rounded-card border border-line bg-surface p-6 md:p-8">
+        <div>
+          <h3 class="font-body text-body font-semibold">Button</h3>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button size="lg">Large with icon <ArrowRight aria-hidden="true" /></Button>
+            <Button disabled class="disabled:cursor-not-allowed disabled:opacity-45">Disabled</Button>
+          </div>
+        </div>
+        <div class="rounded-card bg-inverse p-5"><Button variant="inverse">Inverse, for dark blocks</Button></div>
+        <div>
+          <h3 class="font-body text-body font-semibold">Placeholder</h3>
+          <p class="mt-1 text-small text-fg-muted">Stands in for imagery until real assets exist. Its label says what belongs there and doubles as alt text.</p>
+          <div class="mt-4 grid gap-4 sm:grid-cols-3">
+            <Placeholder label="Product screenshot" ratio="4 / 3" />
+            <Placeholder label="Team portrait" ratio="4 / 3" tone="highlight" />
+            <Placeholder label="Studio interior" ratio="4 / 3" tone="neutral" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

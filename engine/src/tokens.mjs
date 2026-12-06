@@ -375,7 +375,56 @@ export function buildTailwindTheme(doc, { source = 'tokens.json' } = {}) {
   ].join('\n');
 }
 
-export function buildTokensFile(file, { outDir } = {}) {
+/**
+ * Flattened, display-ready token data for design system pages: every token with its
+ * CSS variable, layer, group, resolved CSS value and alias target, plus mode overrides.
+ */
+export function buildTokenData(doc) {
+  const tokens = flatten(Object.fromEntries(Object.entries(doc).filter(([k]) => !k.startsWith('$'))));
+  const resolve = makeResolver(tokens);
+  const entry = (t, value) => {
+    const resolved = resolve(value);
+    const css = t.type === 'typography'
+      ? Object.fromEntries(declarations({ ...t, value }, tokens).map(([n, v]) => [n.replace(cssVarName(t.path) + '-', ''), v]))
+      : valueToCss(t.type, resolved, tokens);
+    return {
+      path: t.path.join('.'),
+      layer: t.path[0],
+      group: t.path[1] || null,
+      name: t.path.slice(2).join('.') || t.path[1],
+      type: t.type,
+      cssVar: cssVarName(t.path),
+      value: css,
+      alias: isAlias(value) ? aliasPath(value) : null,
+      description: t.description || null,
+    };
+  };
+  const modes = {};
+  for (const [mode, overrides] of Object.entries(modesOf(doc))) {
+    modes[mode] = [...flatten(overrides)].map(([p, o]) => entry({ ...tokens.get(p), type: o.type || tokens.get(p).type }, o.value));
+  }
+  return {
+    generatedBy: 'mudesign tokens build',
+    description: doc.$description || null,
+    tokens: [...tokens.values()].map((t) => entry(t, t.value)),
+    modes,
+    contrast: contrastPairsOf(doc),
+  };
+}
+
+const INLINE_CSS = /(\/\* mudesign:tokens:start \*\/)[\s\S]*?(\/\* mudesign:tokens:end \*\/)/;
+const INLINE_JSON = /(<script type="application\/json" id="mudesign-tokens">)[\s\S]*?(<\/script>)/;
+
+/** Put tokens.css and token data into a standalone HTML file between the mudesign markers. */
+export function inlineIntoHtml(htmlFile, css, data) {
+  let html = fs.readFileSync(htmlFile, 'utf8');
+  if (!INLINE_CSS.test(html)) throw new Error(`${htmlFile} has no /* mudesign:tokens:start */ … /* mudesign:tokens:end */ markers`);
+  html = html.replace(INLINE_CSS, (m, a, b) => `${a}\n${css}${b}`);
+  if (INLINE_JSON.test(html)) html = html.replace(INLINE_JSON, (m, a, b) => `${a}${JSON.stringify(data).replace(/</g, '\\u003c')}${b}`);
+  fs.writeFileSync(htmlFile, html);
+}
+
+export function buildTokensFile(file, { outDir, inline } = {}) {
   const doc = readTokens(file);
   const v = validateTokens(doc);
   if (!v.valid) {
@@ -390,7 +439,16 @@ export function buildTokensFile(file, { outDir } = {}) {
   const themeFile = path.join(dir, 'tokens.theme.css');
   fs.writeFileSync(cssFile, buildCss(doc, { source }));
   fs.writeFileSync(themeFile, buildTailwindTheme(doc, { source }));
-  return { files: [cssFile, themeFile], count: v.count, modes: Object.keys(modesOf(doc)), warnings: v.warnings };
+  const dataFile = path.join(dir, 'tokens.data.json');
+  const data = buildTokenData(doc);
+  fs.writeFileSync(dataFile, JSON.stringify(data, null, 2) + '\n');
+  const files = [cssFile, themeFile, dataFile];
+  if (inline) {
+    const target = path.resolve(inline);
+    inlineIntoHtml(target, buildCss(doc, { source }), data);
+    files.push(target);
+  }
+  return { files, count: v.count, modes: Object.keys(modesOf(doc)), warnings: v.warnings };
 }
 
 export { modesOf, contrastPairsOf, isAlias };

@@ -1,0 +1,30 @@
+/* Tailwind first, then the generated tokens, then fonts.
+   Regenerate tokens with the mudesign engine: tokens build tokens/tokens.json */
+@import "tailwindcss";
+@import "../../tokens/tokens.css";
+@import "../../tokens/tokens.theme.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/jetbrains-mono";
+
+@layer base {
+  body { @apply bg-canvas text-fg font-body text-body antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  ::selection { background: var(--color-highlight); color: var(--color-highlight-fg); }
+}
+
+/* Reka UI exposes state as data attributes; enter/exit keyframes for overlays use token timing. */
+@keyframes overlay-in { from { opacity: 0 } }
+@keyframes overlay-out { to { opacity: 0 } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(.98) } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(6px) scale(.98) } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px) } }
+@keyframes toast-out { to { opacity: 0; transform: translateX(24px) } }
+@utility animate-overlay { &[data-state="open"] { animation: overlay-in var(--ds-motion-duration-base) var(--ds-motion-ease-standard); } &[data-state="closed"] { animation: overlay-out var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); } }
+@utility animate-pop { &[data-state="open"] { animation: pop-in var(--ds-motion-duration-base) var(--ds-motion-ease-emphasized); } &[data-state="closed"] { animation: pop-out var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); } }
+@utility animate-toast { &[data-state="open"] { animation: toast-in var(--ds-motion-duration-base) var(--ds-motion-ease-emphasized); } &[data-state="closed"] { animation: toast-out var(--ds-motion-duration-fast) var(--ds-motion-ease-standard); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}

@@ -1,6 +1,6 @@
 {
   "scope": "bundled",
-  "builtAt": "2026-12-06T01:05:26.799Z",
+  "builtAt": "2026-12-06T01:27:56.328Z",
   "model": {
     "key": "embeddinggemma",
     "id": "onnx-community/embeddinggemma-300m-ONNX",
@@ -23,7 +23,7 @@
       "count": 7
     },
     "stack-rules/motion": {
-      "hash": "67bbb6caacdd9cb7",
+      "hash": "8a578ba3f9aac8b3",
       "start": 20,
       "count": 5
     },
@@ -33,56 +33,56 @@
       "count": 6
     },
     "stack-rules/tailwind-v4": {
-      "hash": "f567b5613f91302b",
+      "hash": "c527cc981644fc7e",
       "start": 31,
-      "count": 6
+      "count": 7
     },
     "stack-rules/vue": {
       "hash": "e60a08954eb3cde7",
-      "start": 37,
+      "start": 38,
       "count": 5
     },
     "examples/components/button-set": {
       "hash": "04fa9e97f65206a9",
-      "start": 42,
+      "start": 43,
       "count": 1
     },
     "examples/components/form-field": {
       "hash": "5988e4060e775f42",
-      "start": 43,
+      "start": 44,
       "count": 1
     },
     "examples/motion/scroll-reveal-stagger": {
       "hash": "de80af632c7f0b56",
-      "start": 44,
+      "start": 45,
       "count": 1
     },
     "examples/pages/clinic-scheduling-landing": {
       "hash": "5d09a3741438cdf9",
-      "start": 45,
+      "start": 46,
       "count": 1
     },
     "examples/palettes/warm-clay-paper": {
       "hash": "de8c42d1abd5e803",
-      "start": 46,
+      "start": 47,
       "count": 1
     },
     "examples/sections/feature-bento": {
       "hash": "6796f4d20de15bcb",
-      "start": 47,
+      "start": 48,
       "count": 1
     },
     "examples/sections/hero-asymmetric-proof": {
       "hash": "fd57b5d78b0d2a27",
-      "start": 48,
+      "start": 49,
       "count": 1
     },
     "examples/typography-pairs/literary-serif-grotesk": {
       "hash": "7221843126da8c14",
-      "start": 49,
+      "start": 50,
       "count": 1
     }
   },
-  "chunkCount": 50,
+  "chunkCount": 51,
   "format": 1
 }

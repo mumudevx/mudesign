@@ -1,0 +1,27 @@
+---
+// A designed stand-in for imagery that does not exist yet. It states what belongs here,
+// keeps the final aspect ratio so layout does not shift, and uses only token colours.
+// Replace with astro:assets <Image> once real images are supplied.
+interface Props {
+  label: string;          // what the real image will show, also used as alt text
+  ratio?: string;         // CSS aspect-ratio, e.g. "4 / 3"
+  tone?: 'accent' | 'highlight' | 'neutral';
+  class?: string;
+  showLabel?: boolean;    // hide the visible caption on small placeholders; alt text stays
+}
+const { label, ratio = '4 / 3', tone = 'accent', class: extra = '', showLabel = true } = Astro.props;
+const tones = {
+  accent: 'from-accent-subtle to-surface-sunken',
+  highlight: 'from-highlight/45 to-surface-sunken',
+  neutral: 'from-surface-sunken to-surface',
+};
+---
+<div role="img" aria-label={label} style={`aspect-ratio:${ratio}`}
+  class={`relative isolate overflow-hidden rounded-card bg-linear-to-br ${tones[tone]} ${extra}`}>
+  <svg class="absolute inset-0 -z-10 size-full text-line" aria-hidden="true">
+    <defs><pattern id="ph-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="currentColor" stroke-width="1" /></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#ph-grid)" opacity=".55" />
+  </svg>
+  <span class="absolute right-[-12%] bottom-[-18%] -z-10 aspect-square w-1/2 rounded-full bg-highlight/80"></span>
+  {showLabel && <span class="absolute bottom-4 left-4 max-w-[80%] rounded-pill bg-surface/90 px-3 py-1.5 text-small font-medium text-fg-muted shadow-raised backdrop-blur">{label}</span>}
+</div>

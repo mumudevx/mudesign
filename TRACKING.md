@@ -58,11 +58,11 @@ Rules:
 - [x] Commit
 
 ## Phase 5 — Templates
-- [ ] `templates/design-system-html` (single file, no build; color, type, spacing, radius, shadow, motion, base components, icons)
-- [ ] `templates/website-astro` (Astro + Tailwind v4 + Motion, token wiring, `/design-system` page, placeholder image component)
-- [ ] `templates/webapp-vue` (Vue 3 + Vite + Vue Router + Tailwind v4 + Reka UI + Motion; `/design-system`, `/ui-library`, app shell, empty/loading/error/toast patterns)
-- [ ] Each template: install, build without errors, `shot` at 3 viewports, inspect screenshots and fix what looks wrong
-- [ ] Commit
+- [x] `templates/design-system-html` (single file, no build; color, type, spacing, radius, shadow, motion, base components, icons)
+- [x] `templates/website-astro` (Astro + Tailwind v4 + Motion, token wiring, `/design-system` page, placeholder image component)
+- [x] `templates/webapp-vue` (Vue 3 + Vite + Vue Router + Tailwind v4 + Reka UI + Motion; `/design-system`, `/ui-library`, app shell, empty/loading/error/toast patterns)
+- [x] Each template: install, build without errors, `shot` at 3 viewports, inspect screenshots and fix what looks wrong
+- [x] Commit
 
 ## Phase 6 — References and agents
 - [ ] `references/discovery.md`, `directions.md`, `design-system-spec.md`, `build-loop.md`, `state.md`, `quality-bar.md`
@@ -98,7 +98,17 @@ Rules:
 - [ ] Commit
 
 ## Notes and deviations
-(none yet)
+- **Token conventions were designed, not given.** Layers: `primitive` / `semantic` / `component`. Modes live in `$extensions.mudesign.modes.<mode>`, mirroring the paths they override. Contrast pairs live in `$extensions.mudesign.contrast`. The CSS variable name is `--ds-` + the path without its layer, with a trailing `default` dropped. These are documented in `references/design-system-spec.md` (Phase 6) and enforced by `tokens validate`.
+- **Engine dependencies are installed by `setup` into `${CLAUDE_PLUGIN_DATA}/engine`** (`--deps-dir`), not next to the plugin. Claude Code only auto-installs when the plugin root has a `package.json` + lockfile, and the engine's live in `engine/`. The data dir survives plugin updates.
+- **"No native deps" applies to our code only.** `@huggingface/transformers` pulls `onnxruntime-node`, which ships prebuilt native binaries (no compiler needed). There is no pure-JS way to run these models at a usable speed.
+- **Screenshot mobile viewport uses `isMobile: false`** (390x844, DPR 2, touch on). With `isMobile: true`, Chromium shrinks pages that overflow horizontally to fit, which hides exactly the overflow bugs the shot is meant to catch.
+- **`shot` was hardened while building templates:**
+  - it forces `scroll-behavior: auto` during the scroll pass;
+  - it waits for finite animations to finish;
+  - it hides sticky or fixed bars outside the target during `--selector` captures.
+- **Test temp dirs moved into the repo** (`engine/test/.tmp`, gitignored). Earlier runs had used the system temp dir, which is outside the allowed write locations. Those leftovers were deleted.
+- **Toasts in the Vue template use the classic Reka UI parts**, not the new `createToastManager()` API that 2.12 added. The classic parts are the documented, stable path. The manager could replace `useToast` later.
+- **Added `semantic.color.scrim` and `semantic.color.highlight.fg` to the sample tokens.** Both came from contrast and dark-mode failures found in the screenshots.
 
 ## Final report
 (to be written at the end: what was built, what was verified and how, what is not verified, open issues)

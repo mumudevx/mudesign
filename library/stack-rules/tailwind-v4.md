@@ -54,11 +54,12 @@ Set the class before first paint with a small inline script in `<head>` to avoid
 - `bg-opacity-*` and `text-opacity-*` are gone; use the slash syntax (`bg-accent/10`), which works with variable colours via `color-mix()`.
 - Arbitrary values everywhere (`p-[13px]`, `text-[#333]`) — a sign the token set is missing something. Fix the tokens.
 - Dynamic class names built from strings (`'bg-' + tone`) — the scanner cannot see them. Map props to full class names.
-- `@apply` in component `<style>` blocks needs `@reference "../styles/global.css";` at the top of that block in v4. Prefer utilities in markup or plain CSS with `var(--ds-*)`.
+- `@apply` in component `<style>` blocks needs `@reference "../styles/global.css";` at the top of that block in v4 (confirmed in a Vue SFC with Tailwind 4.3.5). Prefer utilities in markup or plain CSS with `var(--ds-*)`.
 
 ## Preferred patterns
 
 - Write component CSS with the variables directly when it is clearer than a long class list: `border-radius: var(--ds-radius-control)`.
 - Focus: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus` on every interactive element.
 - Motion: respect `motion-reduce:` / `motion-safe:` variants for any transition longer than a hover fade.
-- Container widths: `max-w-(--ds-size-content)` style references to tokens rather than `max-w-7xl` guesses.
+- Container widths: the generated theme maps `semantic.container.*` to `--container-*`, so `max-w-content` and `max-w-prose` come from tokens. For a token without a theme mapping, `max-w-(--ds-container-content)` (parenthesis syntax for a CSS variable) works. Never guess with `max-w-7xl`.
+- Custom utilities with variants: `@utility name { ... }` defines a utility that works with `hover:`, `md:` and so on; the templates use it for `container-page` and the overlay animations.

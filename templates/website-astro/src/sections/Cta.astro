@@ -1,0 +1,17 @@
+---
+// Closing call to action on the inverse surface.
+import Button from '../components/Button.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+---
+<section id="start" class="pb-section" aria-labelledby="cta-title">
+  <div class="container-page">
+    <div class="relative isolate overflow-hidden rounded-card bg-inverse px-6 py-14 text-fg-inverse md:px-14 md:py-20" data-reveal>
+      <span class="absolute -top-24 -right-16 -z-10 aspect-square w-80 rounded-full bg-accent opacity-60 blur-3xl" aria-hidden="true"></span>
+      <h2 id="cta-title" class="max-w-[18ch] text-h1">Your next term, booked without the back-and-forth</h2>
+      <p class="mt-5 max-w-[44ch] text-lead opacity-80">Free for the first month, then from €19 a month. Cancel from the settings page, no call needed.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="#" variant="inverse" size="lg">Start a free month <ArrowRight aria-hidden="true" /></Button>
+      </div>
+    </div>
+  </div>
+</section>

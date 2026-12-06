@@ -90,3 +90,25 @@ test('ui pairs use the 3:1 threshold and alpha colours are composited', () => {
   assert.equal(r.checks[0].required, 3);
   assert.equal(r.checks[0].fgHex, '#adaaa6');
 });
+
+test('tokens build writes token data and fills an HTML page between the markers', () => {
+  const dir = tempDir('inline');
+  const html = path.join(dir, 'index.html');
+  fs.writeFileSync(html, '<style>/* mudesign:tokens:start */old/* mudesign:tokens:end */ body{}</style><script type="application/json" id="mudesign-tokens">{}</script>');
+  const r = buildTokensFile(TOKENS, { outDir: dir, inline: html });
+  assert.ok(r.files.some((f) => f.endsWith('tokens.data.json')));
+  const data = JSON.parse(fs.readFileSync(path.join(dir, 'tokens.data.json'), 'utf8'));
+  const canvas = data.tokens.find((t) => t.path === 'semantic.color.canvas');
+  assert.equal(canvas.cssVar, '--ds-color-canvas');
+  assert.ok(canvas.alias && canvas.alias.startsWith('primitive.color.'));
+  assert.ok(data.modes.dark.length > 0 && data.contrast.length === 3);
+  const out = fs.readFileSync(html, 'utf8');
+  assert.ok(!out.includes('old') && out.includes('--ds-color-canvas') && out.includes(' body{}'));
+  const json = out.match(/id="mudesign-tokens">([\s\S]*?)<\/script>/)[1];
+  assert.equal(JSON.parse(json).tokens.length, data.tokens.length);
+  // Running it twice keeps exactly one copy.
+  buildTokensFile(TOKENS, { outDir: dir, inline: html });
+  assert.equal(fs.readFileSync(html, 'utf8').split('mudesign:tokens:start').length, 2);
+  fs.writeFileSync(html, '<p>no markers</p>');
+  assert.throws(() => buildTokensFile(TOKENS, { outDir: dir, inline: html }), /markers/);
+});

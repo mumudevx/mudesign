@@ -98,6 +98,23 @@ async function scrollThrough(page) {
     await delay(150);
     root.style.scrollBehavior = previous;
   });
+  await settleAnimations(page);
+}
+
+/** Wait (max 3 s) for finite CSS/WAAPI animations, e.g. reveal-on-scroll entrances, to finish. */
+async function settleAnimations(page) {
+  await page.evaluate(async () => {
+    const finite = () => document.getAnimations().filter((a) => {
+      const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+      return a.playState === 'running' && t && Number.isFinite(t.endTime);
+    });
+    const deadline = Date.now() + 3000;
+    while (Date.now() < deadline) {
+      const running = finite();
+      if (!running.length) break;
+      await Promise.race([Promise.all(running.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 400))]);
+    }
+  });
 }
 
 export async function shot(target, opts = {}) {
@@ -151,7 +168,17 @@ export async function shot(target, opts = {}) {
         height: document.documentElement.scrollHeight,
       }));
       const file = path.join(outDir, `${name}-${vp.name}${opts.theme === 'dark' ? '-dark' : ''}.png`);
-      if (opts.selector) await page.locator(opts.selector).first().screenshot({ path: file, timeout: 15000 });
+      if (opts.selector) {
+        // Sticky/fixed bars would be painted over the element while Playwright scrolls it into view.
+        await page.evaluate((sel) => {
+          const target = document.querySelector(sel);
+          for (const el of document.querySelectorAll('body *')) {
+            const pos = getComputedStyle(el).position;
+            if ((pos === 'sticky' || pos === 'fixed') && target && !el.contains(target) && !target.contains(el)) el.style.visibility = 'hidden';
+          }
+        }, opts.selector);
+        await page.locator(opts.selector).first().screenshot({ path: file, timeout: 15000 });
+      }
       else await page.screenshot({ path: file, fullPage, timeout: 45000 });
       shots.push({
         viewport: vp.name,

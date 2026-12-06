@@ -1,0 +1,20 @@
+---
+// Testimonial: one strong quote beats a carousel of five weak ones.
+import Placeholder from '../components/Placeholder.astro';
+---
+<section class="pb-section" aria-label="What studios say">
+  <div class="container-page">
+    <figure class="grid items-center gap-8 rounded-card border border-line bg-surface p-6 md:grid-cols-[auto_1fr] md:gap-12 md:p-12" data-reveal>
+      <Placeholder class="w-28 md:w-40" label="Portrait of Deniz Aral" ratio="1 / 1" tone="highlight" showLabel={false} />
+      <div>
+        <blockquote class="font-display text-h3 leading-snug font-medium md:text-[1.75rem]">
+          <p>“I used to spend Sunday night answering ‘is there space?’ messages. Now the Tuesday class is full by Monday lunch and I hear about it from a summary, not my phone.”</p>
+        </blockquote>
+        <figcaption class="mt-6 text-small">
+          <span class="font-semibold">Deniz Aral</span>
+          <span class="text-fg-muted"> · Founder, Tide Room Yoga</span>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>

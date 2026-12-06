@@ -10,8 +10,12 @@ export const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURES = path.join(TEST_DIR, 'fixtures');
 export const CLI = path.join(TEST_DIR, '..', 'bin', 'mudesign.mjs');
 
+// Temp dirs live inside the repo (engine/test/.tmp, gitignored) so tests never write
+// to the system temp dir or the user's home.
+const TMP_ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '.tmp');
 export function tempDir(prefix = 'mudesign-test-') {
-  return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  fs.mkdirSync(TMP_ROOT, { recursive: true });
+  return fs.mkdtempSync(path.join(TMP_ROOT, prefix));
 }
 
 /** Where real models can be found for the semantic tests, or null to skip them. */

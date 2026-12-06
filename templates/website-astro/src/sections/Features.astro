@@ -1,0 +1,47 @@
+---
+// Features: an uneven grid so the most important feature leads; one cell carries a metric.
+import BellRing from '@lucide/astro/icons/bell-ring';
+import ListOrdered from '@lucide/astro/icons/list-ordered';
+import CreditCard from '@lucide/astro/icons/credit-card';
+import Users from '@lucide/astro/icons/users';
+import Placeholder from '../components/Placeholder.astro';
+---
+<section id="features" class="bg-surface py-section" aria-labelledby="features-title">
+  <div class="container-page">
+    <div class="grid gap-6 md:grid-cols-2 md:items-end" data-reveal>
+      <div>
+        <p class="text-caption font-semibold tracking-[0.06em] text-accent uppercase">What it does</p>
+        <h2 id="features-title" class="mt-3 max-w-[16ch] text-h2">Everything between “is there space?” and “see you Tuesday”</h2>
+      </div>
+      <p class="max-w-[44ch] text-fg-muted md:justify-self-end">Students book from a link, the waitlist moves on its own and payments land before class. You open the app to see who is coming, not to fix things.</p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-6" data-reveal="stagger">
+      <article data-reveal-item class="flex flex-col gap-3 rounded-card border border-line bg-canvas p-6 md:col-span-4 md:row-span-2 md:p-8">
+        <span class="grid size-11 place-items-center rounded-control bg-accent-subtle text-accent"><ListOrdered class="size-5" aria-hidden="true" /></span>
+        <h3 class="max-w-[20ch] text-h3">A waitlist that fills the seat before you notice it was empty</h3>
+        <p class="max-w-[48ch] text-fg-muted">When someone cancels, the next person is offered the spot and has two hours to take it. No messages, no favourites, no awkward first-come rules.</p>
+        <Placeholder class="mt-auto" label="Screenshot: waitlist moving after a cancellation" ratio="16 / 8" />
+      </article>
+      <article data-reveal-item class="flex flex-col gap-3 rounded-card border border-line bg-canvas p-6 md:col-span-2">
+        <span class="grid size-11 place-items-center rounded-control bg-accent-subtle text-accent"><BellRing class="size-5" aria-hidden="true" /></span>
+        <h3 class="text-h3">Reminders that people read</h3>
+        <p class="text-fg-muted">One short message the evening before, with a one-tap cancel.</p>
+        <p class="mt-auto pt-4 font-display text-[3rem] leading-none font-bold tracking-tight text-accent">−41%</p>
+        <p class="text-small text-fg-muted">no-shows in the first month</p>
+      </article>
+      <article data-reveal-item class="flex flex-col gap-3 rounded-card border border-line bg-canvas p-6 md:col-span-2">
+        <span class="grid size-11 place-items-center rounded-control bg-accent-subtle text-accent"><CreditCard class="size-5" aria-hidden="true" /></span>
+        <h3 class="text-h3">Paid before class</h3>
+        <p class="text-fg-muted">Drop-ins, class packs and memberships, settled at booking.</p>
+      </article>
+      <article data-reveal-item class="flex flex-col gap-4 rounded-card bg-inverse p-6 text-fg-inverse md:col-span-6 md:flex-row md:items-center md:p-8">
+        <span class="grid size-11 shrink-0 place-items-center rounded-control bg-highlight text-highlight-fg"><Users class="size-5" aria-hidden="true" /></span>
+        <div>
+          <h3 class="text-h3">Built for teams of one to twelve</h3>
+          <p class="mt-1 opacity-80">Give each teacher their own calendar and payouts without handing over the keys.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

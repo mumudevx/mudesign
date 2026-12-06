@@ -27,7 +27,9 @@ Knowledge library
 
 Design tokens and visual checks
   tokens validate <tokens.json>
-  tokens build <tokens.json> [--out <dir>]                 writes tokens.css + tokens.theme.css
+  tokens build <tokens.json> [--out <dir>] [--inline <html>]
+                                          writes tokens.css, tokens.theme.css, tokens.data.json;
+                                          --inline fills the markers in a standalone HTML page
   contrast <tokens.json> [--mode light|dark|all]           WCAG AA over semantic pairs
   shot <url|file|dir> [--viewports mobile,tablet,desktop] [--out <dir>] [--name n] [--path /p] [--full]
 
@@ -158,7 +160,7 @@ async function main() {
         return;
       }
       if (sub === 'build') {
-        const r = tk.buildTokensFile(file, { outDir: args.out });
+        const r = tk.buildTokensFile(file, { outDir: args.out, inline: args.inline });
         return out(args, r, (d) => `wrote ${d.files.join(', ')} (${d.count} tokens${d.modes.length ? ', modes: ' + d.modes.join(', ') : ''})`);
       }
       throw new Error('tokens needs build or validate');

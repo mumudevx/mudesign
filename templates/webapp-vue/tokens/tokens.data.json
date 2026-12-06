@@ -1,0 +1,1632 @@
+{
+  "generatedBy": "mudesign tokens build",
+  "description": "Sample tokens shipped with the mudesign templates (warm stone neutrals, cobalt accent, saffron highlight). Every generated project replaces this file with its own tokens; the semantic names are the contract templates rely on.",
+  "tokens": [
+    {
+      "path": "primitive.color.stone.0",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.0",
+      "type": "color",
+      "cssVar": "--ds-color-stone-0",
+      "value": "#ffffff",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.50",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.50",
+      "type": "color",
+      "cssVar": "--ds-color-stone-50",
+      "value": "#f7f6f3",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.100",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.100",
+      "type": "color",
+      "cssVar": "--ds-color-stone-100",
+      "value": "#efede8",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.200",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.200",
+      "type": "color",
+      "cssVar": "--ds-color-stone-200",
+      "value": "#e2dfd8",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.300",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.300",
+      "type": "color",
+      "cssVar": "--ds-color-stone-300",
+      "value": "#cbc7be",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.400",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.400",
+      "type": "color",
+      "cssVar": "--ds-color-stone-400",
+      "value": "#a39e94",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.500",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.500",
+      "type": "color",
+      "cssVar": "--ds-color-stone-500",
+      "value": "#736e65",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.600",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.600",
+      "type": "color",
+      "cssVar": "--ds-color-stone-600",
+      "value": "#5c5850",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.700",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.700",
+      "type": "color",
+      "cssVar": "--ds-color-stone-700",
+      "value": "#44413b",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.800",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.800",
+      "type": "color",
+      "cssVar": "--ds-color-stone-800",
+      "value": "#2e2c28",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.900",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.900",
+      "type": "color",
+      "cssVar": "--ds-color-stone-900",
+      "value": "#1d1c19",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.stone.950",
+      "layer": "primitive",
+      "group": "color",
+      "name": "stone.950",
+      "type": "color",
+      "cssVar": "--ds-color-stone-950",
+      "value": "#121110",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.cobalt.50",
+      "layer": "primitive",
+      "group": "color",
+      "name": "cobalt.50",
+      "type": "color",
+      "cssVar": "--ds-color-cobalt-50",
+      "value": "#eef1ff",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.cobalt.200",
+      "layer": "primitive",
+      "group": "color",
+      "name": "cobalt.200",
+      "type": "color",
+      "cssVar": "--ds-color-cobalt-200",
+      "value": "#c9d3ff",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.cobalt.300",
+      "layer": "primitive",
+      "group": "color",
+      "name": "cobalt.300",
+      "type": "color",
+      "cssVar": "--ds-color-cobalt-300",
+      "value": "#a3b4ff",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.cobalt.600",
+      "layer": "primitive",
+      "group": "color",
+      "name": "cobalt.600",
+      "type": "color",
+      "cssVar": "--ds-color-cobalt-600",
+      "value": "#2f4bcc",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.cobalt.700",
+      "layer": "primitive",
+      "group": "color",
+      "name": "cobalt.700",
+      "type": "color",
+      "cssVar": "--ds-color-cobalt-700",
+      "value": "#2539a3",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.cobalt.900",
+      "layer": "primitive",
+      "group": "color",
+      "name": "cobalt.900",
+      "type": "color",
+      "cssVar": "--ds-color-cobalt-900",
+      "value": "#1b2250",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.saffron.300",
+      "layer": "primitive",
+      "group": "color",
+      "name": "saffron.300",
+      "type": "color",
+      "cssVar": "--ds-color-saffron-300",
+      "value": "#f7cf74",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.saffron.500",
+      "layer": "primitive",
+      "group": "color",
+      "name": "saffron.500",
+      "type": "color",
+      "cssVar": "--ds-color-saffron-500",
+      "value": "#e9a920",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.saffron.900",
+      "layer": "primitive",
+      "group": "color",
+      "name": "saffron.900",
+      "type": "color",
+      "cssVar": "--ds-color-saffron-900",
+      "value": "#3a2a0c",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.green.100",
+      "layer": "primitive",
+      "group": "color",
+      "name": "green.100",
+      "type": "color",
+      "cssVar": "--ds-color-green-100",
+      "value": "#e3f2e6",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.green.300",
+      "layer": "primitive",
+      "group": "color",
+      "name": "green.300",
+      "type": "color",
+      "cssVar": "--ds-color-green-300",
+      "value": "#8fd19e",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.green.600",
+      "layer": "primitive",
+      "group": "color",
+      "name": "green.600",
+      "type": "color",
+      "cssVar": "--ds-color-green-600",
+      "value": "#2f6f3e",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.green.900",
+      "layer": "primitive",
+      "group": "color",
+      "name": "green.900",
+      "type": "color",
+      "cssVar": "--ds-color-green-900",
+      "value": "#16301d",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.amber.100",
+      "layer": "primitive",
+      "group": "color",
+      "name": "amber.100",
+      "type": "color",
+      "cssVar": "--ds-color-amber-100",
+      "value": "#fbf0d9",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.amber.300",
+      "layer": "primitive",
+      "group": "color",
+      "name": "amber.300",
+      "type": "color",
+      "cssVar": "--ds-color-amber-300",
+      "value": "#f2c46b",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.amber.700",
+      "layer": "primitive",
+      "group": "color",
+      "name": "amber.700",
+      "type": "color",
+      "cssVar": "--ds-color-amber-700",
+      "value": "#8a5300",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.amber.900",
+      "layer": "primitive",
+      "group": "color",
+      "name": "amber.900",
+      "type": "color",
+      "cssVar": "--ds-color-amber-900",
+      "value": "#3a2a0c",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.red.100",
+      "layer": "primitive",
+      "group": "color",
+      "name": "red.100",
+      "type": "color",
+      "cssVar": "--ds-color-red-100",
+      "value": "#fde8e6",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.red.300",
+      "layer": "primitive",
+      "group": "color",
+      "name": "red.300",
+      "type": "color",
+      "cssVar": "--ds-color-red-300",
+      "value": "#f5a097",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.red.600",
+      "layer": "primitive",
+      "group": "color",
+      "name": "red.600",
+      "type": "color",
+      "cssVar": "--ds-color-red-600",
+      "value": "#b42318",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.color.red.900",
+      "layer": "primitive",
+      "group": "color",
+      "name": "red.900",
+      "type": "color",
+      "cssVar": "--ds-color-red-900",
+      "value": "#3d1512",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.font.family.bricolage",
+      "layer": "primitive",
+      "group": "font",
+      "name": "family.bricolage",
+      "type": "fontFamily",
+      "cssVar": "--ds-font-family-bricolage",
+      "value": "\"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.font.family.figtree",
+      "layer": "primitive",
+      "group": "font",
+      "name": "family.figtree",
+      "type": "fontFamily",
+      "cssVar": "--ds-font-family-figtree",
+      "value": "\"Figtree Variable\", Figtree, ui-sans-serif, system-ui, sans-serif",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.font.family.jetbrains",
+      "layer": "primitive",
+      "group": "font",
+      "name": "family.jetbrains",
+      "type": "fontFamily",
+      "cssVar": "--ds-font-family-jetbrains",
+      "value": "\"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.1",
+      "layer": "primitive",
+      "group": "space",
+      "name": "1",
+      "type": "dimension",
+      "cssVar": "--ds-space-1",
+      "value": "4px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.2",
+      "layer": "primitive",
+      "group": "space",
+      "name": "2",
+      "type": "dimension",
+      "cssVar": "--ds-space-2",
+      "value": "8px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.3",
+      "layer": "primitive",
+      "group": "space",
+      "name": "3",
+      "type": "dimension",
+      "cssVar": "--ds-space-3",
+      "value": "12px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.4",
+      "layer": "primitive",
+      "group": "space",
+      "name": "4",
+      "type": "dimension",
+      "cssVar": "--ds-space-4",
+      "value": "16px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.6",
+      "layer": "primitive",
+      "group": "space",
+      "name": "6",
+      "type": "dimension",
+      "cssVar": "--ds-space-6",
+      "value": "24px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.8",
+      "layer": "primitive",
+      "group": "space",
+      "name": "8",
+      "type": "dimension",
+      "cssVar": "--ds-space-8",
+      "value": "32px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.12",
+      "layer": "primitive",
+      "group": "space",
+      "name": "12",
+      "type": "dimension",
+      "cssVar": "--ds-space-12",
+      "value": "48px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.16",
+      "layer": "primitive",
+      "group": "space",
+      "name": "16",
+      "type": "dimension",
+      "cssVar": "--ds-space-16",
+      "value": "64px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.24",
+      "layer": "primitive",
+      "group": "space",
+      "name": "24",
+      "type": "dimension",
+      "cssVar": "--ds-space-24",
+      "value": "96px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.space.32",
+      "layer": "primitive",
+      "group": "space",
+      "name": "32",
+      "type": "dimension",
+      "cssVar": "--ds-space-32",
+      "value": "128px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.radius.1",
+      "layer": "primitive",
+      "group": "radius",
+      "name": "1",
+      "type": "dimension",
+      "cssVar": "--ds-radius-1",
+      "value": "4px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.radius.2",
+      "layer": "primitive",
+      "group": "radius",
+      "name": "2",
+      "type": "dimension",
+      "cssVar": "--ds-radius-2",
+      "value": "8px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.radius.3",
+      "layer": "primitive",
+      "group": "radius",
+      "name": "3",
+      "type": "dimension",
+      "cssVar": "--ds-radius-3",
+      "value": "12px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.radius.4",
+      "layer": "primitive",
+      "group": "radius",
+      "name": "4",
+      "type": "dimension",
+      "cssVar": "--ds-radius-4",
+      "value": "20px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.radius.full",
+      "layer": "primitive",
+      "group": "radius",
+      "name": "full",
+      "type": "dimension",
+      "cssVar": "--ds-radius-full",
+      "value": "999px",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.duration.1",
+      "layer": "primitive",
+      "group": "duration",
+      "name": "1",
+      "type": "duration",
+      "cssVar": "--ds-duration-1",
+      "value": "140ms",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.duration.2",
+      "layer": "primitive",
+      "group": "duration",
+      "name": "2",
+      "type": "duration",
+      "cssVar": "--ds-duration-2",
+      "value": "220ms",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.duration.3",
+      "layer": "primitive",
+      "group": "duration",
+      "name": "3",
+      "type": "duration",
+      "cssVar": "--ds-duration-3",
+      "value": "420ms",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.ease.standard",
+      "layer": "primitive",
+      "group": "ease",
+      "name": "standard",
+      "type": "cubicBezier",
+      "cssVar": "--ds-ease-standard",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "primitive.ease.out-expo",
+      "layer": "primitive",
+      "group": "ease",
+      "name": "out-expo",
+      "type": "cubicBezier",
+      "cssVar": "--ds-ease-out-expo",
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.color.canvas",
+      "layer": "semantic",
+      "group": "color",
+      "name": "canvas",
+      "type": "color",
+      "cssVar": "--ds-color-canvas",
+      "value": "#f7f6f3",
+      "alias": "primitive.color.stone.50",
+      "description": "Page background."
+    },
+    {
+      "path": "semantic.color.surface.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "surface.default",
+      "type": "color",
+      "cssVar": "--ds-color-surface",
+      "value": "#ffffff",
+      "alias": "primitive.color.stone.0",
+      "description": "Cards, panels, inputs."
+    },
+    {
+      "path": "semantic.color.surface.raised",
+      "layer": "semantic",
+      "group": "color",
+      "name": "surface.raised",
+      "type": "color",
+      "cssVar": "--ds-color-surface-raised",
+      "value": "#ffffff",
+      "alias": "primitive.color.stone.0",
+      "description": "Menus, dialogs, popovers (with shadow.overlay)."
+    },
+    {
+      "path": "semantic.color.surface.sunken",
+      "layer": "semantic",
+      "group": "color",
+      "name": "surface.sunken",
+      "type": "color",
+      "cssVar": "--ds-color-surface-sunken",
+      "value": "#efede8",
+      "alias": "primitive.color.stone.100",
+      "description": "Wells, code blocks, table headers."
+    },
+    {
+      "path": "semantic.color.fg.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "fg.default",
+      "type": "color",
+      "cssVar": "--ds-color-fg",
+      "value": "#1d1c19",
+      "alias": "primitive.color.stone.900",
+      "description": "Body text and icons."
+    },
+    {
+      "path": "semantic.color.fg.muted",
+      "layer": "semantic",
+      "group": "color",
+      "name": "fg.muted",
+      "type": "color",
+      "cssVar": "--ds-color-fg-muted",
+      "value": "#5c5850",
+      "alias": "primitive.color.stone.600",
+      "description": "Supporting text."
+    },
+    {
+      "path": "semantic.color.fg.subtle",
+      "layer": "semantic",
+      "group": "color",
+      "name": "fg.subtle",
+      "type": "color",
+      "cssVar": "--ds-color-fg-subtle",
+      "value": "#736e65",
+      "alias": "primitive.color.stone.500",
+      "description": "Placeholders, captions; still 4.5:1 on canvas."
+    },
+    {
+      "path": "semantic.color.fg.inverse",
+      "layer": "semantic",
+      "group": "color",
+      "name": "fg.inverse",
+      "type": "color",
+      "cssVar": "--ds-color-fg-inverse",
+      "value": "#f7f6f3",
+      "alias": "primitive.color.stone.50",
+      "description": "Text on inverse (dark) blocks."
+    },
+    {
+      "path": "semantic.color.line.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "line.default",
+      "type": "color",
+      "cssVar": "--ds-color-line",
+      "value": "#e2dfd8",
+      "alias": "primitive.color.stone.200",
+      "description": "Decorative dividers. Not enough on its own for control borders."
+    },
+    {
+      "path": "semantic.color.line.strong",
+      "layer": "semantic",
+      "group": "color",
+      "name": "line.strong",
+      "type": "color",
+      "cssVar": "--ds-color-line-strong",
+      "value": "#736e65",
+      "alias": "primitive.color.stone.500",
+      "description": "Input borders and boundaries that must reach 3:1."
+    },
+    {
+      "path": "semantic.color.inverse",
+      "layer": "semantic",
+      "group": "color",
+      "name": "inverse",
+      "type": "color",
+      "cssVar": "--ds-color-inverse",
+      "value": "#1d1c19",
+      "alias": "primitive.color.stone.900",
+      "description": "Dark blocks on a light page (closing CTA, footer)."
+    },
+    {
+      "path": "semantic.color.accent.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "accent.default",
+      "type": "color",
+      "cssVar": "--ds-color-accent",
+      "value": "#2f4bcc",
+      "alias": "primitive.color.cobalt.600",
+      "description": "Primary actions, links, selection."
+    },
+    {
+      "path": "semantic.color.accent.hover",
+      "layer": "semantic",
+      "group": "color",
+      "name": "accent.hover",
+      "type": "color",
+      "cssVar": "--ds-color-accent-hover",
+      "value": "#2539a3",
+      "alias": "primitive.color.cobalt.700",
+      "description": null
+    },
+    {
+      "path": "semantic.color.accent.fg",
+      "layer": "semantic",
+      "group": "color",
+      "name": "accent.fg",
+      "type": "color",
+      "cssVar": "--ds-color-accent-fg",
+      "value": "#ffffff",
+      "alias": "primitive.color.stone.0",
+      "description": "Text and icons on accent."
+    },
+    {
+      "path": "semantic.color.accent.subtle",
+      "layer": "semantic",
+      "group": "color",
+      "name": "accent.subtle",
+      "type": "color",
+      "cssVar": "--ds-color-accent-subtle",
+      "value": "#eef1ff",
+      "alias": "primitive.color.cobalt.50",
+      "description": "Selected rows, highlights."
+    },
+    {
+      "path": "semantic.color.highlight.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "highlight.default",
+      "type": "color",
+      "cssVar": "--ds-color-highlight",
+      "value": "#f7cf74",
+      "alias": "primitive.color.saffron.300",
+      "description": "Brand highlight for marks and badges."
+    },
+    {
+      "path": "semantic.color.highlight.fg",
+      "layer": "semantic",
+      "group": "color",
+      "name": "highlight.fg",
+      "type": "color",
+      "cssVar": "--ds-color-highlight-fg",
+      "value": "#1d1c19",
+      "alias": "primitive.color.stone.900",
+      "description": "Text on highlight, in every theme."
+    },
+    {
+      "path": "semantic.color.focus",
+      "layer": "semantic",
+      "group": "color",
+      "name": "focus",
+      "type": "color",
+      "cssVar": "--ds-color-focus",
+      "value": "#2f4bcc",
+      "alias": "primitive.color.cobalt.600",
+      "description": "Keyboard focus ring."
+    },
+    {
+      "path": "semantic.color.scrim",
+      "layer": "semantic",
+      "group": "color",
+      "name": "scrim",
+      "type": "color",
+      "cssVar": "--ds-color-scrim",
+      "value": "#1d1c1966",
+      "alias": null,
+      "description": "Backdrop behind dialogs and drawers; stays dark in every theme."
+    },
+    {
+      "path": "semantic.color.success.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "success.default",
+      "type": "color",
+      "cssVar": "--ds-color-success",
+      "value": "#2f6f3e",
+      "alias": "primitive.color.green.600",
+      "description": null
+    },
+    {
+      "path": "semantic.color.success.subtle",
+      "layer": "semantic",
+      "group": "color",
+      "name": "success.subtle",
+      "type": "color",
+      "cssVar": "--ds-color-success-subtle",
+      "value": "#e3f2e6",
+      "alias": "primitive.color.green.100",
+      "description": null
+    },
+    {
+      "path": "semantic.color.warning.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "warning.default",
+      "type": "color",
+      "cssVar": "--ds-color-warning",
+      "value": "#8a5300",
+      "alias": "primitive.color.amber.700",
+      "description": null
+    },
+    {
+      "path": "semantic.color.warning.subtle",
+      "layer": "semantic",
+      "group": "color",
+      "name": "warning.subtle",
+      "type": "color",
+      "cssVar": "--ds-color-warning-subtle",
+      "value": "#fbf0d9",
+      "alias": "primitive.color.amber.100",
+      "description": null
+    },
+    {
+      "path": "semantic.color.danger.default",
+      "layer": "semantic",
+      "group": "color",
+      "name": "danger.default",
+      "type": "color",
+      "cssVar": "--ds-color-danger",
+      "value": "#b42318",
+      "alias": "primitive.color.red.600",
+      "description": null
+    },
+    {
+      "path": "semantic.color.danger.subtle",
+      "layer": "semantic",
+      "group": "color",
+      "name": "danger.subtle",
+      "type": "color",
+      "cssVar": "--ds-color-danger-subtle",
+      "value": "#fde8e6",
+      "alias": "primitive.color.red.100",
+      "description": null
+    },
+    {
+      "path": "semantic.font.display",
+      "layer": "semantic",
+      "group": "font",
+      "name": "display",
+      "type": "fontFamily",
+      "cssVar": "--ds-font-display",
+      "value": "\"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif",
+      "alias": "primitive.font.family.bricolage",
+      "description": null
+    },
+    {
+      "path": "semantic.font.body",
+      "layer": "semantic",
+      "group": "font",
+      "name": "body",
+      "type": "fontFamily",
+      "cssVar": "--ds-font-body",
+      "value": "\"Figtree Variable\", Figtree, ui-sans-serif, system-ui, sans-serif",
+      "alias": "primitive.font.family.figtree",
+      "description": null
+    },
+    {
+      "path": "semantic.font.mono",
+      "layer": "semantic",
+      "group": "font",
+      "name": "mono",
+      "type": "fontFamily",
+      "cssVar": "--ds-font-mono",
+      "value": "\"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace",
+      "alias": "primitive.font.family.jetbrains",
+      "description": null
+    },
+    {
+      "path": "semantic.text.display",
+      "layer": "semantic",
+      "group": "text",
+      "name": "display",
+      "type": "typography",
+      "cssVar": "--ds-text-display",
+      "value": {
+        "font-family": "var(--ds-font-display)",
+        "font-size": "clamp(2.75rem, 5.5vw + 1rem, 5.25rem)",
+        "font-weight": "700",
+        "line-height": "0.98",
+        "letter-spacing": "-0.03em"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.h1",
+      "layer": "semantic",
+      "group": "text",
+      "name": "h1",
+      "type": "typography",
+      "cssVar": "--ds-text-h1",
+      "value": {
+        "font-family": "var(--ds-font-display)",
+        "font-size": "clamp(2.25rem, 3.5vw + 1rem, 3.5rem)",
+        "font-weight": "700",
+        "line-height": "1.04",
+        "letter-spacing": "-0.025em"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.h2",
+      "layer": "semantic",
+      "group": "text",
+      "name": "h2",
+      "type": "typography",
+      "cssVar": "--ds-text-h2",
+      "value": {
+        "font-family": "var(--ds-font-display)",
+        "font-size": "clamp(1.75rem, 2.2vw + 1rem, 2.5rem)",
+        "font-weight": "650",
+        "line-height": "1.1",
+        "letter-spacing": "-0.02em"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.h3",
+      "layer": "semantic",
+      "group": "text",
+      "name": "h3",
+      "type": "typography",
+      "cssVar": "--ds-text-h3",
+      "value": {
+        "font-family": "var(--ds-font-display)",
+        "font-size": "1.375rem",
+        "font-weight": "600",
+        "line-height": "1.25",
+        "letter-spacing": "-0.01em"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.lead",
+      "layer": "semantic",
+      "group": "text",
+      "name": "lead",
+      "type": "typography",
+      "cssVar": "--ds-text-lead",
+      "value": {
+        "font-family": "var(--ds-font-body)",
+        "font-size": "1.25rem",
+        "font-weight": "400",
+        "line-height": "1.5"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.body",
+      "layer": "semantic",
+      "group": "text",
+      "name": "body",
+      "type": "typography",
+      "cssVar": "--ds-text-body",
+      "value": {
+        "font-family": "var(--ds-font-body)",
+        "font-size": "1rem",
+        "font-weight": "400",
+        "line-height": "1.6"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.small",
+      "layer": "semantic",
+      "group": "text",
+      "name": "small",
+      "type": "typography",
+      "cssVar": "--ds-text-small",
+      "value": {
+        "font-family": "var(--ds-font-body)",
+        "font-size": "0.875rem",
+        "font-weight": "400",
+        "line-height": "1.5"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.text.caption",
+      "layer": "semantic",
+      "group": "text",
+      "name": "caption",
+      "type": "typography",
+      "cssVar": "--ds-text-caption",
+      "value": {
+        "font-family": "var(--ds-font-body)",
+        "font-size": "0.75rem",
+        "font-weight": "600",
+        "line-height": "1.4",
+        "letter-spacing": "0.06em"
+      },
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.space.unit",
+      "layer": "semantic",
+      "group": "space",
+      "name": "unit",
+      "type": "dimension",
+      "cssVar": "--ds-space-unit",
+      "value": "4px",
+      "alias": "primitive.space.1",
+      "description": "Base of the numeric spacing scale (p-4 = 4 x unit)."
+    },
+    {
+      "path": "semantic.space.gutter",
+      "layer": "semantic",
+      "group": "space",
+      "name": "gutter",
+      "type": "dimension",
+      "cssVar": "--ds-space-gutter",
+      "value": "clamp(1.25rem, 4vw, 2.5rem)",
+      "alias": null,
+      "description": "Page edge padding."
+    },
+    {
+      "path": "semantic.space.section",
+      "layer": "semantic",
+      "group": "space",
+      "name": "section",
+      "type": "dimension",
+      "cssVar": "--ds-space-section",
+      "value": "clamp(4rem, 9vw, 8rem)",
+      "alias": null,
+      "description": "Vertical space between page sections."
+    },
+    {
+      "path": "semantic.space.stack",
+      "layer": "semantic",
+      "group": "space",
+      "name": "stack",
+      "type": "dimension",
+      "cssVar": "--ds-space-stack",
+      "value": "24px",
+      "alias": "primitive.space.6",
+      "description": "Space between blocks inside a section."
+    },
+    {
+      "path": "semantic.radius.control",
+      "layer": "semantic",
+      "group": "radius",
+      "name": "control",
+      "type": "dimension",
+      "cssVar": "--ds-radius-control",
+      "value": "8px",
+      "alias": "primitive.radius.2",
+      "description": null
+    },
+    {
+      "path": "semantic.radius.card",
+      "layer": "semantic",
+      "group": "radius",
+      "name": "card",
+      "type": "dimension",
+      "cssVar": "--ds-radius-card",
+      "value": "20px",
+      "alias": "primitive.radius.4",
+      "description": null
+    },
+    {
+      "path": "semantic.radius.pill",
+      "layer": "semantic",
+      "group": "radius",
+      "name": "pill",
+      "type": "dimension",
+      "cssVar": "--ds-radius-pill",
+      "value": "999px",
+      "alias": "primitive.radius.full",
+      "description": null
+    },
+    {
+      "path": "semantic.shadow.raised",
+      "layer": "semantic",
+      "group": "shadow",
+      "name": "raised",
+      "type": "shadow",
+      "cssVar": "--ds-shadow-raised",
+      "value": "0px 1px 2px #1d1c1914, 0px 6px 16px -6px #1d1c1910",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.shadow.overlay",
+      "layer": "semantic",
+      "group": "shadow",
+      "name": "overlay",
+      "type": "shadow",
+      "cssVar": "--ds-shadow-overlay",
+      "value": "0px 2px 6px #1d1c191f, 0px 24px 48px -12px #1d1c1929",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.motion.duration.fast",
+      "layer": "semantic",
+      "group": "motion",
+      "name": "duration.fast",
+      "type": "duration",
+      "cssVar": "--ds-motion-duration-fast",
+      "value": "140ms",
+      "alias": "primitive.duration.1",
+      "description": "Hover, press, small state changes."
+    },
+    {
+      "path": "semantic.motion.duration.base",
+      "layer": "semantic",
+      "group": "motion",
+      "name": "duration.base",
+      "type": "duration",
+      "cssVar": "--ds-motion-duration-base",
+      "value": "220ms",
+      "alias": "primitive.duration.2",
+      "description": "Menus, toasts, tabs."
+    },
+    {
+      "path": "semantic.motion.duration.slow",
+      "layer": "semantic",
+      "group": "motion",
+      "name": "duration.slow",
+      "type": "duration",
+      "cssVar": "--ds-motion-duration-slow",
+      "value": "420ms",
+      "alias": "primitive.duration.3",
+      "description": "Entrances and page-level reveals."
+    },
+    {
+      "path": "semantic.motion.ease.standard",
+      "layer": "semantic",
+      "group": "motion",
+      "name": "ease.standard",
+      "type": "cubicBezier",
+      "cssVar": "--ds-motion-ease-standard",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "alias": "primitive.ease.standard",
+      "description": null
+    },
+    {
+      "path": "semantic.motion.ease.emphasized",
+      "layer": "semantic",
+      "group": "motion",
+      "name": "ease.emphasized",
+      "type": "cubicBezier",
+      "cssVar": "--ds-motion-ease-emphasized",
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "alias": "primitive.ease.out-expo",
+      "description": null
+    },
+    {
+      "path": "semantic.container.content",
+      "layer": "semantic",
+      "group": "container",
+      "name": "content",
+      "type": "dimension",
+      "cssVar": "--ds-container-content",
+      "value": "72rem",
+      "alias": null,
+      "description": "Max width of page content."
+    },
+    {
+      "path": "semantic.container.prose",
+      "layer": "semantic",
+      "group": "container",
+      "name": "prose",
+      "type": "dimension",
+      "cssVar": "--ds-container-prose",
+      "value": "40rem",
+      "alias": null,
+      "description": "Max width of running text."
+    },
+    {
+      "path": "semantic.breakpoint.sm",
+      "layer": "semantic",
+      "group": "breakpoint",
+      "name": "sm",
+      "type": "dimension",
+      "cssVar": "--ds-breakpoint-sm",
+      "value": "40rem",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.breakpoint.md",
+      "layer": "semantic",
+      "group": "breakpoint",
+      "name": "md",
+      "type": "dimension",
+      "cssVar": "--ds-breakpoint-md",
+      "value": "48rem",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.breakpoint.lg",
+      "layer": "semantic",
+      "group": "breakpoint",
+      "name": "lg",
+      "type": "dimension",
+      "cssVar": "--ds-breakpoint-lg",
+      "value": "64rem",
+      "alias": null,
+      "description": null
+    },
+    {
+      "path": "semantic.breakpoint.xl",
+      "layer": "semantic",
+      "group": "breakpoint",
+      "name": "xl",
+      "type": "dimension",
+      "cssVar": "--ds-breakpoint-xl",
+      "value": "80rem",
+      "alias": null,
+      "description": null
+    }
+  ],
+  "modes": {
+    "dark": [
+      {
+        "path": "semantic.color.canvas",
+        "layer": "semantic",
+        "group": "color",
+        "name": "canvas",
+        "type": "color",
+        "cssVar": "--ds-color-canvas",
+        "value": "#121110",
+        "alias": "primitive.color.stone.950",
+        "description": "Page background."
+      },
+      {
+        "path": "semantic.color.surface.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "surface.default",
+        "type": "color",
+        "cssVar": "--ds-color-surface",
+        "value": "#1d1c19",
+        "alias": "primitive.color.stone.900",
+        "description": "Cards, panels, inputs."
+      },
+      {
+        "path": "semantic.color.surface.raised",
+        "layer": "semantic",
+        "group": "color",
+        "name": "surface.raised",
+        "type": "color",
+        "cssVar": "--ds-color-surface-raised",
+        "value": "#2e2c28",
+        "alias": "primitive.color.stone.800",
+        "description": "Menus, dialogs, popovers (with shadow.overlay)."
+      },
+      {
+        "path": "semantic.color.surface.sunken",
+        "layer": "semantic",
+        "group": "color",
+        "name": "surface.sunken",
+        "type": "color",
+        "cssVar": "--ds-color-surface-sunken",
+        "value": "#0b0a09",
+        "alias": null,
+        "description": "Wells, code blocks, table headers."
+      },
+      {
+        "path": "semantic.color.fg.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "fg.default",
+        "type": "color",
+        "cssVar": "--ds-color-fg",
+        "value": "#f7f6f3",
+        "alias": "primitive.color.stone.50",
+        "description": "Body text and icons."
+      },
+      {
+        "path": "semantic.color.fg.muted",
+        "layer": "semantic",
+        "group": "color",
+        "name": "fg.muted",
+        "type": "color",
+        "cssVar": "--ds-color-fg-muted",
+        "value": "#cbc7be",
+        "alias": "primitive.color.stone.300",
+        "description": "Supporting text."
+      },
+      {
+        "path": "semantic.color.fg.subtle",
+        "layer": "semantic",
+        "group": "color",
+        "name": "fg.subtle",
+        "type": "color",
+        "cssVar": "--ds-color-fg-subtle",
+        "value": "#a39e94",
+        "alias": "primitive.color.stone.400",
+        "description": "Placeholders, captions; still 4.5:1 on canvas."
+      },
+      {
+        "path": "semantic.color.fg.inverse",
+        "layer": "semantic",
+        "group": "color",
+        "name": "fg.inverse",
+        "type": "color",
+        "cssVar": "--ds-color-fg-inverse",
+        "value": "#1d1c19",
+        "alias": "primitive.color.stone.900",
+        "description": "Text on inverse (dark) blocks."
+      },
+      {
+        "path": "semantic.color.line.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "line.default",
+        "type": "color",
+        "cssVar": "--ds-color-line",
+        "value": "#2e2c28",
+        "alias": "primitive.color.stone.800",
+        "description": "Decorative dividers. Not enough on its own for control borders."
+      },
+      {
+        "path": "semantic.color.line.strong",
+        "layer": "semantic",
+        "group": "color",
+        "name": "line.strong",
+        "type": "color",
+        "cssVar": "--ds-color-line-strong",
+        "value": "#736e65",
+        "alias": "primitive.color.stone.500",
+        "description": "Input borders and boundaries that must reach 3:1."
+      },
+      {
+        "path": "semantic.color.inverse",
+        "layer": "semantic",
+        "group": "color",
+        "name": "inverse",
+        "type": "color",
+        "cssVar": "--ds-color-inverse",
+        "value": "#efede8",
+        "alias": "primitive.color.stone.100",
+        "description": "Dark blocks on a light page (closing CTA, footer)."
+      },
+      {
+        "path": "semantic.color.accent.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "accent.default",
+        "type": "color",
+        "cssVar": "--ds-color-accent",
+        "value": "#a3b4ff",
+        "alias": "primitive.color.cobalt.300",
+        "description": "Primary actions, links, selection."
+      },
+      {
+        "path": "semantic.color.accent.hover",
+        "layer": "semantic",
+        "group": "color",
+        "name": "accent.hover",
+        "type": "color",
+        "cssVar": "--ds-color-accent-hover",
+        "value": "#c9d3ff",
+        "alias": "primitive.color.cobalt.200",
+        "description": null
+      },
+      {
+        "path": "semantic.color.accent.fg",
+        "layer": "semantic",
+        "group": "color",
+        "name": "accent.fg",
+        "type": "color",
+        "cssVar": "--ds-color-accent-fg",
+        "value": "#121110",
+        "alias": "primitive.color.stone.950",
+        "description": "Text and icons on accent."
+      },
+      {
+        "path": "semantic.color.accent.subtle",
+        "layer": "semantic",
+        "group": "color",
+        "name": "accent.subtle",
+        "type": "color",
+        "cssVar": "--ds-color-accent-subtle",
+        "value": "#1b2250",
+        "alias": "primitive.color.cobalt.900",
+        "description": "Selected rows, highlights."
+      },
+      {
+        "path": "semantic.color.focus",
+        "layer": "semantic",
+        "group": "color",
+        "name": "focus",
+        "type": "color",
+        "cssVar": "--ds-color-focus",
+        "value": "#a3b4ff",
+        "alias": "primitive.color.cobalt.300",
+        "description": "Keyboard focus ring."
+      },
+      {
+        "path": "semantic.color.scrim",
+        "layer": "semantic",
+        "group": "color",
+        "name": "scrim",
+        "type": "color",
+        "cssVar": "--ds-color-scrim",
+        "value": "#000000a6",
+        "alias": null,
+        "description": "Backdrop behind dialogs and drawers; stays dark in every theme."
+      },
+      {
+        "path": "semantic.color.success.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "success.default",
+        "type": "color",
+        "cssVar": "--ds-color-success",
+        "value": "#8fd19e",
+        "alias": "primitive.color.green.300",
+        "description": null
+      },
+      {
+        "path": "semantic.color.success.subtle",
+        "layer": "semantic",
+        "group": "color",
+        "name": "success.subtle",
+        "type": "color",
+        "cssVar": "--ds-color-success-subtle",
+        "value": "#16301d",
+        "alias": "primitive.color.green.900",
+        "description": null
+      },
+      {
+        "path": "semantic.color.warning.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "warning.default",
+        "type": "color",
+        "cssVar": "--ds-color-warning",
+        "value": "#f2c46b",
+        "alias": "primitive.color.amber.300",
+        "description": null
+      },
+      {
+        "path": "semantic.color.warning.subtle",
+        "layer": "semantic",
+        "group": "color",
+        "name": "warning.subtle",
+        "type": "color",
+        "cssVar": "--ds-color-warning-subtle",
+        "value": "#3a2a0c",
+        "alias": "primitive.color.amber.900",
+        "description": null
+      },
+      {
+        "path": "semantic.color.danger.default",
+        "layer": "semantic",
+        "group": "color",
+        "name": "danger.default",
+        "type": "color",
+        "cssVar": "--ds-color-danger",
+        "value": "#f5a097",
+        "alias": "primitive.color.red.300",
+        "description": null
+      },
+      {
+        "path": "semantic.color.danger.subtle",
+        "layer": "semantic",
+        "group": "color",
+        "name": "danger.subtle",
+        "type": "color",
+        "cssVar": "--ds-color-danger-subtle",
+        "value": "#3d1512",
+        "alias": "primitive.color.red.900",
+        "description": null
+      }
+    ]
+  },
+  "contrast": [
+    {
+      "fg": "semantic.color.fg.default",
+      "bg": "semantic.color.canvas",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.fg.default",
+      "bg": "semantic.color.surface.sunken",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.fg.muted",
+      "bg": "semantic.color.canvas",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.fg.muted",
+      "bg": "semantic.color.surface.sunken",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.fg.subtle",
+      "bg": "semantic.color.canvas",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.fg.subtle",
+      "bg": "semantic.color.surface.default",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.fg.inverse",
+      "bg": "semantic.color.inverse",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.accent.fg",
+      "bg": "semantic.color.accent.default",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.accent.fg",
+      "bg": "semantic.color.accent.hover",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.accent.default",
+      "bg": "semantic.color.canvas",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.accent.default",
+      "bg": "semantic.color.accent.subtle",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.highlight.fg",
+      "bg": "semantic.color.highlight.default",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.line.strong",
+      "bg": "semantic.color.surface.default",
+      "use": "ui"
+    },
+    {
+      "fg": "semantic.color.focus",
+      "bg": "semantic.color.canvas",
+      "use": "ui"
+    },
+    {
+      "fg": "semantic.color.success.default",
+      "bg": "semantic.color.success.subtle",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.warning.default",
+      "bg": "semantic.color.warning.subtle",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.danger.default",
+      "bg": "semantic.color.danger.subtle",
+      "use": "text"
+    },
+    {
+      "fg": "semantic.color.danger.default",
+      "bg": "semantic.color.surface.default",
+      "use": "text"
+    }
+  ]
+}

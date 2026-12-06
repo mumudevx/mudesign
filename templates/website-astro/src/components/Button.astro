@@ -1,0 +1,26 @@
+---
+// One button component for links and buttons. Variants map to semantic tokens only.
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse';
+  size?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', size = 'md', type = 'button', class: extra = '', ...rest } = Astro.props;
+const base = 'inline-flex items-center justify-center gap-2 rounded-control font-semibold whitespace-nowrap transition-[background-color,transform,border-color] duration-150 ease-standard active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus [&_svg]:size-[1.1em]';
+const sizes = { md: 'min-h-11 px-5 text-[0.95rem]', lg: 'min-h-13 px-6 text-base' };
+const variants = {
+  primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
+  secondary: 'border border-line-strong bg-surface text-fg hover:bg-surface-sunken',
+  ghost: 'text-fg hover:bg-surface-sunken',
+  inverse: 'bg-canvas text-fg hover:bg-surface-sunken',
+};
+const cls = [base, sizes[size], variants[variant], extra].join(' ');
+---
+{href ? (
+  <a href={href} class={cls} {...rest}><slot /></a>
+) : (
+  <button type={type} class={cls} {...rest}><slot /></button>
+)}
