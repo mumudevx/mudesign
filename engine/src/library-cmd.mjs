@@ -35,7 +35,7 @@ export async function libraryRemove(id, opts = {}) {
   const { docs } = scanScope(root);
   const doc = docs.find((d) => d.id === id || d.id === id.replace(/\.md$/, ''));
   if (!doc) throw new Error(`No item "${id}" in the ${scope} library. Run \`library list --scope ${scope}\` to see ids.`);
-  const target = doc.type === 'example' || doc.type === 'site-reference' ? doc.path : doc.files[0];
+  const target = doc.type === 'example' || doc.notePath ? doc.path : doc.files[0];
   if (!path.resolve(target).startsWith(path.resolve(root) + path.sep)) throw new Error('Refusing to delete outside the library folder.');
   fs.rmSync(target, { recursive: true, force: true });
   const r = await buildIndex(scope, opts);

@@ -1,7 +1,7 @@
 ---
 name: ingest
-description: Add a source to the mudesign knowledge library — a PDF, an EPUB book, a Markdown note, a web article URL, a UI example (code plus metadata and optional screenshot), or a live-site reference (measured type, colour and spacing plus screenshots, with observations written by Claude) — into the global library or this project's library. Use when the user wants mudesign to learn from a document, article, site or snippet they like.
-argument-hint: "<file | url | folder> [global | project]"
+description: Add a source to the mudesign knowledge library — a PDF, an EPUB book, a Markdown note, a web article URL, a UI example (code plus metadata and optional screenshot), a picture of a UI the user likes (screenshot or saved image, described in a note Claude writes), or a live-site reference (measured type, colour and spacing plus screenshots, with observations written by Claude) — into the global library or this project's library. Use when the user wants mudesign to learn from a document, article, site or snippet they like.
+argument-hint: "<file | image | url | folder> [global | project]"
 ---
 
 # /mudesign:ingest — add to the knowledge library
@@ -65,6 +65,35 @@ The readable content is extracted and converted to Markdown with its source URL.
    shot example.html --viewports 1280x800 --full false --out <dir> --name screenshot
    ```
 
+**Picture of a UI** (a screenshot, a saved shot from a gallery, an export from a design tool): the user likes how something looks and has no code for it.
+
+The search model reads text only, so a picture is found through the note you write about it. The note is the entry; the image is what the designer opens afterwards. A vague note ("clean modern hero") makes the picture unfindable and useless, so this is where the effort goes.
+
+One image:
+1. Read the image file and look at it properly before writing anything.
+2. Write the note to a temporary Markdown file, in English, with these sections:
+   - `## What it is`: the kind of element or screen and what it is for (pricing section, settings page, data table, onboarding step).
+   - `## Layout`: structure, alignment, proportions, spacing rhythm, density.
+   - `## Typography`: the families if recognisable, otherwise their character; scale, weight contrast, case.
+   - `## Colour`: palette roles, contrast, where the accent is spent. Give approximate hex values when they are clear.
+   - `## What makes it work`: the two or three decisions that give it its quality. Be specific enough that someone could apply the idea without seeing the picture.
+   - `## When to use` and `## When not to use`: concrete situations.
+
+   Describe the design; do not transcribe its copy, and do not name a brand as the thing to imitate. What goes into the library is the idea, in your words.
+3. Ingest it with the note in one step:
+   ```
+   ingest image <file> --title "…" --element "pricing section" --topics a,b --notes <note.md> --scope global --json
+   ```
+   `--element` is the kind of thing shown, in the same words a designer would search for. Topics carry style, tone and industry (`dark`, `editorial`, `fintech`, `dense`).
+
+A folder of images:
+1. Run `ingest image <folder> --scope global --json`. Every image gets a reference folder with a stub note. Subfolder names are kept as `folder` in each note (for example `sections/hero`) and are a strong hint for the element and topics. Images already in the library are skipped, so the user can run this again whenever the folder grows.
+2. For each item in `added`: read its `image`, then replace the stub in its `note` file (everything from `## What it is` down, including the comment) with the full note described above. Also fill in `title`, `element` and `topics` in the front matter; file names are rarely good titles.
+3. When all notes are written, run `index build --scope <scope> --json` once.
+4. With more than about ten images, say how many there are before starting and offer to do a first batch, since each one takes a careful look.
+
+Tell the user if an image is too small or too cropped to say anything useful about, rather than writing a thin note.
+
 **Live-site reference**: a site whose look the user admires.
 1. Explain first: this opens the site in a headless browser, takes desktop and mobile screenshots, and measures fonts, sizes, colours, spacing, radii and shadows. It stores no site text or code.
 2. Run:
@@ -82,4 +111,4 @@ The readable content is extracted and converted to Markdown with its source URL.
   search "<what it is about>" --scope <scope> --json
   ```
 - Tell the user what was added, where, and how it will be used.
-- Only ingest material the user has the right to use. For third-party sites, the reference stores measurements and your own observations, not their content.
+- Only ingest material the user has the right to use. For third-party sites and pictures of other people's work, the library holds measurements and your own observations for private reference; the generated designs borrow principles, never the layout or copy wholesale.

@@ -25,7 +25,9 @@ function parseList(v) {
 }
 
 function matches(chunk, types, tags) {
-  if (types.length && !types.includes(chunk.type) && !types.includes(String(chunk.kind || '').toLowerCase())) return false;
+  // `reference` covers both kinds of reference: captured sites and saved pictures.
+  const isRef = String(chunk.type).endsWith('-reference');
+  if (types.length && !types.includes(chunk.type) && !types.includes(String(chunk.kind || '').toLowerCase()) && !(isRef && types.includes('reference'))) return false;
   if (tags.length) {
     const have = new Set((chunk.tags || []).map((t) => String(t).toLowerCase()));
     if (!tags.every((t) => have.has(t))) return false;
@@ -114,7 +116,7 @@ export async function search(query, opts = {}) {
       vectorRank: f.ranks[1],
       similarity: sims.has(f.id) ? Number(sims.get(f.id).toFixed(4)) : undefined,
     };
-    if (c.chunk.type === 'example' && fs.existsSync(abs)) result.files = fs.readdirSync(abs).map((n) => path.join(abs, n));
+    if ((c.chunk.type === 'example' || String(c.chunk.type).endsWith('-reference')) && fs.existsSync(abs)) result.files = fs.readdirSync(abs).map((n) => path.join(abs, n));
     byDoc.set(key, result);
     if (byDoc.size >= k) break;
   }

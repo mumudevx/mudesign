@@ -7,7 +7,7 @@ import { isolate, FIXTURES, makeZip, tempDir } from './helpers.mjs';
 import { hasDep } from '../src/deps.mjs';
 
 const ING = path.join(FIXTURES, 'ingest');
-const { ingestMarkdown, ingestPdf, ingestEpub, ingestUrl, ingestExample, ingestSite } = await import('../src/ingest.mjs');
+const { ingestMarkdown, ingestPdf, ingestEpub, ingestUrl, ingestExample, ingestSite, ingestImage, imageSize } = await import('../src/ingest.mjs');
 const { search } = await import('../src/search.mjs');
 const { libraryList, libraryRemove } = await import('../src/library-cmd.mjs');
 const { validateMeta } = await import('../src/meta-schema.mjs');
@@ -186,6 +186,105 @@ test('noise in extracted sources is kept out of the index; hand-written notes ar
     const again = await buildIndex('global', { keywordOnly: true });
     assert.equal(again.changed, true);
     assert.equal(again.skipped, 1);
+  } finally {
+    env.restore();
+  }
+});
+
+/** A PNG header with the given size; `seed` makes the bytes (and so the hash) differ. */
+function fakePng(width, height, seed = 0) {
+  const b = Buffer.alloc(40, seed);
+  b.writeUInt32BE(0x89504e47, 0);
+  b.writeUInt32BE(0x0d0a1a0a, 4);
+  b.writeUInt32BE(13, 8);
+  b.write('IHDR', 12, 'ascii');
+  b.writeUInt32BE(width, 16);
+  b.writeUInt32BE(height, 20);
+  return b;
+}
+
+test('image sizes are read from PNG, GIF and JPEG headers', () => {
+  assert.deepEqual(imageSize(fakePng(1440, 900)), { width: 1440, height: 900 });
+  const gif = Buffer.alloc(12);
+  gif.write('GIF89a', 0, 'ascii');
+  gif.writeUInt16LE(320, 6);
+  gif.writeUInt16LE(200, 8);
+  assert.deepEqual(imageSize(gif), { width: 320, height: 200 });
+  // SOI, an APP0 segment to skip, then a baseline frame header.
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 2, 0xff, 0xc0, 0, 11, 8, 0x03, 0x20, 0x05, 0x00, 3, 0, 0, 0]);
+  assert.deepEqual(imageSize(jpg), { width: 1280, height: 800 });
+  assert.equal(imageSize(Buffer.from('not an image at all')), null);
+});
+
+test('ingest image with a note is searchable, listed as its own type and removable', async () => {
+  const env = isolate();
+  try {
+    const dir = tempDir();
+    const img = path.join(dir, 'Pricing_table-dark.png');
+    fs.writeFileSync(img, fakePng(1440, 900, 1));
+    const notes = path.join(dir, 'note.md');
+    fs.writeFileSync(
+      notes,
+      '## What it is\n\nA three-tier pricing table on a near-black background where the middle plan is lifted and outlined.\n\n## What makes it work\n\nOnly the recommended plan carries the accent colour, so the eye lands there first; prices use tabular figures and align on a shared baseline.\n\n## When to use\n\nSaaS pricing with one plan to steer people toward.\n'
+    );
+    const r = await ingestImage(img, { notes, element: 'pricing section', topics: 'dark,saas', scope: 'project' });
+    assert.equal(r.added.length, 1);
+    const item = r.added[0];
+    assert.equal(item.id, 'references/pricing-table-dark');
+    assert.deepEqual(item.size, { width: 1440, height: 900 });
+    assert.equal(item.described, true);
+    assert.ok(fs.existsSync(item.image));
+    const note = fs.readFileSync(item.note, 'utf8');
+    assert.match(note, /kind: image-reference/);
+    assert.match(note, /topics: \[pricing section, dark, saas\]/);
+    assert.match(note, /`image\.png` \(1440×900\)/);
+    assert.doesNotMatch(note, /Not written yet/);
+    const s = await search('recommended plan accent colour pricing', { k: 3 });
+    assert.equal(s.results[0].id, 'references/pricing-table-dark');
+    assert.equal(s.results[0].type, 'image-reference');
+    assert.ok(s.results[0].files.some((f) => f.endsWith('image.png')));
+    const byAlias = await search('pricing', { k: 3, type: 'reference' });
+    assert.equal(byAlias.results[0].id, 'references/pricing-table-dark');
+    assert.deepEqual(libraryList({ scope: 'project', type: 'image-reference' }).items.map((i) => i.id), ['references/pricing-table-dark']);
+    // The same picture is not added twice.
+    const again = await ingestImage(img, { scope: 'project' });
+    assert.equal(again.added.length, 0);
+    assert.equal(again.skipped[0].existing, 'references/pricing-table-dark');
+    await libraryRemove('references/pricing-table-dark', { scope: 'project' });
+    assert.ok(!fs.existsSync(item.path));
+    await assert.rejects(() => ingestImage(img, { notes: img, scope: 'project' }), /too short/);
+  } finally {
+    env.restore();
+  }
+});
+
+test('ingest image takes a folder, keeps subfolder names as hints and skips what it already has', async () => {
+  const env = isolate();
+  try {
+    const dir = tempDir();
+    fs.mkdirSync(path.join(dir, 'sections', 'hero'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'components'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'sections', 'hero', 'split-hero.png'), fakePng(1200, 800, 2));
+    fs.writeFileSync(path.join(dir, 'components', 'split-hero.png'), fakePng(400, 300, 3));
+    fs.writeFileSync(path.join(dir, 'components', 'notes.txt'), 'not an image');
+    fs.writeFileSync(path.join(dir, '.hidden.png'), fakePng(1, 1, 4));
+    const r = await ingestImage(dir, {});
+    assert.equal(r.scope, 'global');
+    assert.deepEqual(r.added.map((a) => [a.id, a.folder]), [
+      ['references/split-hero', 'components'],
+      ['references/split-hero-2', 'sections/hero'],
+    ]);
+    assert.ok(r.added.every((a) => !a.described));
+    assert.match(fs.readFileSync(r.added[1].note, 'utf8'), /folder: sections\/hero/);
+    assert.match(fs.readFileSync(r.added[1].note, 'utf8'), /Not written yet/);
+    fs.writeFileSync(path.join(dir, 'components', 'toggle.png'), fakePng(200, 100, 5));
+    const again = await ingestImage(dir, {});
+    assert.deepEqual(again.added.map((a) => a.id), ['references/toggle']);
+    assert.equal(again.skipped.length, 2);
+    const none = await ingestImage(dir, {});
+    assert.equal(none.added.length, 0);
+    assert.equal(none.index, null);
+    await assert.rejects(() => ingestImage(dir, { title: 'x' }), /cannot be used with a folder/);
   } finally {
     env.restore();
   }

@@ -67,7 +67,7 @@ Switch models with `/mudesign:setup model qwen3` (or `model embeddinggemma`). In
 | `/mudesign:page` | Add a page to the site or app |
 | `/mudesign:section` | Add or redo one section of a website page |
 | `/mudesign:component` | Add a component to the app's UI library |
-| `/mudesign:ingest` | Add a PDF, EPUB book, Markdown note, article URL, UI example or live-site reference to the library |
+| `/mudesign:ingest` | Add a PDF, EPUB book, Markdown note, picture of a UI you like, article URL, UI example or live-site reference to the library |
 | `/mudesign:library` | List, search, remove, validate, rebuild |
 | `/mudesign:audit` | Token compliance, accessibility, responsive and consistency report, with optional fixes |
 | `/mudesign:update-system` | Change tokens and apply the change everywhere, with before/after screenshots |

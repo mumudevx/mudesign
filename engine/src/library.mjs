@@ -14,7 +14,7 @@ import crypto from 'node:crypto';
 import { parseFrontmatter } from './frontmatter.mjs';
 import { validateMeta, flattenTags, EXAMPLE_TYPES } from './meta-schema.mjs';
 
-export const DOC_TYPES = ['principle', 'stack-rule', 'example', 'source', 'site-reference'];
+export const DOC_TYPES = ['principle', 'stack-rule', 'example', 'source', 'site-reference', 'image-reference'];
 
 function listDir(dir) {
   try {
@@ -137,6 +137,8 @@ export function scanScope(root) {
   for (const ent of listDir(path.join(root, 'references'))) {
     if (ent.isDirectory() && fs.existsSync(path.join(root, 'references', ent.name, 'reference.md'))) {
       const doc = markdownDoc(root, `references/${ent.name}/reference.md`, 'site-reference');
+      // A reference is either a captured live site or a saved picture of a UI.
+      if (doc.kind === 'image-reference') doc.type = 'image-reference';
       doc.path = path.join(root, 'references', ent.name);
       doc.notePath = path.join(doc.path, 'reference.md');
       docs.push(doc);

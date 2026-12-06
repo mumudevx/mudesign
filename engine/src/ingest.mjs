@@ -6,6 +6,7 @@
 //   ingest url <url>        readable article     -> sources/<slug>.md
 //   ingest example <dir>    UI example           -> examples/<type>/<id>/
 //   ingest site <url>       live-site reference  -> references/<slug>/ (screenshots + measured facts)
+//   ingest image <file|dir> picture of a UI      -> references/<slug>/ (the image + a written note)
 //
 // Everything lands in the global scope (~/.mudesign/library) unless --scope project.
 // After writing, the scope's index is refreshed so the new item is searchable at once.
@@ -15,6 +16,7 @@
 // added afterwards by Claude in its own words.
 
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { scopeRoot, ensureDir, slugify } from './paths.mjs';
 import { parseFrontmatter, stringifyFrontmatter } from './frontmatter.mjs';
@@ -412,6 +414,176 @@ export async function ingestSite(url, opts = {}) {
   }
 }
 
+// ---------------------------------------------------------------- image
+
+const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
+
+/** Pixel size of a PNG, JPEG, GIF or WebP, read from its header. Null if unknown. */
+export function imageSize(buf) {
+  try {
+    if (buf.readUInt32BE(0) === 0x89504e47) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    if (buf.toString('ascii', 0, 3) === 'GIF') return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+    if (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const kind = buf.toString('ascii', 12, 16);
+      if (kind === 'VP8X') return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+      if (kind === 'VP8 ') return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+      if (kind === 'VP8L') {
+        const b = buf.readUInt32LE(21);
+        return { width: 1 + (b & 0x3fff), height: 1 + ((b >> 14) & 0x3fff) };
+      }
+    }
+    if (buf.readUInt16BE(0) === 0xffd8) {
+      let off = 2;
+      while (off + 9 < buf.length) {
+        if (buf[off] !== 0xff) return null;
+        const marker = buf[off + 1];
+        // Start-of-frame markers carry the size; skip the ones that are not frames.
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+          return { width: buf.readUInt16BE(off + 7), height: buf.readUInt16BE(off + 5) };
+        }
+        off += 2 + buf.readUInt16BE(off + 2);
+      }
+    }
+  } catch {
+    /* fall through */
+  }
+  return null;
+}
+
+function listImages(dir, base = dir) {
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (ent.name.startsWith('.')) continue;
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) out.push(...listImages(p, base));
+    else if (IMAGE_EXT.has(path.extname(ent.name).toLowerCase())) out.push({ file: p, folder: path.relative(base, dir).split(path.sep).join('/') });
+  }
+  return out;
+}
+
+/** Image hashes already in a scope, so a folder can be ingested again as it grows. */
+function knownImages(root) {
+  const known = new Map();
+  const refs = path.join(root, 'references');
+  if (!fs.existsSync(refs)) return known;
+  for (const ent of fs.readdirSync(refs, { withFileTypes: true })) {
+    const note = path.join(refs, ent.name, 'reference.md');
+    if (!ent.isDirectory() || !fs.existsSync(note)) continue;
+    const { data } = parseFrontmatter(fs.readFileSync(note, 'utf8'));
+    if (data.image_sha) known.set(String(data.image_sha), `references/${ent.name}`);
+  }
+  return known;
+}
+
+const IMAGE_NOTE_STUB = [
+  '## What it is',
+  '',
+  '_Not written yet._',
+  '',
+  '<!-- Written after looking at the image, in our own words. Suggested sections:',
+  '## What it is — the kind of element or screen and what it is for.',
+  '## Layout — structure, alignment, proportions, spacing rhythm, density.',
+  '## Typography — families or their character, scale, weight contrast, case.',
+  '## Colour — palette roles, contrast, where the accent is spent.',
+  '## What makes it work — the two or three decisions that give it its quality.',
+  '## When to use — concrete situations where this approach fits.',
+  '## When not to use — where it would fail.',
+  'Describe the design; do not transcribe its copy. -->',
+  '',
+].join('\n');
+
+function writeImageReference(file, scope, opts, known, folder = '') {
+  const root = scopeRoot(scope, opts);
+  const buf = fs.readFileSync(file);
+  const sha = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 16);
+  if (known.has(sha) && !opts.force) return { skipped: true, reason: 'already in the library', existing: known.get(sha), file };
+  const ext = path.extname(file).toLowerCase();
+  const base = path.basename(file, path.extname(file));
+  const title = String(opts.title || base.replace(/[-_]+/g, ' ').trim());
+  let dir = path.join(root, 'references', slugify(opts.slug || title));
+  if (fs.existsSync(dir) && !opts.force) {
+    let n = 2;
+    while (fs.existsSync(`${dir}-${n}`)) n++;
+    dir = `${dir}-${n}`;
+  }
+  ensureDir(dir);
+  const imageName = `image${ext}`;
+  fs.copyFileSync(file, path.join(dir, imageName));
+  const size = imageSize(buf);
+  let notes = null;
+  if (opts.notes) {
+    notes = parseFrontmatter(fs.readFileSync(path.resolve(String(opts.notes)), 'utf8')).body.trim();
+    if (notes.split(/\s+/).length < 30) throw new Error('--notes file is too short to be a useful description (write at least a few sentences).');
+    notes = notes.replace(/^#\s+.+\n+/, '');
+  }
+  const body = [
+    `# ${title}`,
+    '',
+    `Picture of a UI kept as a reference: \`${imageName}\`${size ? ` (${size.width}×${size.height})` : ''}. Open the image to see it; the note below is what search reads.`,
+    '',
+    notes || IMAGE_NOTE_STUB,
+    '',
+  ].join('\n');
+  const element = opts.element ? String(opts.element) : undefined;
+  fs.writeFileSync(
+    path.join(dir, 'reference.md'),
+    stringifyFrontmatter(
+      {
+        title,
+        kind: 'image-reference',
+        element,
+        source: opts.source ? String(opts.source) : path.basename(file),
+        topics: [...new Set([...(element ? [element] : []), ...list(opts.topics)])],
+        folder: folder || undefined,
+        image: imageName,
+        width: size?.width,
+        height: size?.height,
+        image_sha: sha,
+        captured: new Date().toISOString().slice(0, 10),
+      },
+      body
+    )
+  );
+  known.set(sha, `references/${path.basename(dir)}`);
+  return {
+    id: `references/${path.basename(dir)}`,
+    title,
+    path: dir,
+    image: path.join(dir, imageName),
+    note: path.join(dir, 'reference.md'),
+    folder: folder || undefined,
+    size,
+    described: Boolean(notes),
+  };
+}
+
+export async function ingestImage(target, opts = {}) {
+  const scope = targetScope(opts);
+  const abs = path.resolve(target);
+  if (!fs.existsSync(abs)) throw new Error(`No such file or folder: ${target}`);
+  const known = knownImages(scopeRoot(scope, opts));
+  const next = 'Next: open each image, write its note in reference.md in your own words (replace the "Not written yet" stub), then run `index build`.';
+  if (fs.statSync(abs).isDirectory()) {
+    if (opts.title || opts.notes || opts.slug) throw new Error('--title, --slug and --notes describe one image; they cannot be used with a folder.');
+    const images = listImages(abs);
+    if (!images.length) throw new Error('No images (png, jpg, webp, gif) in that folder.');
+    const results = images.map((i) => writeImageReference(i.file, scope, opts, known, i.folder));
+    const added = results.filter((r) => !r.skipped);
+    return {
+      type: 'image-reference',
+      scope,
+      added,
+      skipped: results.filter((r) => r.skipped),
+      note: added.length ? next : 'Nothing new: every image in the folder is already in the library.',
+      index: added.length ? await refresh(scope, opts) : null,
+    };
+  }
+  if (!IMAGE_EXT.has(path.extname(abs).toLowerCase())) throw new Error('ingest image accepts png, jpg, webp and gif files.');
+  const r = writeImageReference(abs, scope, opts, known);
+  if (r.skipped) return { type: 'image-reference', scope, added: [], skipped: [r], note: `This image is already in the library as ${r.existing}. Use --force to add it again.`, index: null };
+  return { type: 'image-reference', scope, added: [r], skipped: [], note: r.described ? 'Added with its note; it is searchable now.' : next, index: await refresh(scope, opts) };
+}
+
 export async function ingest(kind, rest, opts) {
   const target = rest[0];
   switch (kind) {
@@ -433,7 +605,10 @@ export async function ingest(kind, rest, opts) {
     case 'site':
       if (!target) throw new Error('Usage: ingest site <url>');
       return ingestSite(target, opts);
+    case 'image':
+      if (!target) throw new Error('Usage: ingest image <file | folder>');
+      return ingestImage(target, opts);
     default:
-      throw new Error('ingest needs one of: md, pdf, epub, url, example, site');
+      throw new Error('ingest needs one of: md, pdf, epub, url, example, site, image');
   }
 }

@@ -20,7 +20,7 @@ node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" search "<query>" --project 
 ```
 
 - **Filters:**
-  - `--type` takes `typography-pairs`, `palettes`, `components`, `sections`, `pages` or `motion` for examples, and `principle`, `stack-rule`, `source` or `reference` for documents.
+  - `--type` takes `typography-pairs`, `palettes`, `components`, `sections`, `pages` or `motion` for examples, and `principle`, `stack-rule`, `source` or `reference` for documents (`reference` covers both `site-reference` and `image-reference`).
   - `--tags` filters on example tags: style, industry, tone, density.
   - `--scope bundled,global,project` limits where to look. The default is all three.
 - **Run several queries** from different angles, typically 3–6:
@@ -29,7 +29,7 @@ node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" search "<query>" --project 
   - the stack rule that governs it ("reka-ui dialog accessibility", "astro islands"),
   - the pitfalls ("dark mode contrast accent").
   - Queries can be in any language. The search is multilingual when the embedding model is installed, and falls back to keywords otherwise (`mode: "keyword"` in the output). In keyword mode, use English terms that likely appear in the files.
-- **Read the top hits that look relevant.** Each result has a `path` and, for examples, the `files` (`example.html`, `meta.json`, `screenshot.png`). Read `meta.json` for `when_to_use` / `when_not_to_use`. Read the HTML only as far as needed to understand the technique. Look at a screenshot when visual style matters.
+- **Read the top hits that look relevant.** Each result has a `path` and, for examples, the `files` (`example.html`, `meta.json`, `screenshot.png`). Read `meta.json` for `when_to_use` / `when_not_to_use`. Read the HTML only as far as needed to understand the technique. Look at a screenshot when visual style matters. References also list their `files`: an image reference has the picture itself (`image.png` or similar) next to `reference.md`, and a site reference has `desktop.png` and `mobile.png`. The note tells you why it was kept; open the picture before recommending it, because the note cannot carry everything the picture shows.
 - `${CLAUDE_PLUGIN_ROOT}/library/stack-rules/` holds the pinned-version rules for Astro, Vue, Tailwind v4, Reka UI and Motion. If the task involves code in one of these, include the rules that apply, even if search did not surface them.
 
 ## What to return
