@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mudesign.dev/schema/meta.schema.json",
+  "title": "mudesign UI example metadata",
+  "type": "object",
+  "required": [
+    "type",
+    "name",
+    "tags",
+    "when_to_use",
+    "when_not_to_use"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "typography-pairs",
+        "palettes",
+        "components",
+        "sections",
+        "pages",
+        "motion"
+      ],
+      "description": "Example category; must match the folder it lives in."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80,
+      "description": "Human readable name."
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "One sentence on what it is."
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Facets used for filtering. Lowercase, short, reusable words.",
+      "properties": {
+        "style": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "industry": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "tone": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "density": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "when_to_use": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Situations where this is a good fit."
+    },
+    "when_not_to_use": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Situations where it is a poor fit, and what to use instead."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Implementation and design notes worth knowing before reusing it."
+    },
+    "stack": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "html",
+          "css",
+          "tailwind",
+          "vue",
+          "astro",
+          "motion"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "code": {
+      "type": "string",
+      "description": "Main code file name inside the example folder. Defaults to example.html."
+    },
+    "screenshot": {
+      "type": "string",
+      "description": "Screenshot file name inside the example folder, if any."
+    },
+    "source": {
+      "type": "string",
+      "description": "\"original\" or an attribution for where the idea came from. Never copied code."
+    },
+    "license": {
+      "type": "string"
+    }
+  }
+}

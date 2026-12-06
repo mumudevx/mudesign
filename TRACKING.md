@@ -31,15 +31,15 @@ Rules:
 - [x] Commit
 
 ## Phase 2 — Ingest and library management
-- [ ] `ingest md` and `ingest pdf`
-- [ ] `ingest url` (readable content extraction to markdown)
-- [ ] `ingest example` (code + `meta.json` + optional screenshot; schema validation)
-- [ ] `ingest site` (Playwright screenshot + computed font/color/spacing facts written to a reference stub; no code copied)
-- [ ] `--scope global|project` on all ingest commands
-- [ ] `library list` and `library remove`
-- [ ] `meta.json` JSON schema + validator
-- [ ] Tests with fixtures (a small PDF, a markdown file, a local HTML page served for url/site, a UI example)
-- [ ] Commit
+- [x] `ingest md` and `ingest pdf`
+- [x] `ingest url` (readable content extraction to markdown)
+- [x] `ingest example` (code + `meta.json` + optional screenshot; schema validation)
+- [x] `ingest site` (Playwright screenshot + computed font/color/spacing facts written to a reference stub; no code copied)
+- [x] `--scope global|project` on all ingest commands
+- [x] `library list` and `library remove`
+- [x] `meta.json` JSON schema + validator
+- [x] Tests with fixtures (a small PDF, a markdown file, a local HTML page served for url/site, a UI example)
+- [x] Commit
 
 ## Phase 3 — Tokens and visual tools
 - [ ] DTCG token schema conventions (primitive → semantic → optional component layer; optional dark theme)

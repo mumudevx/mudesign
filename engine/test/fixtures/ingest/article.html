@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Designing focus rings that people notice</title>
+<style>
+  body { font-family: Georgia, serif; font-size: 18px; color: #1f2933; background: #fbfaf7; margin: 0; }
+  header, footer { background: #12355b; color: #fff; padding: 24px 40px; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1.1; }
+  h2 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 26px; }
+  .btn { display: inline-block; background: #d1495b; color: #fff; padding: 12px 20px; border-radius: 999px; text-decoration: none; }
+  .card { border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 24px; background: #fff; margin: 32px 0; }
+</style></head>
+<body>
+<header><nav><a href="/">Home</a> <a href="/notes">Notes</a></nav></header>
+<main>
+<article>
+<h1>Designing focus rings that people notice</h1>
+<p>Keyboard users rely on a visible focus indicator to know where they are on the page. A focus ring that blends into the background is as bad as none at all.</p>
+<h2>Contrast for the ring</h2>
+<p>The focus indicator should reach at least a 3:1 contrast ratio against the colors next to it. A two-tone ring, a dark outline with a light halo, stays visible on both light and dark surfaces.</p>
+<div class="card"><p>Use <code>:focus-visible</code> so mouse clicks do not show the ring while keyboard navigation always does.</p></div>
+<h2>Thickness and offset</h2>
+<p>Two pixels is the practical minimum thickness. An offset of two pixels keeps the ring from touching the control's own border, which makes it read as a separate signal rather than a thicker edge.</p>
+<p><a class="btn" href="/subscribe">Get the next note</a></p>
+</article>
+</main>
+<footer><p>Footer text</p></footer>
+</body></html>

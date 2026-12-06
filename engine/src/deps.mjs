@@ -49,7 +49,7 @@ export function resolveDep(name) {
       const root = typeof pkg.exports === 'string' || !('.' in pkg.exports) ? pkg.exports : pkg.exports['.'];
       rel = pickExport(root);
     }
-    rel = rel || pkg.module || pkg.main || 'index.js';
+    rel = rel || pkg.main || pkg.module || 'index.js';
     const file = path.join(pkgDir, rel);
     if (fs.existsSync(file)) return { file, version: pkg.version, dir: pkgDir };
   }
