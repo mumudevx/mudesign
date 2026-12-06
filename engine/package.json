@@ -1,6 +1,6 @@
 {
   "name": "mudesign-engine",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Local engine for the mudesign Claude Code plugin: knowledge library search, ingest, design tokens, contrast checks and screenshots.",
   "license": "MIT",

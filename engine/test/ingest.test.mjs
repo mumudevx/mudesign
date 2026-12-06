@@ -45,6 +45,25 @@ before(async () => {
           const open = () => { cover.remove(); document.documentElement.classList.remove('locked'); };
           ${stubborn ? "enter.addEventListener('click', open);" : "cover.addEventListener('click', () => { if (n >= 100) open(); });"}
         </script></body></html>`);
+    } else if (req.url.startsWith('/damped')) {
+      // A smooth-scroll page: wheel input moves it only a little and keeps easing, and a
+      // direct jump made while it is easing is overwritten.
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(`<!doctype html><html lang="en"><head><title>Damped scroll shop</title><style>
+        html,body{margin:0;font-family:Georgia,serif} section{height:100vh;display:grid;place-items:center;font-size:80px}
+      </style></head><body>
+        <section style="background:#acd084">One</section><section style="background:#fef7e6">Two</section>
+        <section style="background:#ffd372">Three</section><section style="background:#88c1f8">Four</section>
+        <script>
+          let target = 0, cur = 0, easing = false;
+          addEventListener('wheel', (e) => { e.preventDefault(); target += Math.sign(e.deltaY) * 40; }, { passive: false });
+          addEventListener('scroll', () => { if (!easing) target = cur = scrollY; });
+          (function tick() {
+            easing = Math.abs(target - cur) > 0.5;
+            if (easing) { cur += (target - cur) * 0.05; scrollTo(0, cur); }
+            requestAnimationFrame(tick);
+          })();
+        </script></body></html>`);
     } else {
       res.writeHead(404);
       res.end('not found');
@@ -387,6 +406,19 @@ test('ingest site waits out a loader, opens an entry cover and captures frames w
     assert.match(locked.note, /--click/);
     const forced = await ingestSite(`${base}/gated?stubborn=1`, { title: 'Stubborn cover', click: '#enter', force: true });
     assert.match(forced.cover, /opened by clicking #enter/);
+  } finally {
+    env.restore();
+  }
+});
+
+test('ingest site reaches every scroll stop on a page that damps wheel input', { skip: !browserOk && 'Chromium not installed' }, async () => {
+  const env = isolate();
+  try {
+    const r = await ingestSite(`${base}/damped`, {});
+    assert.equal(r.cover, null);
+    assert.equal(r.frames.desktop.length, 4);
+    const sizes = new Set(r.frames.desktop.map((f) => fs.readFileSync(path.join(r.path, f)).length));
+    assert.equal(sizes.size, 4, 'each frame should show a different section');
   } finally {
     env.restore();
   }

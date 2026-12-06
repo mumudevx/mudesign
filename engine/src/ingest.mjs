@@ -379,6 +379,41 @@ async function waitForSettle(page, { timeout = 20000, quietMs = 1200 } = {}) {
   return false;
 }
 
+/** Wait until the page stops scrolling (smooth-scroll libraries keep easing after the input). */
+async function waitForScrollRest(page, timeout = 4000) {
+  const start = Date.now();
+  let last = await page.evaluate(() => window.scrollY);
+  let still = 0;
+  while (Date.now() - start < timeout) {
+    await page.waitForTimeout(150);
+    const now = await page.evaluate(() => window.scrollY);
+    still = Math.abs(now - last) < 1 ? still + 1 : 0;
+    last = now;
+    if (still >= 3) break;
+  }
+  return last;
+}
+
+/**
+ * Bring the page to a scroll position. Wheel input comes first, because that is what
+ * smooth-scroll libraries and scroll-driven scenes listen to. Some of them damp the
+ * wheel heavily, or ignore it in a headless browser, so a direct jump follows once the
+ * easing has come to rest (a jump made mid-ease is overwritten by the library).
+ */
+async function scrollToStop(page, target, viewport) {
+  const near = (y) => Math.abs(y - target) <= viewport / 4;
+  const current = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, target - current);
+  let y = await waitForScrollRest(page);
+  for (let attempt = 0; attempt < 3 && !near(y); attempt++) {
+    await page.evaluate((to) => window.scrollTo(0, to), target);
+    y = await waitForScrollRest(page);
+  }
+  // Give reveal animations triggered by the new position time to play.
+  await page.waitForTimeout(700);
+  return y;
+}
+
 /**
  * Scroll through the page the way a visitor would and save what is on screen at each
  * stop. A single full-page image misses content that only appears on scroll (reveals,
@@ -393,17 +428,7 @@ async function captureFrames(page, dir, prefix, maxFrames) {
   let lastY = -1;
   for (let i = 0; i < stops; i++) {
     const target = Math.round(i * step);
-    if (i > 0) {
-      const current = await page.evaluate(() => window.scrollY);
-      await page.mouse.wheel(0, target - current);
-      await page.waitForTimeout(900);
-      // Some pages ignore wheel input in a headless browser; fall back to a direct jump.
-      const reached = await page.evaluate(() => window.scrollY);
-      if (Math.abs(reached - target) > viewport / 2) {
-        await page.evaluate((y) => window.scrollTo(0, y), target);
-        await page.waitForTimeout(700);
-      }
-    }
+    if (i > 0) await scrollToStop(page, target, viewport);
     const y = await page.evaluate(() => Math.round(window.scrollY));
     if (y === lastY) break; // the page did not move: nothing new to see
     lastY = y;
