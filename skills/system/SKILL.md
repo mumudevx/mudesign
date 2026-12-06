@@ -66,7 +66,9 @@ Tell the user in two or three plain sentences what the tokens decide. For exampl
 3. Adapt it to the project:
    - title, brand mark and name ("Sample Brand" appears in several places),
    - the overview copy and three principles drawn from the brief,
-   - the fonts link (`mudesign:fonts`) for the fonts in the tokens, and the icon library (`mudesign:icons`) if the direction chose another set,
+   - the fonts link (`mudesign:fonts`) for the fonts in the tokens,
+   - icons: the page renders Lucide from a CDN (`data-lucide` attributes plus `lucide.createIcons`). If the direction chose Tabler or Phosphor, replace that script and the icon markup (the `data-lucide` elements and the `icons` list in the script) with the chosen set's own method, so the page shows the icons the product will use,
+   - every visible string when the content language is not English: section headings and intros, the table headers, the component labels, the type samples in the script (`samples`), the skip link and aria-labels, and `<html lang>`,
    - the icon list (icons this product needs),
    - component examples written in this product's voice, plus any component the brief makes central.
 4. Keep all page styles on `var(--ds-*)`.

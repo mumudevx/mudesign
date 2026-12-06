@@ -30,7 +30,7 @@ Every piece mudesign produces must pass this list before the user sees it. The f
 - **Targets.** Interactive targets are at least 24×24px, with 44×44px for primary touch targets. Space small targets apart.
 - **Text.**
   - The page still works at 200% zoom and with text spacing increased: no fixed heights on text containers.
-  - The language is set (`<html lang>`) to the content language.
+  - The language is set (`<html lang>`) to the content language. This also matters visually: `text-transform: uppercase` follows the language, and Turkish needs `lang="tr"` to turn i into İ. Without it, "lastik" becomes "LASTIK" instead of "LASTİK".
 
 ## 2. Responsive and robust (mobile first)
 

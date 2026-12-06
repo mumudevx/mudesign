@@ -169,6 +169,10 @@ export async function shot(target, opts = {}) {
       }));
       const file = path.join(outDir, `${name}-${vp.name}${opts.theme === 'dark' ? '-dark' : ''}.png`);
       if (opts.selector) {
+        // Bring the element into view first so scroll-triggered reveals run, and let them finish.
+        await page.locator(opts.selector).first().scrollIntoViewIfNeeded({ timeout: 15000 });
+        await page.waitForTimeout(150);
+        await settleAnimations(page);
         // Sticky/fixed bars would be painted over the element while Playwright scrolls it into view.
         await page.evaluate((sel) => {
           const target = document.querySelector(sel);

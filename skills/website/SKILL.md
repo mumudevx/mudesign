@@ -61,7 +61,10 @@ Ground the section choices in the library: `search "<section idea> <industry/ton
    - Check each with `npm view @fontsource-variable/<name> version` and fall back to `@fontsource/<name>` for static fonts.
    - Update `package.json` and the `@import`s in `src/styles/global.css`.
    - Make sure the `fontFamily` in `tokens.json` matches the family name the package declares (variable packages use "<Name> Variable"; keep a fallback stack).
-4. Icons: the template uses `@lucide/astro`. If the direction chose Phosphor or Tabler, swap the package and imports as the direction says.
+4. Icons: the template uses `@lucide/astro` (`import ArrowRight from '@lucide/astro/icons/arrow-right'`).
+   - If the direction chose Tabler, add `@tabler/icons@3.55.0` and import its SVG files as Astro components: `import ToolIcon from '@tabler/icons/outline/tool.svg'`, then `<ToolIcon class="size-4" aria-hidden="true" />`. This was verified with Astro 7.4.
+   - For Phosphor, `@phosphor-icons/core` ships SVG files that should work the same way. Confirm with a build before relying on it.
+   - Replace the template's icon imports so only one family remains.
 5. Run `npm install` in `site/`, tell the user it is installing, then run `npm run build`. Fix anything that fails.
 6. Update the template's own parts to this project:
    - `SiteHeader.astro` (brand, nav from the plan) and `SiteFooter.astro`,

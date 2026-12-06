@@ -44,6 +44,8 @@ These were observed while building with the pinned versions and add to `docs/ver
   - `ToastRoot` uses `v-model:open`, and `ToastProvider` takes `duration` and `swipe-direction`.
   - It also exports a new `createToastManager()` / `useToastManager()` API. The template uses the stable `ToastProvider` + `ToastRoot` + `ToastViewport` parts with a small `useToast` composable instead.
   - `DialogContent` moves focus to the first field on open and closes on Escape (checked in the browser).
+- **Tabler in Astro:** `@tabler/icons@3.55.0` exports `./*` → `./icons/*`. In Astro 7.4, `import ToolIcon from '@tabler/icons/outline/tool.svg'` renders as an inline SVG component that accepts `class`. Confirmed in the end-to-end dry run.
+- **Static Fontsource packages** (`@fontsource/barlow@5.3.0`) are imported per weight (`@fontsource/barlow/600.css`) and declare the plain family name ("Barlow"). Variable packages declare "<Name> Variable".
 - **@lucide/vue 1.88.0** exports PascalCase components (`import { X, Sun } from '@lucide/vue'`).
 - **Vite 8.4.1** builds the web app in about 0.2 s and splits each lazy route into its own chunk.
 

@@ -90,12 +90,12 @@ Rules:
 - [x] Commit
 
 ## Phase 9 — End-to-end verification
-- [ ] Full engine test suite passes
-- [ ] `claude plugin validate` passes; plugin loads with `claude --plugin-dir` and all 11 commands are listed
-- [ ] Dry run in a temp folder: invented brand brief → directions preview → tokens → design system HTML → screenshots inspected
-- [ ] Add one section to the website template and one component to the webapp template following the skills' own instructions
-- [ ] Final report section below filled in
-- [ ] Commit
+- [x] Full engine test suite passes
+- [x] `claude plugin validate` passes; plugin loads with `claude --plugin-dir` and all 11 commands are listed
+- [x] Dry run in a temp folder: invented brand brief → directions preview → tokens → design system HTML → screenshots inspected
+- [x] Add one section to the website template and one component to the webapp template following the skills' own instructions
+- [x] Final report section below filled in
+- [x] Commit
 
 ## Notes and deviations
 - **Token conventions were designed, not given.** Layers: `primitive` / `semantic` / `component`. Modes live in `$extensions.mudesign.modes.<mode>`, mirroring the paths they override. Contrast pairs live in `$extensions.mudesign.contrast`. The CSS variable name is `--ds-` + the path without its layer, with a trailing `default` dropped. These are documented in `references/design-system-spec.md` (Phase 6) and enforced by `tokens validate`.
@@ -110,6 +110,50 @@ Rules:
 - **Toasts in the Vue template use the classic Reka UI parts**, not the new `createToastManager()` API that 2.12 added. The classic parts are the documented, stable path. The manager could replace `useToast` later.
 - **Plugin icon** (`.claude-plugin/icon.png`, 1024px, original geometric mark) was added to clear the validator's ICON_MISSING warning. The owner may want to replace it.
 - **Added `semantic.color.scrim` and `semantic.color.highlight.fg` to the sample tokens.** Both came from contrast and dark-mode failures found in the screenshots.
+- **`claude --plugin-dir` lists 10 skills to the model, not 11.** `setup` has `disable-model-invocation: true`, so it is hidden from the model's list. It still resolves as a user command (`/mudesign:setup check` was run). This is intended.
+- **Changes from the dry run (Phase 9):**
+  - `shot --selector` now scrolls the target into view and waits for its animations before capturing. Before this, scroll-reveal sections were captured half-faded.
+  - `quality-bar.md`: `<html lang>` also drives `text-transform: uppercase` (Turkish i→İ).
+  - `skills/system`: icon swap and localising every visible string in the standalone page.
+  - `skills/website`: verified Tabler SVG imports in Astro.
+  - `templates/README.md`: Tabler and static Fontsource facts.
 
 ## Final report
-(to be written at the end: what was built, what was verified and how, what is not verified, open issues)
+**Built.** Claude Code plugin `mudesign` with:
+- a manifest and its own marketplace,
+- 11 skills and 2 agents,
+- 6 shared references,
+- a Node ESM engine (CLI for doctor, setup, search, index, ingest, library, tokens, contrast and shot),
+- a bundled library (15 docs, 51 chunks, prebuilt EmbeddingGemma index),
+- 3 templates (standalone design-system HTML, Astro 7 site, Vue 3 app) and sample tokens,
+- README and contributing guide.
+
+**Verified (commands actually run):**
+- `MUDESIGN_TEST_MODELS=<scratch>/models node --test test/` in `engine/`: 29 pass, 0 fail, including the hybrid Turkish→English search test with EmbeddingGemma.
+- `claude plugin validate .`: passes with no warnings.
+- `claude --plugin-dir <repo> -p ...` (haiku): lists 10 mudesign skills and both agents. `/mudesign:setup check` resolves and its `${CLAUDE_PLUGIN_ROOT}` / `${CLAUDE_PLUGIN_DATA}` are substituted.
+- `setup browser` with `MUDESIGN_HOME` in the scratchpad: downloads Chromium headless shell (209 MB). `doctor` then reports it, and `shot` uses it.
+- All three templates build (`astro build`, `vite build`). Each was screenshotted at 390/834/1440 in light and dark and inspected, with no overflow, console errors or failed requests. The Vue app's interactions were exercised with a Playwright script.
+
+**Dry run (scratchpad, invented brand "Tezgâh", Turkish content):**
+- brief → 3-direction preview (screenshotted, one fix) → direction A → `tokens.json` (109 tokens; `contrast` caught `fg.subtle` at 4.31:1, fixed; 40 light and 20 dark pairs pass).
+- Design-system page (inlined tokens, localised, direction CSS; self-review fixed the danger button and the placeholder).
+- `site/` from the Astro template with Barlow fonts and Tabler icons, plus one new section (`PriceBoard.astro`).
+- `app/` from the Vue template, plus one new component (`SlotPicker.vue` on Reka RadioGroup). Arrow keys, wrap-around and skipping the full slot were checked with Playwright. One contrast fix.
+- `state.json` and `decisions.md` updated.
+
+**Not verified:**
+- The interactive AskUserQuestion interview, and a full session driven by the skills inside Claude Code. The dry run followed the skills by hand.
+- `mudesign:design-critic` and `mudesign:library-researcher` spawned as real subagents.
+- `setup deps` and `setup model` into the real `${CLAUDE_PLUGIN_DATA}` / `~/.mudesign`. Both ran only against scratch dirs.
+- Qwen3 model quality, beyond loading.
+- Installing from a marketplace (no remote exists).
+- Phosphor icons in Astro.
+
+**Open issues and owner decisions:**
+- author and repository URL in `plugin.json`, `marketplace.json` and the README install line (`<owner>` placeholder),
+- the plugin icon,
+- the default model (EmbeddingGemma) versus Qwen3,
+- the ~510 MB engine dependency size,
+- whether to adopt Reka's `createToastManager`,
+- the library has no pricing-section example yet (the dry-run search found none).
