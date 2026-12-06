@@ -188,6 +188,7 @@ async function main() {
         [
           ...d.shots.map((s) => `${s.viewport.padEnd(8)} ${s.width}x${s.height}  ${s.file}${s.overflowX ? `  WARNING: horizontal overflow (${s.scrollWidth}px wide)` : ''}`),
           ...(d.consoleErrors.length ? ['console errors:', ...d.consoleErrors.map((e) => '  ' + e)] : []),
+          ...(d.failedRequests.length ? ['failed requests:', ...d.failedRequests.map((e) => '  ' + e)] : []),
         ].join('\n')
       );
     }

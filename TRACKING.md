@@ -42,13 +42,13 @@ Rules:
 - [x] Commit
 
 ## Phase 3 — Tokens and visual tools
-- [ ] DTCG token schema conventions (primitive → semantic → optional component layer; optional dark theme)
-- [ ] `tokens validate` (structure, broken references)
-- [ ] `tokens build` → `tokens.css` (CSS variables) + Tailwind v4 `@theme` mapping
-- [ ] `contrast` (WCAG AA check over semantic foreground/background pairs)
-- [ ] `shot <url|file> --viewports mobile,tablet,desktop --out`
-- [ ] Tests: snapshot of built CSS, a failing contrast pair is caught, shot produces files
-- [ ] Commit
+- [x] DTCG token schema conventions (primitive → semantic → optional component layer; optional dark theme)
+- [x] `tokens validate` (structure, broken references)
+- [x] `tokens build` → `tokens.css` (CSS variables) + Tailwind v4 `@theme` mapping
+- [x] `contrast` (WCAG AA check over semantic foreground/background pairs)
+- [x] `shot <url|file> --viewports mobile,tablet,desktop --out`
+- [x] Tests: snapshot of built CSS, a failing contrast pair is caught, shot produces files
+- [x] Commit
 
 ## Phase 4 — Bundled content
 - [ ] `library/stack-rules/`: astro, vue, tailwind-v4, reka-ui, motion (pinned versions, common mistakes, preferred patterns)
