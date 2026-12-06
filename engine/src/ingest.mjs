@@ -460,6 +460,39 @@ async function scrollIsLocked(page) {
 }
 
 /**
+ * Cookie and consent banners sit over every frame, and on a phone they cover a third
+ * of the screen. Press the banner's own button: "decline" when it has one, otherwise
+ * "accept". Only buttons inside a fixed or sticky layer are considered, so a call to
+ * action in the page itself is never pressed. Returns the label pressed, or null.
+ */
+async function dismissConsent(page) {
+  const label = await page
+    .evaluate(() => {
+      const decline = /^(no,? thanks?|reject( all)?|decline( all)?|deny|refuse( all)?|disagree|(only |use )?(necessary|essential)( cookies)?( only)?|continue without accepting)$/i;
+      const accept = /^(accept( all)?( cookies)?|allow( all)?( cookies)?|agree|i agree|got it|ok(ay)?|understood)$/i;
+      const overlaid = (el) => {
+        for (let n = el; n && n !== document.body; n = n.parentElement) {
+          const pos = getComputedStyle(n).position;
+          if (pos === 'fixed' || pos === 'sticky') return /cookie|consent|privacy|analytics|gdpr/i.test(n.innerText || '');
+        }
+        return false;
+      };
+      const buttons = [...document.querySelectorAll('button, [role="button"], a')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && overlaid(el);
+      });
+      const text = (el) => (el.innerText || '').replace(/\s+/g, ' ').trim();
+      const pick = buttons.find((el) => decline.test(text(el))) || buttons.find((el) => accept.test(text(el)));
+      if (!pick) return null;
+      pick.click();
+      return text(pick);
+    })
+    .catch(() => null);
+  if (label) await page.waitForTimeout(600);
+  return label;
+}
+
+/**
  * Some sites open on a cover that waits for the visitor ("click to enter", an intro
  * to dismiss) and lock scrolling until then. Try what a visitor would try. Returns
  * null when there was no cover, a short description when one was opened, or 'locked'
@@ -508,6 +541,7 @@ export async function ingestSite(url, opts = {}) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const settled = await openPage(page, url);
     const cover = await openEntryCover(page, opts.click);
+    const consent = await dismissConsent(page);
     const host = new URL(url).hostname.replace(/^www\./, '');
     const pageTitle = await page.title().catch(() => '');
     const title = String(opts.title || (GENERIC_TITLE.test(pageTitle.trim()) ? host : pageTitle.trim()));
@@ -531,13 +565,14 @@ export async function ingestSite(url, opts = {}) {
     try {
       await openPage(phone, url);
       await openEntryCover(phone, opts.click).catch(() => null);
+      await dismissConsent(phone);
       await phone.screenshot({ path: path.join(dir, 'mobile.png') });
       mobileFrames = await captureFrames(phone, dir, 'mobile', 6);
     } finally {
       await phone.close();
     }
 
-    fs.writeFileSync(path.join(dir, 'facts.json'), JSON.stringify({ url, capturedAt: new Date().toISOString(), settled, cover, ...facts }, null, 2) + '\n');
+    fs.writeFileSync(path.join(dir, 'facts.json'), JSON.stringify({ url, capturedAt: new Date().toISOString(), settled, cover, consent, ...facts }, null, 2) + '\n');
     const body = [
       `# ${title}`,
       '',
@@ -572,6 +607,7 @@ export async function ingestSite(url, opts = {}) {
       path: dir,
       settled,
       cover,
+      consent,
       files: ['reference.md', 'facts.json', 'desktop.png', 'mobile.png', ...desktopFrames, ...mobileFrames].map((f) => path.join(dir, f)),
       frames: { desktop: desktopFrames, mobile: mobileFrames },
       note:
@@ -581,6 +617,7 @@ export async function ingestSite(url, opts = {}) {
           : cover
             ? ` The site opens on a cover (${cover}); the frames show what comes after it.`
             : '') +
+        (consent ? ` A cookie banner was closed with its "${consent}" button.` : '') +
         (settled ? '' : ' The page was still changing when it was captured (an endless animation or a slow loader); check that the frames show real content.'),
       index: await refresh(scope, opts),
     };

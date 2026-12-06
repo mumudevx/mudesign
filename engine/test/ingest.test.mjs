@@ -52,6 +52,9 @@ before(async () => {
       res.end(`<!doctype html><html lang="en"><head><title>Damped scroll shop</title><style>
         html,body{margin:0;font-family:Georgia,serif} section{height:100vh;display:grid;place-items:center;font-size:80px}
       </style></head><body>
+        <div id="banner" style="position:fixed;right:20px;bottom:20px;width:300px;padding:20px;background:#111;color:#fff">
+          We use cookies to count visits. <button onclick="banner.remove()">Allow</button> <button onclick="banner.remove()">No thanks</button></div>
+        <a href="#" style="position:absolute;top:20px;left:20px">Accept</a>
         <section style="background:#acd084">One</section><section style="background:#fef7e6">Two</section>
         <section style="background:#ffd372">Three</section><section style="background:#88c1f8">Four</section>
         <script>
@@ -416,6 +419,8 @@ test('ingest site reaches every scroll stop on a page that damps wheel input', {
   try {
     const r = await ingestSite(`${base}/damped`, {});
     assert.equal(r.cover, null);
+    // The cookie banner is closed with its decline button, not the page's own links.
+    assert.equal(r.consent, 'No thanks');
     assert.equal(r.frames.desktop.length, 4);
     const sizes = new Set(r.frames.desktop.map((f) => fs.readFileSync(path.join(r.path, f)).length));
     assert.equal(sizes.size, 4, 'each frame should show a different section');
