@@ -6,7 +6,7 @@ mudesign never generates a whole site or app in one pass. It builds one piece: t
 
 For each piece:
 
-1. **Plan in two or three lines.** Say what you are about to build, what it must achieve (from the brief), which tokens and components it uses, and which library examples or principles inform it. For anything bigger than a small fix, look first: `search "<what this piece is>" --type sections` (or `components`, `pages`, `motion`), or ask the `mudesign:library-researcher` agent for a short digest.
+1. **Plan in two or three lines.** Say what you are about to build, what it must achieve (from the brief), which tokens and components it uses, and what the library gave you for it. Consulting the library is a required part of planning a page, a section or a data or input component: follow `${CLAUDE_PLUGIN_ROOT}/references/library.md` (run `consult`, read the guidance passages, open the notes and pictures of the references that fit, and record what you took). Only a small fix skips it.
 2. **Build it.** Real copy from the brief in the content language. Tokens only: no raw colours, sizes or fonts in markup. Mobile first: write the narrow layout, then add `sm:`/`md:`/`lg:` changes. Every piece covers its states: hover, focus-visible, active, disabled, empty, loading and error, as far as they apply.
 3. **Build or validate.** Astro: `npm run build`. Vue: `npm run build`. Standalone HTML: nothing to build, but re-run `tokens build --inline` if tokens changed. A build error is fixed before anything else.
 4. **Screenshot it at three viewports:**

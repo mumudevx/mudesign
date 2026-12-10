@@ -52,7 +52,14 @@ Propose:
 - **Components** this product needs beyond the base set. Examples: a booking slot, a status timeline, a data table with filters, a metric card. For each, the states it must show.
 - **Order:** shell → design system route → base components → product components → state patterns.
 
-Check the library for components and patterns first: `search "<component> <tone>" --type components`. Get approval, then write the plan to `state.json`.
+**Consult the library before you propose the shell and component plan (required; see `${CLAUDE_PLUGIN_ROOT}/references/library.md`).** Run `consult` for the shell and for each data-heavy component the product needs:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "app shell with <sidebar or top> navigation for <kind of product>" --json
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "<component, e.g. data table with filters> for <the task>" --json
+```
+
+Read the guidance passages, and for each reference or example that fits, Read its note and open its picture. Say in the plan what you took from which source. Get approval, then write the plan to `state.json` with its `library` list.
 
 ## 3. Set up → `app/`
 

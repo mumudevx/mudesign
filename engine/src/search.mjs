@@ -58,44 +58,26 @@ export async function loadScopeIndexes(opts = {}) {
   return { loaded, hybrid, modelKey, warnings };
 }
 
-export async function search(query, opts = {}) {
-  if (!query || !String(query).trim()) throw new Error('search needs a query');
-  const k = Number(opts.k) || 8;
-  const types = parseList(opts.type);
-  const tags = parseList(opts.tags);
-  const { loaded, hybrid, modelKey, warnings } = await loadScopeIndexes(opts);
-
-  const candidates = [];
-  for (const idx of loaded) {
-    idx.chunks.forEach((c, i) => {
-      if (matches(c, types, tags)) candidates.push({ scope: idx.scope, root: idx.root, chunk: c, vector: idx.vectors?.[i] || null });
-    });
-  }
-  if (!candidates.length) return { query, mode: hybrid ? 'hybrid' : 'keyword', results: [], warnings };
-
+// Rank one pool of candidate chunks for a query and return the best chunk of each
+// of the top k documents. `qVector` is the embedded query, or null in keyword mode.
+function rank(candidates, query, qVector, k) {
+  if (!candidates.length) return [];
   const bm25 = new BM25(candidates.map((c) => [c.chunk.title, c.chunk.heading, (c.chunk.tags || []).join(' '), c.chunk.kind, c.chunk.text].join(' ')));
-  const keywordRank = bm25.search(query).slice(0, 50).map((r) => r.index);
-
-  const lists = [keywordRank];
-  let mode = 'keyword';
+  const lists = [bm25.search(query).slice(0, 50).map((r) => r.index)];
   const sims = new Map();
-  if (hybrid && candidates.some((c) => c.vector)) {
-    const q = await new Embedder(modelKey).embedQuery(query);
+  if (qVector) {
     const scored = [];
     candidates.forEach((c, i) => {
       if (!c.vector) return;
-      const s = cosine(q, c.vector);
+      const s = cosine(qVector, c.vector);
       sims.set(i, s);
       scored.push({ i, s });
     });
-    scored.sort((a, b) => b.s - a.s);
+    scored.sort((x, y) => y.s - x.s);
     lists.push(scored.slice(0, 50).map((x) => x.i));
-    mode = 'hybrid';
   }
-
-  const fused = rrf(lists);
   const byDoc = new Map();
-  for (const f of fused) {
+  for (const f of rrf(lists)) {
     const c = candidates[f.id];
     const key = `${c.scope}:${c.chunk.doc}`;
     if (byDoc.has(key)) continue;
@@ -117,8 +99,83 @@ export async function search(query, opts = {}) {
       similarity: sims.has(f.id) ? Number(sims.get(f.id).toFixed(4)) : undefined,
     };
     if ((c.chunk.type === 'example' || String(c.chunk.type).endsWith('-reference')) && fs.existsSync(abs)) result.files = fs.readdirSync(abs).map((n) => path.join(abs, n));
+    Object.defineProperty(result, 'text', { value: c.chunk.text, enumerable: false });
     byDoc.set(key, result);
     if (byDoc.size >= k) break;
   }
-  return { query, mode, model: mode === 'hybrid' ? modelKey : null, results: [...byDoc.values()], warnings };
+  return [...byDoc.values()];
+}
+
+async function collect(opts, keep) {
+  const { loaded, hybrid, modelKey, warnings } = await loadScopeIndexes(opts);
+  const candidates = [];
+  for (const idx of loaded) {
+    idx.chunks.forEach((c, i) => {
+      if (keep(c)) candidates.push({ scope: idx.scope, root: idx.root, chunk: c, vector: idx.vectors?.[i] || null });
+    });
+  }
+  return { candidates, hybrid, modelKey, warnings };
+}
+
+async function queryVector(query, candidates, hybrid, modelKey) {
+  if (!hybrid || !candidates.some((c) => c.vector)) return null;
+  return new Embedder(modelKey).embedQuery(query);
+}
+
+export async function search(query, opts = {}) {
+  if (!query || !String(query).trim()) throw new Error('search needs a query');
+  const k = Number(opts.k) || 8;
+  const types = parseList(opts.type);
+  const tags = parseList(opts.tags);
+  const { candidates, hybrid, modelKey, warnings } = await collect(opts, (c) => matches(c, types, tags));
+  if (!candidates.length) return { query, mode: hybrid ? 'hybrid' : 'keyword', results: [], warnings };
+  const q = await queryVector(query, candidates, hybrid, modelKey);
+  const mode = q ? 'hybrid' : 'keyword';
+  return { query, mode, model: q ? modelKey : null, results: rank(candidates, query, q, k), warnings };
+}
+
+// What `consult` returns for each kind of material, and what the designer must do with it.
+const GROUPS = [
+  ['references', (c) => String(c.type).endsWith('-reference')],
+  ['guidance', (c) => c.type === 'principle' || c.type === 'source'],
+  ['examples', (c) => c.type === 'example'],
+];
+const PICTURE = /\.(png|jpe?g|webp|gif|avif)$/i;
+
+// The pictures worth opening for a reference: the saved image itself, or for a captured
+// site the first desktop and mobile frames (the rest sit beside them in the folder).
+function pictures(files = []) {
+  const names = files.filter((f) => PICTURE.test(f));
+  const pick = (re) => names.find((f) => re.test(path.basename(f)));
+  const chosen = [pick(/^image\./i), pick(/^desktop-01\./i) || pick(/^desktop\./i), pick(/^mobile-01\./i) || pick(/^mobile\./i), pick(/^screenshot\./i)].filter(Boolean);
+  return chosen.length ? chosen : names.slice(0, 2);
+}
+
+// One query, answered separately by each kind of material, so a library full of
+// books cannot crowd out the references and examples (and the other way round).
+// Used before planning a page, section or component.
+export async function consult(query, opts = {}) {
+  if (!query || !String(query).trim()) throw new Error('consult needs a query: what you are about to design');
+  const n = Number(opts.n) || 3;
+  const { candidates, hybrid, modelKey, warnings } = await collect(opts, (c) => c.type !== 'stack-rule');
+  const q = await queryVector(query, candidates, hybrid, modelKey);
+  const groups = {};
+  for (const [name, test] of GROUPS) {
+    groups[name] = rank(candidates.filter((c) => test(c.chunk)), query, q, n).map((r) => {
+      const base = { scope: r.scope, id: r.id, title: r.title, heading: r.heading, similarity: r.similarity };
+      if (name === 'guidance') return { ...base, file: r.path, passage: String(r.text).trim() };
+      const note = (r.files || []).find((f) => /(^|\/)(reference\.md|meta\.json)$/.test(f));
+      return { ...base, excerpt: snippet(r.text, 400), note, pictures: pictures(r.files), folder: r.path };
+    });
+  }
+  const empty = GROUPS.every(([name]) => !groups[name].length);
+  return {
+    query,
+    mode: q ? 'hybrid' : 'keyword',
+    groups,
+    next: empty
+      ? 'The library has nothing for this. Say so in the plan and rely on your own judgment.'
+      : 'Before planning: read each guidance passage; for every reference or example that fits, Read its note and open its pictures. In the plan, name what you took from each source, or say that nothing fitted and why.',
+    warnings,
+  };
 }

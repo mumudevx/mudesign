@@ -29,7 +29,7 @@ For web apps, add: main objects and actions (what users create, edit and find), 
 
 ## Using the library during discovery
 
-When the user names a style or industry, a quick `search` can surface relevant principles or examples to inform your options, for example `search "calm healthcare booking" --type sections`. Do not show search results to the user as such. Use them to make your options sharper.
+When the user names a style or industry, a quick `search` can surface relevant principles or examples to inform your options, for example `consult "calm healthcare booking"`. Do not show search results to the user as such. Use them to make your options sharper.
 
 If the user shares a site they admire, offer to ingest it as a reference (`ingest site <url> --scope project`). That measures its type, colour and spacing, so "like that one" becomes concrete. Ask first: it opens a browser and stores screenshots in the project.
 

@@ -16,6 +16,9 @@ Environment and setup
 
 Knowledge library
   search "<query>" [--type t] [--tags a,b] [--scope bundled,global,project] [--k 8] [--keyword-only]
+  consult "<what you are about to design>" [--n 3] [--scope s]
+                                          best references, book and principle passages, and examples,
+                                          ranked separately; run before planning a page or component
   index build [--scope s] [--force] [--write-bundled]
   ingest md|pdf|epub <file> [--title] [--topics a,b]     --scope global|project (default global)
   ingest url <url> [--title] [--topics a,b]
@@ -116,6 +119,25 @@ async function main() {
           lines.push(`   ${x.path}`);
           lines.push(`   ${x.snippet}`);
         });
+        for (const w of d.warnings) lines.push(`warning: ${w}`);
+        return lines.join('\n');
+      });
+    }
+
+    case 'consult': {
+      const { consult } = await import('../src/search.mjs');
+      const r = await consult([sub, ...rest].filter(Boolean).join(' '), args);
+      return out(args, r, (d) => {
+        const lines = [`Library on "${d.query}" — ${d.mode} search`];
+        for (const [name, items] of Object.entries(d.groups)) {
+          lines.push('', `${name.toUpperCase()} (${items.length})`);
+          items.forEach((x, i) => {
+            lines.push(`${i + 1}. [${x.scope}] ${x.title}${x.heading ? ' > ' + x.heading : ''}`);
+            if (x.passage) lines.push(`   ${x.file}`, ...x.passage.split('\n').map((l) => '   | ' + l));
+            else lines.push(`   note: ${x.note || x.folder}`, ...x.pictures.map((p) => `   picture: ${p}`), `   ${x.excerpt}`);
+          });
+        }
+        lines.push('', d.next);
         for (const w of d.warnings) lines.push(`warning: ${w}`);
         return lines.join('\n');
       });

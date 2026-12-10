@@ -6,7 +6,7 @@ A direction is a coherent visual idea: palette, type pairing, shape language, de
 
 - **Genuinely different.** Three shades of the same idea are one direction. Vary at least two of: colour temperature and amount, type personality (serif or grotesk, geometric or humanist, quiet or expressive), shape (sharp or soft, flat or layered), density, and imagery style. Every direction must still fit the brief. Difference for its own sake is noise.
 - **Each one argued.** One or two sentences on why the direction fits this audience and goal, and what it gives up. "Editorial serif and lots of air: signals expertise to referring doctors; less playful than B."
-- **Grounded in the library.** Before drafting, run `library-researcher` or `search` for the brief's style and industry, including the `typography-pairs` and `palettes` example types. Reuse principles and adapt examples. Do not copy a library example as a direction.
+- **Grounded in the library.** Before drafting, run `library-researcher` for the brief's style and industry, including the `typography-pairs` and `palettes` example types and the references the user saved. When its digest names a reference, open that reference's pictures yourself before drafting. Reuse principles and adapt examples. Do not copy a library example as a direction.
 - **Brief-specific content.** The preview uses the project's real name, a real headline drawn from the brief and real section names. A direction shown with placeholder text cannot be judged.
 - **Honest about accessibility.** Every text colour pair in the preview must pass WCAG AA. If a direction relies on a light accent, show how text on it stays readable (dark text on it, or a darker shade for text).
 

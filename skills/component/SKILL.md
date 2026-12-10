@@ -24,7 +24,13 @@ Request: $ARGUMENTS
 
 ## Agree the spec
 
-Search the library first: `search "<component>" --type components --json`.
+Consult the library first (required for any component that shows data or takes input; see `${CLAUDE_PLUGIN_ROOT}/references/library.md`):
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "<the component and what it is used for>" --json
+```
+
+Read the guidance passages, and for each reference or example that fits, Read its note and open its picture. The interface and experience guidance matters most here: how the component should behave, not only how it looks. Mention in the spec what you took from which source.
 
 Then confirm with the user, in one round if anything is unclear:
 - **Purpose** and where it will be used.

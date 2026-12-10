@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isolate, realModelsDir } from './helpers.mjs';
 
-const { search } = await import('../src/search.mjs');
+const { search, consult } = await import('../src/search.mjs');
 const { buildIndex } = await import('../src/indexer.mjs');
 const { scanScope } = await import('../src/library.mjs');
 
@@ -66,6 +66,37 @@ test('project and global scopes are searched alongside bundled', async () => {
     assert.equal(r.results[0].scope, 'project');
     const onlyBundled = await search('brand voice warm', { scope: 'bundled' });
     assert.ok(onlyBundled.results.every((x) => x.scope === 'bundled'));
+  } finally {
+    env.restore();
+  }
+});
+
+test('consult answers per kind of material, so sources cannot crowd out references', async () => {
+  const env = isolate();
+  try {
+    const lib = path.join(env.project, '.mudesign', 'library');
+    const ref = path.join(lib, 'references', 'orders-table');
+    fs.mkdirSync(ref, { recursive: true });
+    fs.writeFileSync(path.join(ref, 'image.png'), 'png');
+    fs.writeFileSync(path.join(ref, 'reference.md'), '---\ntitle: Orders table with filter chips\nkind: image-reference\nimage: image.png\n---\n\n# Orders table with filter chips\n\n## What it is\n\nA dense data table with filter chips, bulk selection and pagination.\n');
+    // Twenty book passages on the same words: a plain search would fill up with these.
+    fs.mkdirSync(path.join(lib, 'sources'), { recursive: true });
+    const pages = Array.from({ length: 20 }, (_, i) => `## Page ${i + 1}\n\nA data table needs filter controls, bulk selection and pagination, said in a different way on page ${i + 1} of this long book about tables.`).join('\n\n');
+    fs.writeFileSync(path.join(lib, 'sources', 'table-book.md'), `---\ntitle: The table book\nkind: md\n---\n\n${pages}\n`);
+
+    const r = await consult('data table filter bulk selection pagination', { n: 2 });
+    assert.deepEqual(Object.keys(r.groups), ['references', 'guidance', 'examples']);
+    const top = r.groups.references[0];
+    assert.equal(top.id, 'references/orders-table');
+    assert.ok(top.note.endsWith('reference.md'));
+    assert.deepEqual(top.pictures.map((p) => path.basename(p)), ['image.png']);
+    assert.ok(r.groups.guidance.length >= 1 && r.groups.guidance.length <= 2);
+    assert.match(r.groups.guidance[0].passage, /data table needs filter controls/);
+    assert.ok(r.groups.guidance.every((g) => !g.id.startsWith('stack-rules/')));
+    assert.match(r.next, /Read its note/);
+    const hero = await consult('hero call to action', { n: 2 });
+    assert.ok(hero.groups.examples[0].note.endsWith('meta.json'));
+    await assert.rejects(() => consult('  '), /needs a query/);
   } finally {
     env.restore();
   }

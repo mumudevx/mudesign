@@ -29,13 +29,13 @@ If the request is clear, confirm it in one line. Otherwise ask one short round:
 - where it goes,
 - for a redo: what is wrong with the current one.
 
-For a new section, search for patterns first:
+For a new section, consult the library first (required; see `${CLAUDE_PLUGIN_ROOT}/references/library.md`):
 
 ```
-search "<section idea> <tone/industry>" --type sections --json
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "<section idea> <tone/industry>" --json
 ```
 
-Read the top one or two examples' `meta.json` (respect `when_not_to_use`) and adapt the technique, not the content.
+Read the guidance passages. For each reference or example that fits, Read its note (respect `when_not_to_use`) and open its picture. Adapt the technique, not the content, and say what you took from which source.
 
 When the user has no clear picture, offer two concepts in one or two sentences each, with AskUserQuestion. For example: "A. Comparison table with the recommended plan raised. B. Two plan cards and a 'which plan is for me' quiz link." Recommend one.
 

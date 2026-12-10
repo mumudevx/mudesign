@@ -65,6 +65,7 @@ When a template is copied in, delete the sample `tokens.json` inside `site/token
 - Update the file after every status change: write the whole file with the Write tool, keeping it valid JSON.
 - `language` is the conversation and content language from discovery.
 - Plans (the pages and their sections, the list of app components) are written here when the user approves them, so the next session can continue the plan.
+- A planned page, section or component carries a `library` list: one `{ "id", "took" }` entry per library source that was opened and used for it, or an empty list when nothing fitted. See `library.md`.
 
 ## decisions.md
 

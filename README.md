@@ -106,6 +106,8 @@ Search is hybrid:
 - BM25 keyword ranking,
 - the two fused with reciprocal rank fusion, after filtering by type and tags.
 
+Before planning a page, a section or a data or input component, mudesign must consult the library with `consult`. It ranks references, book and principle passages, and examples separately, so a shelf of books cannot push your saved references out of view. The plan then says what was taken from which source, or that nothing fitted.
+
 No database and no native code of our own. The embedding runtime (`onnxruntime-node`, pulled in by `@huggingface/transformers`) ships prebuilt binaries.
 
 ## The engine
@@ -116,6 +118,7 @@ No database and no native code of our own. The embedding runtime (`onnxruntime-n
 node engine/bin/mudesign.mjs help
 node engine/bin/mudesign.mjs doctor
 node engine/bin/mudesign.mjs search "calm pricing section" --type sections
+node engine/bin/mudesign.mjs consult "orders list with filters and bulk actions"
 node engine/bin/mudesign.mjs tokens build tokens/tokens.json
 node engine/bin/mudesign.mjs contrast tokens/tokens.json
 node engine/bin/mudesign.mjs shot site/dist --path /pricing

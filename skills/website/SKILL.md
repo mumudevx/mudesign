@@ -44,7 +44,7 @@ Then propose a plan: for each page, its route and an ordered list of sections, e
   …
 ```
 
-Ground the section choices in the library: `search "<section idea> <industry/tone>" --type sections` (or ask `mudesign:library-researcher`). Avoid stock sequences that do not serve the page's job. Ask for approval of the plan with AskUserQuestion, then write it into `state.json` (`pages` and `pieces` with status `planned`).
+Ground the section choices in the library (required; see `${CLAUDE_PLUGIN_ROOT}/references/library.md`): run `node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "<kind of site> <industry/tone> page structure" --json`, and again for any section you are unsure of. Read the guidance passages, open the notes and pictures of the references that fit, and say in the plan what you took from which source. Avoid stock sequences that do not serve the page's job. Ask for approval of the plan with AskUserQuestion, then write it into `state.json` (`pages` and `pieces` with status `planned`).
 
 ## 3. Set up the project → `site/`
 

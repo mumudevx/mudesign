@@ -41,7 +41,16 @@ Propose the structure:
   - and the four data states: loading, empty, error, success.
   - Use mock data in `src/mocks/<page>.ts`, clearly labelled. Never a fake backend.
 
-Check the library for patterns: `search "<page type> <industry>" --type pages`, and `--type sections` or `components`. Get approval for the plan, then add it to `state.json`.
+**Consult the library before you propose the plan. This is required for every page.** Follow `${CLAUDE_PLUGIN_ROOT}/references/library.md`:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "<what this page is: its main view and elements>" --json
+node "${CLAUDE_PLUGIN_ROOT}/engine/bin/mudesign.mjs" consult "<the job the user does on this page>" --json
+```
+
+Read the guidance passages, and for each reference or example that fits, Read its note and open its picture. Then say in the plan what you took from which source, or that nothing fitted and what was missing.
+
+Get approval for the plan, then add it to `state.json` with its `library` list.
 
 ## Build
 
